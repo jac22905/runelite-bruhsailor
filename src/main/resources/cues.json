@@ -30,8 +30,9 @@
       "match": "Talk to Duke Horacio",
       "text": "Talk to Duke Horacio (castle second floor, his bedroom) to start Rune Mysteries, then burn logs to 15 Firemaking and bank 5 ashes.",
       "targets": [
-        { "type": "NPC", "name": "Duke Horacio" }
+        { "type": "NPC", "name": "Duke Horacio", "id": 815 }
       ],
+      "area": { "x": 3210, "y": 3224, "plane": 1, "radius": 3 },
       "dialogOptions": [ "Have you any quests for me?", "Yes." ],
       "conditions": [
         { "type": "QUEST_STARTED", "quest": "RUNE_MYSTERIES" },

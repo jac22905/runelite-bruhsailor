@@ -16,6 +16,8 @@ import net.runelite.api.Skill;
 import net.runelite.api.Tile;
 import net.runelite.api.TileItem;
 import net.runelite.api.coords.WorldPoint;
+import net.runelite.api.widgets.Widget;
+import net.runelite.api.events.ClientTick;
 import net.runelite.api.events.GameObjectDespawned;
 import net.runelite.api.events.GameObjectSpawned;
 import net.runelite.api.events.GameStateChanged;
@@ -363,6 +365,52 @@ public class CueService
     boolean matchesObject(Cue.Target t, GameObject o)
     {
         return matchesObjectId(t, o.getId());
+    }
+
+    // ---------------------------------------------------------------- dialogue options
+
+    /** Widget group of the "Select an Option" chat menu, and the child holding the option rows. */
+    private static final int DIALOG_OPTIONS_GROUP = 219;
+    private static final int DIALOG_OPTIONS_CHILD = 1;
+
+    /** Turns the correct dialogue option's text a different color, as Quest Helper does. */
+    @Subscribe
+    public void onClientTick(ClientTick tick)
+    {
+        Active a = active;
+        if (a == null || !config.enabled() || !config.highlightDialog()
+            || a.cue.dialogOptions == null || a.cue.dialogOptions.isEmpty()
+            || client.getGameState() != GameState.LOGGED_IN)
+        {
+            return;
+        }
+        Widget options = client.getWidget(DIALOG_OPTIONS_GROUP, DIALOG_OPTIONS_CHILD);
+        if (options == null || options.isHidden())
+        {
+            return;
+        }
+        Widget[] rows = options.getChildren();
+        if (rows == null)
+        {
+            return;
+        }
+        int rgb = config.dialogColor().getRGB() & 0xFFFFFF;
+        for (Widget row : rows)
+        {
+            if (row == null || row.isHidden() || row.getText() == null)
+            {
+                continue;
+            }
+            String text = Text.removeTags(row.getText()).trim();
+            for (String wanted : a.cue.dialogOptions)
+            {
+                if (text.equalsIgnoreCase(wanted.trim()))
+                {
+                    row.setTextColor(rgb);
+                    break;
+                }
+            }
+        }
     }
 
     // ---------------------------------------------------------------- per-tick work (client thread)

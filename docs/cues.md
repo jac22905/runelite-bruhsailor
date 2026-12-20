@@ -14,7 +14,7 @@ has a cue is the active one.
 | `targets` | `NPC`, `OBJECT` or `GROUND_ITEM`, each with `name` and/or `id`. `id` wins when present. |
 | `items` | Inventory highlights: `id`, `name`, `qty` (default 1), `required` (default true). |
 | `area` | Optional `x`, `y`, `plane`, `radius` marker: tile highlight, hint arrow, world map point. |
-| `dialogOptions` | Exact chat-menu option texts to outline when a "Select an Option" menu is open. |
+| `dialogOptions` | Exact chat-menu option texts; the matching option's text turns blue when a "Select an Option" menu is open. |
 | `conditions` | All must hold to auto-advance. Omit for manual-only. |
 | `verified` | Flip to `true` once confirmed in game. |
 

@@ -78,12 +78,23 @@ public interface CueConfig extends Config
     @ConfigItem(
         keyName = "highlightDialog",
         name = "Highlight dialogue options",
-        description = "Outline the correct option when a dialogue choice menu is open",
+        description = "Turn the correct option blue when a dialogue choice menu is open (like Quest Helper)",
         position = 6
     )
     default boolean highlightDialog()
     {
         return true;
+    }
+
+    @ConfigItem(
+        keyName = "dialogColor",
+        name = "Dialogue option color",
+        description = "Text color for the correct dialogue option",
+        position = 9
+    )
+    default Color dialogColor()
+    {
+        return new Color(0, 0, 255);
     }
 
     @ConfigItem(
