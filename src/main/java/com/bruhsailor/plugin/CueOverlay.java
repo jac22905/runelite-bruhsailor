@@ -58,6 +58,7 @@ public class CueOverlay extends Overlay
         }
         // Highlights are only drawn for things on the floor the player is on; otherwise they show through floors.
         int plane = me.getWorldLocation().getPlane();
+        boolean drewTarget = false;
 
         {
             for (Cue.Target t : cue.allTargets())
@@ -72,6 +73,7 @@ public class CueOverlay extends Overlay
                             if (hull != null)
                             {
                                 OverlayUtil.renderPolygon(g, hull, color);
+                                drewTarget = true;
                             }
                         }
                     }
@@ -83,6 +85,7 @@ public class CueOverlay extends Overlay
                         if (en.getValue().getPlane() == plane && service.matchesItem(t, en.getKey().getId()))
                         {
                             drawTile(g, en.getValue().getLocalLocation(), color);
+                            drewTarget = true;
                         }
                     }
                 }
@@ -96,6 +99,7 @@ public class CueOverlay extends Overlay
                             if (hull != null)
                             {
                                 OverlayUtil.renderPolygon(g, hull, color);
+                                drewTarget = true;
                             }
                         }
                     }
@@ -103,7 +107,8 @@ public class CueOverlay extends Overlay
             }
         }
 
-        if (cue.area != null)
+        // The area marker is only a fallback for when no real target is visible on this floor.
+        if (cue.area != null && !drewTarget)
         {
             if (plane == cue.area.plane)
             {
