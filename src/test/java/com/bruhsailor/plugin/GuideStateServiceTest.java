@@ -324,8 +324,9 @@ public class GuideStateServiceTest
 
         assertEquals(StepId.parse("3.2.1"), svc.getCurrent());
         assertEquals("3.1.11,3.2.3", store.get(COMPLETED_KEY));
-        // 1.1.2's old sentence 7 (Father Aereck) is now sentence 9; 3.1.12 moved to 3.1.13.
-        assertEquals("1.1.2#9,3.1.13#2,3.2.1#0", store.get(BULLETS_KEY));
+        // 1.1.2's old sentence 7 (Father Aereck) is now sentence 9; 3.1.12 moved to 3.1.13; the fire cape step
+        // (old 3.2.6, now 3.2.1) gained two sentences ahead of its first one.
+        assertEquals("1.1.2#9,3.1.13#2,3.2.1#2", store.get(BULLETS_KEY));
         assertEquals("2026-11-20", store.get(VERSION_KEY));
     }
 
