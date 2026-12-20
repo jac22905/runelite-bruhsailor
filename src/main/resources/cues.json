@@ -448,7 +448,7 @@
     },
     {
       "step": "1.1.3",
-      "match": "buy 26 wines",
+      "match": "buy 26 jugs of wine",
       "text": "Draynor: buy 26 jugs of wine from Fortunato.",
       "targets": [
         {

@@ -177,7 +177,7 @@ public class GuideStateServiceTest
     @Test
     public void bundledGuideIsTheMigrationTarget()
     {
-        assertEquals("2026-10-19", repo.updatedOn());
+        assertEquals("2026-11-20", repo.updatedOn());
     }
 
     @Test
@@ -199,7 +199,7 @@ public class GuideStateServiceTest
         // Old 2.2.36 (chins) is now 2.2.34 and gained a sentence before bullet 2.
         assertEquals("1.1.1#0,2.2.34#3", store.get(BULLETS_KEY));
         assertTrue(svc.isBulletComplete(StepId.parse("2.2.34"), 3));
-        assertEquals("2026-10-19", store.get(VERSION_KEY));
+        assertEquals("2026-11-20", store.get(VERSION_KEY));
     }
 
     @Test
@@ -219,7 +219,7 @@ public class GuideStateServiceTest
     public void currentVersionProgressIsNotRemapped()
     {
         Map<String, String> initial = new HashMap<>();
-        initial.put(VERSION_KEY, "2026-10-19");
+        initial.put(VERSION_KEY, "2026-11-20");
         initial.put(CURRENT_KEY, "2.2.20");
         initial.put(COMPLETED_KEY, "2.3.10");
         backConfigWith(initial);
@@ -238,7 +238,7 @@ public class GuideStateServiceTest
 
         new GuideStateService(repo, config, bus);
 
-        assertEquals("2026-10-19", store.get(VERSION_KEY));
+        assertEquals("2026-11-20", store.get(VERSION_KEY));
         assertNull(store.get(CURRENT_KEY));
         assertNull(store.get(COMPLETED_KEY));
     }
@@ -276,12 +276,12 @@ public class GuideStateServiceTest
     {
         Map<String, String> initial = new HashMap<>();
         // 3.1.12 now includes starting The Red Reef.
-        initial.put(COMPLETED_KEY, "3.1.11,3.1.12");
+        initial.put(COMPLETED_KEY, "3.1.10,3.1.12");
         Map<String, String> store = backConfigWith(initial);
 
         GuideStateService svc = new GuideStateService(repo, config, bus);
 
-        assertEquals("3.1.11", store.get(COMPLETED_KEY));
+        assertEquals("3.1.10", store.get(COMPLETED_KEY));
         assertFalse(svc.isComplete(StepId.parse("3.1.12")));
     }
 
@@ -303,8 +303,30 @@ public class GuideStateServiceTest
         assertEquals("1.1.13,1.1.15", store.get(COMPLETED_KEY));
         // Old 1.1.14's opening sentences moved to the new 1.1.14 and are dropped; the rest follow to
         // 1.1.15. Construction moved verbatim to 1.1.16. 1.3.1 gained a sentence before bullet 1.
-        assertEquals("1.1.15#3,1.1.16#1,1.3.1#2", store.get(BULLETS_KEY));
-        assertEquals("2026-10-19", store.get(VERSION_KEY));
+        // The 2026-11-20 guide then added two sentences to 1.1.15, shifting old bullet 3 to 4.
+        assertEquals("1.1.15#4,1.1.16#1,1.3.1#2", store.get(BULLETS_KEY));
+        assertEquals("2026-11-20", store.get(VERSION_KEY));
+    }
+
+    @Test
+    public void chapterThreeReshuffleFollowsItsSteps()
+    {
+        Map<String, String> initial = new HashMap<>();
+        initial.put(VERSION_KEY, "2026-10-19");
+        // Old 3.1.16 is now 3.1.11; old 3.2.6 (fire cape) now opens 3.2; old 3.1.11 was split up and
+        // 1.1.2 gained Mudfoot's Big Adventure, so neither stays ticked.
+        initial.put(CURRENT_KEY, "3.2.6");
+        initial.put(COMPLETED_KEY, "1.1.2,3.1.11,3.1.16,3.2.1");
+        initial.put(BULLETS_KEY, "1.1.2#7,3.1.12#2,3.2.6#0");
+        Map<String, String> store = backConfigWith(initial);
+
+        GuideStateService svc = new GuideStateService(repo, config, bus);
+
+        assertEquals(StepId.parse("3.2.1"), svc.getCurrent());
+        assertEquals("3.1.11,3.2.3", store.get(COMPLETED_KEY));
+        // 1.1.2's old sentence 7 (Father Aereck) is now sentence 9; 3.1.12 moved to 3.1.13.
+        assertEquals("1.1.2#9,3.1.13#2,3.2.1#0", store.get(BULLETS_KEY));
+        assertEquals("2026-11-20", store.get(VERSION_KEY));
     }
 
     @Test

@@ -1,3 +1,5 @@
+## Guide data synced to the 2026-11-20 upstream guide on this fork (original README note below).
+
 ## May be outdated, last updated on 10/21/2026 — check the up-to-date guide [here](https://docs.google.com/document/d/1CBkFM70SnrW4hJXvHM2F1fYCuBF_fRnEXnTYgRnRkAE/edit?tab=t.0#heading=h.jeorbgdacn98)
 
 # BRUHsailer Guide
