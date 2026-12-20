@@ -99,7 +99,7 @@
     {
       "step": "1.1.1",
       "match": "Talk to Duke Horacio",
-      "text": "Burn logs with your tinderbox until you reach level 15 Firemaking (keep the ashes).",
+      "text": "Burn the logs on the castle roof with your tinderbox until you reach level 15 Firemaking (keep the ashes).",
       "use": {
         "item": {
           "id": 590,
@@ -117,7 +117,20 @@
           "level": 15
         }
       ],
-      "verified": false
+      "verified": false,
+      "targets": [
+        {
+          "type": "GROUND_ITEM",
+          "name": "Logs",
+          "id": 1511
+        }
+      ],
+      "area": {
+        "x": 3206,
+        "y": 3226,
+        "plane": 2,
+        "radius": 4
+      }
     },
     {
       "step": "1.1.1",
@@ -141,11 +154,12 @@
     {
       "step": "1.1.1",
       "match": "Grab 110 logs and bank them",
-      "text": "Chop trees for 110 logs and bank them (burn some to level 15 Firemaking first if you have not).",
+      "text": "Pick up the logs on the Lumbridge Castle roof (top floor) and bank them; repeat until the bank holds 110.",
       "targets": [
         {
-          "type": "OBJECT",
-          "name": "Tree"
+          "type": "GROUND_ITEM",
+          "name": "Logs",
+          "id": 1511
         }
       ],
       "bank": "DEPOSIT",
@@ -161,7 +175,13 @@
           "type": "BANK_HAS_ITEMS"
         }
       ],
-      "verified": false
+      "verified": false,
+      "area": {
+        "x": 3206,
+        "y": 3226,
+        "plane": 2,
+        "radius": 4
+      }
     },
     {
       "step": "1.1.2",
