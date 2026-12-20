@@ -27,6 +27,7 @@ import net.runelite.api.events.NpcSpawned;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.eventbus.EventBus;
 import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.events.PluginMessage;
 import net.runelite.client.game.ItemManager;
 import net.runelite.client.ui.overlay.worldmap.WorldMapPoint;
 import net.runelite.client.ui.overlay.worldmap.WorldMapPointManager;
@@ -62,6 +63,9 @@ public class CueService
 
     /** Raw container id of the player inventory. */
     private static final int INVENTORY_CONTAINER_ID = 93;
+
+    /** Plugin-message namespace used by the Shortest Path plugin. */
+    private static final String SHORTEST_PATH_NAMESPACE = "shortestpath";
 
     /** The cue currently being shown, plus where it sits in the guide. */
     static final class Active
@@ -121,6 +125,7 @@ public class CueService
     // Marker bookkeeping (client thread only).
     private String arrowKey;
     private String mapKey;
+    private String pathKey;
     private WorldMapPoint mapPoint;
     private BufferedImage mapIcon;
 
@@ -479,6 +484,23 @@ public class CueService
                 worldMapPointManager.add(mapPoint);
             }
             mapKey = mapWant;
+        }
+
+        // Ask the Shortest Path plugin (if installed) to draw a route; messages are ignored otherwise.
+        String pathWant = config.showPath() && mapWp != null ? mapWp.toString() : null;
+        if (!Objects.equals(pathWant, pathKey))
+        {
+            if (pathWant == null)
+            {
+                bus.post(new PluginMessage(SHORTEST_PATH_NAMESPACE, "clear"));
+            }
+            else
+            {
+                Map<String, Object> data = new HashMap<>();
+                data.put("target", mapWp);
+                bus.post(new PluginMessage(SHORTEST_PATH_NAMESPACE, "path", data));
+            }
+            pathKey = pathWant;
         }
     }
 

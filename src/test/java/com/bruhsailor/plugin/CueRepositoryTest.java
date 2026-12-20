@@ -71,6 +71,20 @@ public class CueRepositoryTest
     }
 
     @Test
+    public void dialogOptionsAreNotBlank()
+    {
+        for (Cue c : cues.all())
+        {
+            if (c.dialogOptions == null) continue;
+            assertFalse("empty dialogOptions in " + c.step, c.dialogOptions.isEmpty());
+            for (String o : c.dialogOptions)
+            {
+                assertTrue("blank dialog option in " + c.step, o != null && !o.trim().isEmpty());
+            }
+        }
+    }
+
+    @Test
     public void itemsHaveIdsAndPositiveQuantities()
     {
         for (Cue c : cues.all())

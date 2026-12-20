@@ -32,6 +32,7 @@
       "targets": [
         { "type": "NPC", "name": "Duke Horacio" }
       ],
+      "dialogOptions": [ "Have you any quests for me?", "Yes." ],
       "conditions": [
         { "type": "QUEST_STARTED", "quest": "RUNE_MYSTERIES" },
         { "type": "SKILL_LEVEL", "skill": "FIREMAKING", "level": 15 }

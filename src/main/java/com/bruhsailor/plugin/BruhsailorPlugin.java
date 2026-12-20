@@ -46,6 +46,7 @@ public class BruhsailorPlugin extends Plugin
     private CueOverlay cueOverlay;
     private CueInventoryOverlay cueInventoryOverlay;
     private CueBoxOverlay cueBoxOverlay;
+    private CueDialogOverlay cueDialogOverlay;
 
     @Provides
     CueConfig provideCueConfig(ConfigManager configManager)
@@ -108,9 +109,11 @@ public class BruhsailorPlugin extends Plugin
         cueOverlay = new CueOverlay(this, client, cueService, cueConfig);
         cueInventoryOverlay = new CueInventoryOverlay(cueService, cueConfig);
         cueBoxOverlay = new CueBoxOverlay(this, cueService, cueConfig);
+        cueDialogOverlay = new CueDialogOverlay(this, client, cueService, cueConfig);
         overlayManager.add(cueOverlay);
         overlayManager.add(cueInventoryOverlay);
         overlayManager.add(cueBoxOverlay);
+        overlayManager.add(cueDialogOverlay);
         cueService.start();
     }
 
@@ -127,9 +130,11 @@ public class BruhsailorPlugin extends Plugin
             overlayManager.remove(cueOverlay);
             overlayManager.remove(cueInventoryOverlay);
             overlayManager.remove(cueBoxOverlay);
+            overlayManager.remove(cueDialogOverlay);
             cueOverlay = null;
             cueInventoryOverlay = null;
             cueBoxOverlay = null;
+            cueDialogOverlay = null;
         }
         if (navButton != null)
         {

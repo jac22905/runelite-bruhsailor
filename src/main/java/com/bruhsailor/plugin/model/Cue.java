@@ -31,6 +31,8 @@ public class Cue
     public List<CueItem> items;
     /** Optional location marker (hint arrow, world map point, tile highlight). */
     public Area area;
+    /** Exact chat-menu option texts to highlight when a dialogue choice menu is open. */
+    public List<String> dialogOptions;
     /** All conditions must hold for auto-advance. Empty or missing means manual only. */
     public List<Condition> conditions;
     /** False until the data has been confirmed in game. Informational. */

@@ -75,12 +75,34 @@ public interface CueConfig extends Config
         return true;
     }
 
+    @ConfigItem(
+        keyName = "highlightDialog",
+        name = "Highlight dialogue options",
+        description = "Outline the correct option when a dialogue choice menu is open",
+        position = 6
+    )
+    default boolean highlightDialog()
+    {
+        return true;
+    }
+
+    @ConfigItem(
+        keyName = "showPath",
+        name = "Shortest path line",
+        description = "Ask the Shortest Path plugin to draw a route to the current target (the Shortest Path plugin must be installed)",
+        position = 7
+    )
+    default boolean showPath()
+    {
+        return true;
+    }
+
     @Alpha
     @ConfigItem(
         keyName = "highlightColor",
         name = "Highlight color",
-        description = "Color used for NPC, object, item and tile highlights",
-        position = 6
+        description = "Color used for NPC, object, item, tile and dialogue highlights",
+        position = 8
     )
     default Color highlightColor()
     {
