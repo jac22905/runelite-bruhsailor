@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "cues": [
+    {
+      "step": "1.1.1",
+      "match": "Grab a knife, jug",
+      "text": "Lumbridge Castle: go down the kitchen trapdoor to the cellar. Take a knife, a jug (fill it with water at the kitchen sink), 2 buckets, a cabbage and leather boots.",
+      "targets": [
+        { "type": "OBJECT", "name": "Trapdoor" },
+        { "type": "GROUND_ITEM", "name": "Knife", "id": 946 },
+        { "type": "GROUND_ITEM", "name": "Jug", "id": 1935 },
+        { "type": "GROUND_ITEM", "name": "Bucket", "id": 1925 },
+        { "type": "GROUND_ITEM", "name": "Cabbage", "id": 1965 },
+        { "type": "GROUND_ITEM", "name": "Leather boots", "id": 1061 }
+      ],
+      "items": [
+        { "id": 946, "name": "Knife" },
+        { "id": 1937, "name": "Jug of water" },
+        { "id": 1925, "name": "Bucket", "qty": 2 },
+        { "id": 1965, "name": "Cabbage" },
+        { "id": 1061, "name": "Leather boots", "required": false }
+      ],
+      "conditions": [
+        { "type": "HAS_ITEMS" }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.1",
+      "match": "Talk to Duke Horacio",
+      "text": "Talk to Duke Horacio (castle second floor, his bedroom) to start Rune Mysteries, then burn logs to 15 Firemaking and bank 5 ashes.",
+      "targets": [
+        { "type": "NPC", "name": "Duke Horacio" }
+      ],
+      "conditions": [
+        { "type": "QUEST_STARTED", "quest": "RUNE_MYSTERIES" },
+        { "type": "SKILL_LEVEL", "skill": "FIREMAKING", "level": 15 }
+      ],
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+package com.bruhsailor.plugin;
+
+import com.bruhsailor.plugin.model.Cue;
+import net.runelite.client.plugins.Plugin;
+import net.runelite.client.ui.overlay.OverlayPanel;
+import net.runelite.client.ui.overlay.OverlayPosition;
+import net.runelite.client.ui.overlay.components.LineComponent;
+import net.runelite.client.ui.overlay.components.TitleComponent;
+
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics2D;
+
+/** On-screen box showing the current instruction and the items it needs. */
+public class CueBoxOverlay extends OverlayPanel
+{
+    private final CueService service;
+    private final CueConfig config;
+
+    public CueBoxOverlay(Plugin plugin, CueService service, CueConfig config)
+    {
+        super(plugin);
+        this.service = service;
+        this.config = config;
+        setPosition(OverlayPosition.TOP_LEFT);
+        getPanelComponent().setPreferredSize(new Dimension(230, 0));
+    }
+
+    @Override
+    public Dimension render(Graphics2D g)
+    {
+        CueService.Active a = service.active();
+        if (a == null || !config.enabled() || !config.showInfoBox())
+        {
+            return null;
+        }
+
+        panelComponent.getChildren().add(TitleComponent.builder()
+            .text("BRUHsailer " + a.step)
+            .color(Color.YELLOW)
+            .build());
+        panelComponent.getChildren().add(LineComponent.builder()
+            .left(a.displayText())
+            .build());
+
+        if (a.cue.items != null)
+        {
+            for (Cue.CueItem ci : a.cue.items)
+            {
+                String name = ci.name != null ? ci.name : String.valueOf(ci.id);
+                panelComponent.getChildren().add(LineComponent.builder()
+                    .left(name)
+                    .right(ci.qty > 1 ? "x" + ci.qty : "")
+                    .leftColor(ci.required ? Color.WHITE : Color.LIGHT_GRAY)
+                    .build());
+            }
+        }
+        return super.render(g);
+    }
+}

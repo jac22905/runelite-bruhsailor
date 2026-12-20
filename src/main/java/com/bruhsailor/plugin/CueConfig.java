@@ -1,0 +1,89 @@
+package com.bruhsailor.plugin;
+
+import java.awt.Color;
+import net.runelite.client.config.Alpha;
+import net.runelite.client.config.Config;
+import net.runelite.client.config.ConfigGroup;
+import net.runelite.client.config.ConfigItem;
+
+@ConfigGroup("bruhsailorcues")
+public interface CueConfig extends Config
+{
+    @ConfigItem(
+        keyName = "enabled",
+        name = "Enable guidance cues",
+        description = "Highlight targets and show arrows for the current guide sentence",
+        position = 0
+    )
+    default boolean enabled()
+    {
+        return true;
+    }
+
+    @ConfigItem(
+        keyName = "autoAdvance",
+        name = "Auto-advance",
+        description = "Tick a sentence automatically when its completion condition is met. Un-tick it in the panel to undo.",
+        position = 1
+    )
+    default boolean autoAdvance()
+    {
+        return true;
+    }
+
+    @ConfigItem(
+        keyName = "showHintArrow",
+        name = "Hint arrow",
+        description = "Show the yellow hint arrow (also points on the minimap) at the current target",
+        position = 2
+    )
+    default boolean showHintArrow()
+    {
+        return true;
+    }
+
+    @ConfigItem(
+        keyName = "showWorldMapPoint",
+        name = "World map marker",
+        description = "Mark the current target on the world map",
+        position = 3
+    )
+    default boolean showWorldMapPoint()
+    {
+        return true;
+    }
+
+    @ConfigItem(
+        keyName = "showInfoBox",
+        name = "On-screen step box",
+        description = "Show the current instruction in an overlay box",
+        position = 4
+    )
+    default boolean showInfoBox()
+    {
+        return true;
+    }
+
+    @ConfigItem(
+        keyName = "highlightInventory",
+        name = "Highlight inventory items",
+        description = "Outline the cue's items in your inventory",
+        position = 5
+    )
+    default boolean highlightInventory()
+    {
+        return true;
+    }
+
+    @Alpha
+    @ConfigItem(
+        keyName = "highlightColor",
+        name = "Highlight color",
+        description = "Color used for NPC, object, item and tile highlights",
+        position = 6
+    )
+    default Color highlightColor()
+    {
+        return new Color(0, 255, 255, 255);
+    }
+}

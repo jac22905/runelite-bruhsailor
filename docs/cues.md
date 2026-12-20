@@ -1,0 +1,38 @@
+# Guidance cues
+
+`src/main/resources/cues.json` attaches in-game guidance to individual sentences of the guide.
+A step's sentences are the checkbox bullets in the side panel. The first un-ticked sentence that
+has a cue is the active one.
+
+## Cue fields
+
+| Field | Meaning |
+| --- | --- |
+| `step` | Step id, e.g. `1.1.1` |
+| `match` | Case-insensitive text found in exactly one sentence of that step. Survives re-numbering. |
+| `text` | Short instruction for the on-screen box (falls back to the sentence). |
+| `targets` | `NPC`, `OBJECT` or `GROUND_ITEM`, each with `name` and/or `id`. `id` wins when present. |
+| `items` | Inventory highlights: `id`, `name`, `qty` (default 1), `required` (default true). |
+| `area` | Optional `x`, `y`, `plane`, `radius` marker: tile highlight, hint arrow, world map point. |
+| `conditions` | All must hold to auto-advance. Omit for manual-only. |
+| `verified` | Flip to `true` once confirmed in game. |
+
+## Condition types
+
+- `HAS_ITEMS`: every `required` item in `items` is in the inventory in the stated quantity.
+- `AT_AREA`: the player is within `area.radius` tiles of `area` on the same plane.
+- `SKILL_LEVEL`: `skill` (a `net.runelite.api.Skill` name) is at least `level`.
+- `QUEST_STARTED` / `QUEST_COMPLETE`: `quest` is a `net.runelite.api.Quest` name.
+
+Sentences with no conditions never auto-advance; tick them yourself. Un-ticking a sentence that
+auto-advanced stops it re-advancing until you change step.
+
+## Finding ids and coordinates
+
+Run the dev client in developer mode and enable RuneLite's **Developer Tools** plugin. Its overlays
+and info panel show NPC ids, object ids, item ids and your world tile.
+
+## Checks
+
+`./gradlew test` fails if a cue's `match` hits zero or several sentences, if a target or condition
+type is invalid, or if a skill or quest name does not exist.

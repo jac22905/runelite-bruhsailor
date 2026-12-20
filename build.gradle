@@ -60,4 +60,6 @@ tasks.register('runClient', JavaExec) {
 	mainClass = pluginMainClass
 	standardInput = System.in
 	jvmArgs '-ea'
+	// Developer mode enables the Jagex account login panel and the Developer Tools plugin.
+	args '--developer-mode'
 }

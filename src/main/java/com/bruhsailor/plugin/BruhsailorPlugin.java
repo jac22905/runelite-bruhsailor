@@ -3,12 +3,17 @@ package com.bruhsailor.plugin;
 import com.google.gson.Gson;
 import com.google.inject.Provides;
 import lombok.extern.slf4j.Slf4j;
+import net.runelite.api.Client;
+import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.EventBus;
+import net.runelite.client.game.ItemManager;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.NavigationButton;
+import net.runelite.client.ui.overlay.OverlayManager;
+import net.runelite.client.ui.overlay.worldmap.WorldMapPointManager;
 import net.runelite.client.util.ImageUtil;
 
 import javax.inject.Inject;
@@ -28,9 +33,25 @@ public class BruhsailorPlugin extends Plugin
     @Inject private ConfigManager configManager;
     @Inject private EventBus eventBus;
     @Inject private Gson gson;
+    @Inject private Client client;
+    @Inject private ClientThread clientThread;
+    @Inject private ItemManager itemManager;
+    @Inject private OverlayManager overlayManager;
+    @Inject private WorldMapPointManager worldMapPointManager;
+    @Inject private CueConfig cueConfig;
 
     private NavigationButton navButton;
     private BruhsailorPanel panel;
+    private CueService cueService;
+    private CueOverlay cueOverlay;
+    private CueInventoryOverlay cueInventoryOverlay;
+    private CueBoxOverlay cueBoxOverlay;
+
+    @Provides
+    CueConfig provideCueConfig(ConfigManager configManager)
+    {
+        return configManager.getConfig(CueConfig.class);
+    }
 
     @Override
     protected void startUp() throws Exception
@@ -71,11 +92,45 @@ public class BruhsailorPlugin extends Plugin
             .build();
 
         clientToolbar.addNavigation(navButton);
+
+        CueRepository cueRepo;
+        try
+        {
+            cueRepo = CueRepository.loadBundled(gson);
+        }
+        catch (RuntimeException e)
+        {
+            log.error("Failed to load cues.json; guidance cues disabled", e);
+            cueRepo = CueRepository.empty();
+        }
+        cueService = new CueService(client, clientThread, itemManager, worldMapPointManager,
+            repo, state, cueRepo, cueConfig, eventBus);
+        cueOverlay = new CueOverlay(this, client, cueService, cueConfig);
+        cueInventoryOverlay = new CueInventoryOverlay(cueService, cueConfig);
+        cueBoxOverlay = new CueBoxOverlay(this, cueService, cueConfig);
+        overlayManager.add(cueOverlay);
+        overlayManager.add(cueInventoryOverlay);
+        overlayManager.add(cueBoxOverlay);
+        cueService.start();
     }
 
     @Override
     protected void shutDown()
     {
+        if (cueService != null)
+        {
+            cueService.stop();
+            cueService = null;
+        }
+        if (cueOverlay != null)
+        {
+            overlayManager.remove(cueOverlay);
+            overlayManager.remove(cueInventoryOverlay);
+            overlayManager.remove(cueBoxOverlay);
+            cueOverlay = null;
+            cueInventoryOverlay = null;
+            cueBoxOverlay = null;
+        }
         if (navButton != null)
         {
             clientToolbar.removeNavigation(navButton);

@@ -1,0 +1,588 @@
+package com.bruhsailor.plugin;
+
+import com.bruhsailor.plugin.model.Cue;
+import com.bruhsailor.plugin.model.Step;
+import net.runelite.api.ChatMessageType;
+import net.runelite.api.Client;
+import net.runelite.api.GameObject;
+import net.runelite.api.GameState;
+import net.runelite.api.Item;
+import net.runelite.api.ItemContainer;
+import net.runelite.api.NPC;
+import net.runelite.api.Player;
+import net.runelite.api.Quest;
+import net.runelite.api.QuestState;
+import net.runelite.api.Skill;
+import net.runelite.api.Tile;
+import net.runelite.api.TileItem;
+import net.runelite.api.coords.WorldPoint;
+import net.runelite.api.events.GameObjectDespawned;
+import net.runelite.api.events.GameObjectSpawned;
+import net.runelite.api.events.GameStateChanged;
+import net.runelite.api.events.GameTick;
+import net.runelite.api.events.ItemDespawned;
+import net.runelite.api.events.ItemSpawned;
+import net.runelite.api.events.NpcDespawned;
+import net.runelite.api.events.NpcSpawned;
+import net.runelite.client.callback.ClientThread;
+import net.runelite.client.eventbus.EventBus;
+import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.game.ItemManager;
+import net.runelite.client.ui.overlay.worldmap.WorldMapPoint;
+import net.runelite.client.ui.overlay.worldmap.WorldMapPointManager;
+import net.runelite.client.util.Text;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import javax.swing.SwingUtilities;
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Turns the guide's current sentence into in-game guidance.
+ *
+ * <p>Threading: {@link GuideStateChanged} is handled on whatever thread posted it (the Swing
+ * thread for panel clicks) and only publishes an immutable snapshot ({@link Active}). Everything
+ * that touches the game runs on the client thread (game ticks, spawn events). Auto-advance hands
+ * state changes back to the Swing thread, matching how the panel mutates state.
+ */
+public class CueService
+{
+    private static final Logger log = LoggerFactory.getLogger(CueService.class);
+
+    /** Raw container id of the player inventory. */
+    private static final int INVENTORY_CONTAINER_ID = 93;
+
+    /** The cue currently being shown, plus where it sits in the guide. */
+    static final class Active
+    {
+        final StepId step;
+        /** Bullet index, or -1 when the sentence has no checkbox (then the whole step completes). */
+        final int bulletIdx;
+        final Cue cue;
+        final String sentenceText;
+
+        Active(StepId step, int bulletIdx, Cue cue, String sentenceText)
+        {
+            this.step = step;
+            this.bulletIdx = bulletIdx;
+            this.cue = cue;
+            this.sentenceText = sentenceText;
+        }
+
+        String key()
+        {
+            return step + "#" + bulletIdx;
+        }
+
+        String displayText()
+        {
+            return cue.text != null && !cue.text.isEmpty() ? cue.text : sentenceText;
+        }
+    }
+
+    private final Client client;
+    private final ClientThread clientThread;
+    private final ItemManager itemManager;
+    private final WorldMapPointManager worldMapPointManager;
+    private final GuideRepository repo;
+    private final GuideStateService state;
+    private final CueRepository cues;
+    private final CueConfig config;
+    private final EventBus bus;
+
+    private volatile Active active;
+
+    // Spawn tracking (client thread writes; overlays read on the client/render thread).
+    private final Set<NPC> npcs = ConcurrentHashMap.newKeySet();
+    private final Map<TileItem, Tile> groundItems = new ConcurrentHashMap<>();
+    private final Set<GameObject> objects = ConcurrentHashMap.newKeySet();
+
+    private final Map<Integer, String> itemNames = new ConcurrentHashMap<>();
+    private final Map<Integer, String> objectNames = new ConcurrentHashMap<>();
+    private final List<Cue.Target> allGroundTargets = new ArrayList<>();
+    private final List<Cue.Target> allObjectTargets = new ArrayList<>();
+
+    // Auto-advance bookkeeping.
+    private final Set<String> autoDone = ConcurrentHashMap.newKeySet();
+    private final Set<String> suppressed = ConcurrentHashMap.newKeySet();
+    private volatile StepId lastStep;
+
+    // Marker bookkeeping (client thread only).
+    private String arrowKey;
+    private String mapKey;
+    private WorldMapPoint mapPoint;
+    private BufferedImage mapIcon;
+
+    public CueService(Client client, ClientThread clientThread, ItemManager itemManager,
+                      WorldMapPointManager worldMapPointManager, GuideRepository repo,
+                      GuideStateService state, CueRepository cues, CueConfig config, EventBus bus)
+    {
+        this.client = client;
+        this.clientThread = clientThread;
+        this.itemManager = itemManager;
+        this.worldMapPointManager = worldMapPointManager;
+        this.repo = repo;
+        this.state = state;
+        this.cues = cues;
+        this.config = config;
+        this.bus = bus;
+
+        for (Cue c : cues.all())
+        {
+            if (c.targets == null) continue;
+            for (Cue.Target t : c.targets)
+            {
+                if (Cue.TARGET_GROUND_ITEM.equals(t.type)) allGroundTargets.add(t);
+                else if (Cue.TARGET_OBJECT.equals(t.type)) allObjectTargets.add(t);
+            }
+        }
+    }
+
+    public void start()
+    {
+        bus.register(this);
+        recompute();
+    }
+
+    public void stop()
+    {
+        bus.unregister(this);
+        active = null;
+        clientThread.invokeLater(() ->
+        {
+            applyMarkers(null, null, null);
+            npcs.clear();
+            groundItems.clear();
+            objects.clear();
+        });
+    }
+
+    // ---------------------------------------------------------------- state -> active cue
+
+    @Subscribe
+    public void onGuideStateChanged(GuideStateChanged e)
+    {
+        recompute();
+    }
+
+    /** Picks the first un-ticked sentence in the current step that has a cue. */
+    private void recompute()
+    {
+        StepId cur = state.getCurrent();
+        if (cur != null && !cur.equals(lastStep))
+        {
+            suppressed.clear();
+            autoDone.clear();
+            lastStep = cur;
+        }
+        noteManualUndos();
+
+        Active next = null;
+        if (cur != null && !state.isComplete(cur))
+        {
+            List<Cue> list = cues.cuesFor(cur);
+            Step step = repo.findById(cur).orElse(null);
+            if (step != null && !list.isEmpty())
+            {
+                outer:
+                for (SentenceIndex.Sentence s : SentenceIndex.of(step))
+                {
+                    if (s.bulletIdx >= 0 && state.isBulletComplete(cur, s.bulletIdx)) continue;
+                    for (Cue c : list)
+                    {
+                        if (SentenceIndex.matches(s, c.match))
+                        {
+                            next = new Active(cur, s.bulletIdx, c, s.text);
+                            break outer;
+                        }
+                    }
+                }
+            }
+        }
+        active = next;
+    }
+
+    /** If the user un-ticks a sentence we auto-ticked, stop auto-advancing it until the step changes. */
+    private void noteManualUndos()
+    {
+        for (String key : new ArrayList<>(autoDone))
+        {
+            int hash = key.lastIndexOf('#');
+            try
+            {
+                StepId id = StepId.parse(key.substring(0, hash));
+                int idx = Integer.parseInt(key.substring(hash + 1));
+                boolean stillDone = idx >= 0 ? state.isBulletComplete(id, idx) : state.isComplete(id);
+                if (!stillDone)
+                {
+                    autoDone.remove(key);
+                    suppressed.add(key);
+                }
+            }
+            catch (RuntimeException ex)
+            {
+                autoDone.remove(key);
+            }
+        }
+    }
+
+    Active active()
+    {
+        return active;
+    }
+
+    // ---------------------------------------------------------------- spawn tracking
+
+    @Subscribe
+    public void onNpcSpawned(NpcSpawned e)
+    {
+        npcs.add(e.getNpc());
+    }
+
+    @Subscribe
+    public void onNpcDespawned(NpcDespawned e)
+    {
+        npcs.remove(e.getNpc());
+    }
+
+    @Subscribe
+    public void onItemSpawned(ItemSpawned e)
+    {
+        TileItem item = e.getItem();
+        for (Cue.Target t : allGroundTargets)
+        {
+            if (matchesItem(t, item.getId()))
+            {
+                groundItems.put(item, e.getTile());
+                return;
+            }
+        }
+    }
+
+    @Subscribe
+    public void onItemDespawned(ItemDespawned e)
+    {
+        groundItems.remove(e.getItem());
+    }
+
+    @Subscribe
+    public void onGameObjectSpawned(GameObjectSpawned e)
+    {
+        GameObject o = e.getGameObject();
+        for (Cue.Target t : allObjectTargets)
+        {
+            if (matchesObjectId(t, o.getId()))
+            {
+                objects.add(o);
+                return;
+            }
+        }
+    }
+
+    @Subscribe
+    public void onGameObjectDespawned(GameObjectDespawned e)
+    {
+        objects.remove(e.getGameObject());
+    }
+
+    @Subscribe
+    public void onGameStateChanged(GameStateChanged e)
+    {
+        GameState gs = e.getGameState();
+        if (gs == GameState.LOADING || gs == GameState.LOGIN_SCREEN || gs == GameState.HOPPING)
+        {
+            npcs.clear();
+            groundItems.clear();
+            objects.clear();
+        }
+    }
+
+    // ---------------------------------------------------------------- matching helpers
+
+    Collection<NPC> npcs()
+    {
+        return npcs;
+    }
+
+    Map<TileItem, Tile> groundItems()
+    {
+        return groundItems;
+    }
+
+    Collection<GameObject> objects()
+    {
+        return objects;
+    }
+
+    boolean matchesNpc(Cue.Target t, NPC npc)
+    {
+        if (!Cue.TARGET_NPC.equals(t.type)) return false;
+        if (t.id != null) return npc.getId() == t.id;
+        String name = npc.getName();
+        return name != null && t.name != null && Text.removeTags(name).equalsIgnoreCase(t.name);
+    }
+
+    boolean matchesItem(Cue.Target t, int itemId)
+    {
+        if (!Cue.TARGET_GROUND_ITEM.equals(t.type)) return false;
+        if (t.id != null) return itemId == t.id;
+        if (t.name == null) return false;
+        String name = itemNames.computeIfAbsent(itemId, id -> itemManager.getItemComposition(id).getName());
+        return t.name.equalsIgnoreCase(name);
+    }
+
+    boolean matchesObjectId(Cue.Target t, int objectId)
+    {
+        if (!Cue.TARGET_OBJECT.equals(t.type)) return false;
+        if (t.id != null) return objectId == t.id;
+        if (t.name == null) return false;
+        String name = objectNames.computeIfAbsent(objectId, id ->
+        {
+            net.runelite.api.ObjectComposition def = client.getObjectDefinition(id);
+            return def == null ? "" : def.getName();
+        });
+        return t.name.equalsIgnoreCase(name);
+    }
+
+    boolean matchesObject(Cue.Target t, GameObject o)
+    {
+        return matchesObjectId(t, o.getId());
+    }
+
+    // ---------------------------------------------------------------- per-tick work (client thread)
+
+    @Subscribe
+    public void onGameTick(GameTick tick)
+    {
+        Active a = active;
+        if (!config.enabled() || a == null || client.getGameState() != GameState.LOGGED_IN)
+        {
+            applyMarkers(null, null, null);
+            return;
+        }
+
+        locateTarget(a);
+
+        if (config.autoAdvance() && a.cue.conditions != null && !a.cue.conditions.isEmpty()
+            && !suppressed.contains(a.key()) && allConditionsMet(a.cue))
+        {
+            advance(a);
+        }
+    }
+
+    /** Finds the first visible target (or the area) and points the arrow / map marker at it. */
+    private void locateTarget(Active a)
+    {
+        Cue cue = a.cue;
+        NPC foundNpc = null;
+        WorldPoint foundPoint = null;
+
+        if (cue.targets != null)
+        {
+            search:
+            for (Cue.Target t : cue.targets)
+            {
+                if (Cue.TARGET_NPC.equals(t.type))
+                {
+                    for (NPC n : npcs)
+                    {
+                        if (matchesNpc(t, n))
+                        {
+                            foundNpc = n;
+                            break search;
+                        }
+                    }
+                }
+                else if (Cue.TARGET_GROUND_ITEM.equals(t.type))
+                {
+                    for (Map.Entry<TileItem, Tile> en : groundItems.entrySet())
+                    {
+                        if (matchesItem(t, en.getKey().getId()))
+                        {
+                            foundPoint = en.getValue().getWorldLocation();
+                            break search;
+                        }
+                    }
+                }
+                else if (Cue.TARGET_OBJECT.equals(t.type))
+                {
+                    for (GameObject o : objects)
+                    {
+                        if (matchesObject(t, o))
+                        {
+                            foundPoint = o.getWorldLocation();
+                            break search;
+                        }
+                    }
+                }
+            }
+        }
+
+        if (foundNpc == null && foundPoint == null && cue.area != null)
+        {
+            foundPoint = new WorldPoint(cue.area.x, cue.area.y, cue.area.plane);
+        }
+        applyMarkers(foundNpc, foundPoint, a.displayText());
+    }
+
+    private void applyMarkers(NPC npc, WorldPoint wp, String label)
+    {
+        boolean wantArrow = config.showHintArrow() && (npc != null || wp != null);
+        String arrowWant = !wantArrow ? null : (npc != null ? "npc:" + npc.getIndex() : "wp:" + wp);
+        if (!Objects.equals(arrowWant, arrowKey))
+        {
+            // Only clear an arrow we set ourselves, so we never wipe Quest Helper's.
+            if (arrowWant == null)
+            {
+                client.clearHintArrow();
+            }
+            else if (npc != null)
+            {
+                client.setHintArrow(npc);
+            }
+            else
+            {
+                client.setHintArrow(wp);
+            }
+            arrowKey = arrowWant;
+        }
+
+        WorldPoint mapWp = npc != null ? npc.getWorldLocation() : wp;
+        String mapWant = config.showWorldMapPoint() && mapWp != null ? mapWp.toString() : null;
+        if (!Objects.equals(mapWant, mapKey))
+        {
+            if (mapPoint != null)
+            {
+                worldMapPointManager.remove(mapPoint);
+                mapPoint = null;
+            }
+            if (mapWant != null)
+            {
+                mapPoint = WorldMapPoint.builder()
+                    .worldPoint(mapWp)
+                    .image(mapIcon())
+                    .tooltip(label)
+                    .snapToEdge(true)
+                    .jumpOnClick(true)
+                    .build();
+                worldMapPointManager.add(mapPoint);
+            }
+            mapKey = mapWant;
+        }
+    }
+
+    private BufferedImage mapIcon()
+    {
+        if (mapIcon == null)
+        {
+            BufferedImage img = new BufferedImage(20, 20, BufferedImage.TYPE_INT_ARGB);
+            Graphics2D g = img.createGraphics();
+            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g.setColor(new Color(255, 215, 0));
+            g.fillOval(2, 2, 16, 16);
+            g.setColor(Color.BLACK);
+            g.drawOval(2, 2, 16, 16);
+            g.dispose();
+            mapIcon = img;
+        }
+        return mapIcon;
+    }
+
+    // ---------------------------------------------------------------- completion conditions
+
+    private boolean allConditionsMet(Cue cue)
+    {
+        for (Cue.Condition c : cue.conditions)
+        {
+            if (!conditionMet(cue, c)) return false;
+        }
+        return true;
+    }
+
+    private boolean conditionMet(Cue cue, Cue.Condition c)
+    {
+        if (c == null || c.type == null) return false;
+        try
+        {
+            switch (c.type)
+            {
+                case Cue.COND_HAS_ITEMS:
+                    return hasRequiredItems(cue);
+                case Cue.COND_AT_AREA:
+                {
+                    Player p = client.getLocalPlayer();
+                    if (cue.area == null || p == null) return false;
+                    WorldPoint w = p.getWorldLocation();
+                    return w.getPlane() == cue.area.plane
+                        && Math.max(Math.abs(w.getX() - cue.area.x), Math.abs(w.getY() - cue.area.y)) <= cue.area.radius;
+                }
+                case Cue.COND_SKILL_LEVEL:
+                    return client.getRealSkillLevel(Skill.valueOf(c.skill)) >= c.level;
+                case Cue.COND_QUEST_STARTED:
+                    return Quest.valueOf(c.quest).getState(client) != QuestState.NOT_STARTED;
+                case Cue.COND_QUEST_COMPLETE:
+                    return Quest.valueOf(c.quest).getState(client) == QuestState.FINISHED;
+                default:
+                    return false;
+            }
+        }
+        catch (RuntimeException ex)
+        {
+            log.debug("Condition {} failed to evaluate for {}", c.type, cue.step, ex);
+            return false;
+        }
+    }
+
+    private boolean hasRequiredItems(Cue cue)
+    {
+        if (cue.items == null) return false;
+        ItemContainer inv = client.getItemContainer(INVENTORY_CONTAINER_ID);
+        if (inv == null) return false;
+        Map<Integer, Integer> counts = new HashMap<>();
+        for (Item it : inv.getItems())
+        {
+            if (it != null && it.getId() > 0)
+            {
+                counts.merge(it.getId(), it.getQuantity(), Integer::sum);
+            }
+        }
+        boolean anyRequired = false;
+        for (Cue.CueItem ci : cue.items)
+        {
+            if (!ci.required) continue;
+            anyRequired = true;
+            if (counts.getOrDefault(ci.id, 0) < ci.qty) return false;
+        }
+        return anyRequired;
+    }
+
+    private void advance(Active a)
+    {
+        String key = a.key();
+        if (!autoDone.add(key)) return;
+
+        client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "BRUHsailer: step done. Untick it in the panel to undo.", null);
+        SwingUtilities.invokeLater(() ->
+        {
+            if (a.bulletIdx >= 0)
+            {
+                state.setBulletComplete(a.step, a.bulletIdx, true);
+            }
+            else
+            {
+                state.setComplete(a.step, true);
+            }
+        });
+    }
+}

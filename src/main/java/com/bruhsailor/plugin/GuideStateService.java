@@ -247,6 +247,16 @@ public class GuideStateService
         bus.post(new GuideStateChanged(current, current, true));
     }
 
+    /** Sets a bullet's checked state explicitly (used by auto-advance); no-op if already in that state. */
+    public void setBulletComplete(StepId id, int idx, boolean done)
+    {
+        String k = bulletKey(id, idx);
+        boolean changed = done ? completedBullets.add(k) : completedBullets.remove(k);
+        if (!changed) return;
+        persistBullets();
+        bus.post(new GuideStateChanged(current, current, true));
+    }
+
     private void persistBullets()
     {
         String joined = completedBullets.stream().sorted().collect(Collectors.joining(","));
