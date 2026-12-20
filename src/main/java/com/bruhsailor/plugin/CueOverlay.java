@@ -51,6 +51,13 @@ public class CueOverlay extends Overlay
         }
         Color color = config.highlightColor();
         Cue cue = a.cue;
+        Player me = client.getLocalPlayer();
+        if (me == null)
+        {
+            return null;
+        }
+        // Highlights are only drawn for things on the floor the player is on; otherwise they show through floors.
+        int plane = me.getWorldLocation().getPlane();
 
         {
             for (Cue.Target t : cue.allTargets())
@@ -59,7 +66,7 @@ public class CueOverlay extends Overlay
                 {
                     for (NPC npc : service.npcs())
                     {
-                        if (service.matchesNpc(t, npc))
+                        if (npc.getWorldLocation().getPlane() == plane && service.matchesNpc(t, npc))
                         {
                             Shape hull = npc.getConvexHull();
                             if (hull != null)
@@ -73,7 +80,7 @@ public class CueOverlay extends Overlay
                 {
                     for (Map.Entry<TileItem, Tile> en : service.groundItems().entrySet())
                     {
-                        if (service.matchesItem(t, en.getKey().getId()))
+                        if (en.getValue().getPlane() == plane && service.matchesItem(t, en.getKey().getId()))
                         {
                             drawTile(g, en.getValue().getLocalLocation(), color);
                         }
@@ -83,7 +90,7 @@ public class CueOverlay extends Overlay
                 {
                     for (GameObject o : service.objects())
                     {
-                        if (service.matchesObject(t, o))
+                        if (o.getPlane() == plane && service.matchesObject(t, o))
                         {
                             Shape hull = o.getConvexHull();
                             if (hull != null)
@@ -98,8 +105,7 @@ public class CueOverlay extends Overlay
 
         if (cue.area != null)
         {
-            Player p = client.getLocalPlayer();
-            if (p != null && p.getWorldLocation().getPlane() == cue.area.plane)
+            if (plane == cue.area.plane)
             {
                 WorldPoint wp = new WorldPoint(cue.area.x, cue.area.y, cue.area.plane);
                 LocalPoint lp = LocalPoint.fromWorld(client.getTopLevelWorldView(), wp);
