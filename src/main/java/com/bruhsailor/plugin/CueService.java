@@ -22,6 +22,7 @@ import net.runelite.api.events.GameObjectDespawned;
 import net.runelite.api.events.GameObjectSpawned;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
+import net.runelite.api.events.MenuOptionClicked;
 import net.runelite.api.events.ItemDespawned;
 import net.runelite.api.events.ItemSpawned;
 import net.runelite.api.events.NpcDespawned;
@@ -62,6 +63,8 @@ public class CueService
 
     /** Raw container id of the player inventory. */
     private static final int INVENTORY_CONTAINER_ID = 93;
+    private static final int EQUIPMENT_CONTAINER_ID = 94;
+    private static final int BANK_CONTAINER_ID = 95;
 
     /** Plugin-message namespace used by the Shortest Path plugin. */
     private static final String SHORTEST_PATH_NAMESPACE = "shortestpath";
@@ -121,6 +124,10 @@ public class CueService
     private final Set<String> suppressed = ConcurrentHashMap.newKeySet();
     private volatile StepId lastStep;
 
+    /** Menu actions seen since the step started (normalised), for USED_ON / TALKED_TO conditions. */
+    private final Set<String> usedOn = ConcurrentHashMap.newKeySet();
+    private final Set<String> talkedTo = ConcurrentHashMap.newKeySet();
+
     // Marker bookkeeping (client thread only).
     private String mapKey;
     private String pathKey;
@@ -163,8 +170,7 @@ public class CueService
 
         for (Cue c : cues.all())
         {
-            if (c.targets == null) continue;
-            for (Cue.Target t : c.targets)
+            for (Cue.Target t : c.allTargets())
             {
                 if (Cue.TARGET_GROUND_ITEM.equals(t.type)) allGroundTargets.add(t);
                 else if (Cue.TARGET_OBJECT.equals(t.type)) allObjectTargets.add(t);
@@ -207,6 +213,8 @@ public class CueService
         {
             suppressed.clear();
             autoDone.clear();
+            usedOn.clear();
+            talkedTo.clear();
             lastStep = cur;
         }
         noteManualUndos();
@@ -461,59 +469,77 @@ public class CueService
         }
     }
 
-    /** Finds the first visible target (or the area) and points the arrow / map marker at it. */
+    /** Finds the nearest visible target (or the area) and points the arrow / map marker at it. */
     private void locateTarget(Active a)
     {
         Cue cue = a.cue;
-        NPC foundNpc = null;
-        WorldPoint foundPoint = null;
+        Player me = client.getLocalPlayer();
+        WorldPoint here = me == null ? null : me.getWorldLocation();
+        NPC bestNpc = null;
+        WorldPoint bestPoint = null;
+        int bestDist = Integer.MAX_VALUE;
 
-        if (cue.targets != null)
+        for (Cue.Target t : cue.allTargets())
         {
-            search:
-            for (Cue.Target t : cue.targets)
+            if (Cue.TARGET_NPC.equals(t.type))
             {
-                if (Cue.TARGET_NPC.equals(t.type))
+                for (NPC n : npcs)
                 {
-                    for (NPC n : npcs)
+                    if (!matchesNpc(t, n)) continue;
+                    int d = distance(here, n.getWorldLocation());
+                    if (d < bestDist)
                     {
-                        if (matchesNpc(t, n))
-                        {
-                            foundNpc = n;
-                            break search;
-                        }
+                        bestDist = d;
+                        bestNpc = n;
+                        bestPoint = null;
                     }
                 }
-                else if (Cue.TARGET_GROUND_ITEM.equals(t.type))
+            }
+            else if (Cue.TARGET_GROUND_ITEM.equals(t.type))
+            {
+                for (Map.Entry<TileItem, Tile> en : groundItems.entrySet())
                 {
-                    for (Map.Entry<TileItem, Tile> en : groundItems.entrySet())
+                    if (!matchesItem(t, en.getKey().getId())) continue;
+                    WorldPoint w = en.getValue().getWorldLocation();
+                    int d = distance(here, w);
+                    if (d < bestDist)
                     {
-                        if (matchesItem(t, en.getKey().getId()))
-                        {
-                            foundPoint = en.getValue().getWorldLocation();
-                            break search;
-                        }
+                        bestDist = d;
+                        bestNpc = null;
+                        bestPoint = w;
                     }
                 }
-                else if (Cue.TARGET_OBJECT.equals(t.type))
+            }
+            else if (Cue.TARGET_OBJECT.equals(t.type))
+            {
+                for (GameObject o : objects)
                 {
-                    for (GameObject o : objects)
+                    if (!matchesObject(t, o)) continue;
+                    WorldPoint w = o.getWorldLocation();
+                    int d = distance(here, w);
+                    if (d < bestDist)
                     {
-                        if (matchesObject(t, o))
-                        {
-                            foundPoint = o.getWorldLocation();
-                            break search;
-                        }
+                        bestDist = d;
+                        bestNpc = null;
+                        bestPoint = w;
                     }
                 }
             }
         }
 
-        if (foundNpc == null && foundPoint == null && cue.area != null)
+        if (bestNpc == null && bestPoint == null && cue.area != null)
         {
-            foundPoint = new WorldPoint(cue.area.x, cue.area.y, cue.area.plane);
+            bestPoint = new WorldPoint(cue.area.x, cue.area.y, cue.area.plane);
         }
-        applyMarkers(foundNpc, foundPoint, a.displayText());
+        applyMarkers(bestNpc, bestPoint, a.displayText());
+    }
+
+    /** Chebyshev distance, with a large penalty for a different floor so same-floor targets win. */
+    private static int distance(WorldPoint from, WorldPoint to)
+    {
+        if (from == null || to == null) return 1_000_000;
+        int d = Math.max(Math.abs(from.getX() - to.getX()), Math.abs(from.getY() - to.getY()));
+        return from.getPlane() == to.getPlane() ? d : d + 10_000;
     }
 
     private void applyMarkers(NPC npc, WorldPoint wp, String label)
@@ -606,7 +632,16 @@ public class CueService
             switch (c.type)
             {
                 case Cue.COND_HAS_ITEMS:
-                    return hasRequiredItems(cue);
+                    return hasRequiredItems(cue, INVENTORY_CONTAINER_ID);
+                case Cue.COND_BANK_HAS_ITEMS:
+                    return hasRequiredItems(cue, BANK_CONTAINER_ID);
+                case Cue.COND_USED_ON:
+                {
+                    String key = cue.use == null ? null : cue.use.menuTarget();
+                    return key != null && usedOn.contains(SentenceIndex.normalize(key));
+                }
+                case Cue.COND_TALKED_TO:
+                    return c.npc != null && talkedTo.contains(SentenceIndex.normalize(c.npc));
                 case Cue.COND_AT_AREA:
                 {
                     Player p = client.getLocalPlayer();
@@ -632,18 +667,16 @@ public class CueService
         }
     }
 
-    private boolean hasRequiredItems(Cue cue)
+    private boolean hasRequiredItems(Cue cue, int containerId)
     {
         if (cue.items == null) return false;
-        ItemContainer inv = client.getItemContainer(INVENTORY_CONTAINER_ID);
-        if (inv == null) return false;
-        Map<Integer, Integer> counts = new HashMap<>();
-        for (Item it : inv.getItems())
+        Map<Integer, Integer> counts = countItems(containerId);
+        if (counts == null) return false;
+        if (containerId == INVENTORY_CONTAINER_ID)
         {
-            if (it != null && it.getId() > 0)
-            {
-                counts.merge(it.getId(), it.getQuantity(), Integer::sum);
-            }
+            // Worn items (amulets, gloves, ...) count as "having" them.
+            Map<Integer, Integer> worn = countItems(EQUIPMENT_CONTAINER_ID);
+            if (worn != null) worn.forEach((id, n) -> counts.merge(id, n, Integer::sum));
         }
         boolean anyRequired = false;
         for (Cue.CueItem ci : cue.items)
@@ -653,6 +686,58 @@ public class CueService
             if (counts.getOrDefault(ci.id, 0) < ci.qty) return false;
         }
         return anyRequired;
+    }
+
+    /** Item id to total quantity for a container, or null if the client has not loaded it. */
+    private Map<Integer, Integer> countItems(int containerId)
+    {
+        ItemContainer container = client.getItemContainer(containerId);
+        if (container == null) return null;
+        Map<Integer, Integer> counts = new HashMap<>();
+        for (Item it : container.getItems())
+        {
+            if (it != null && it.getId() > 0)
+            {
+                counts.merge(it.getId(), it.getQuantity(), Integer::sum);
+            }
+        }
+        return counts;
+    }
+
+    /**
+     * True when the inventory still lacks some of the cue item with this id, so the bank overlay
+     * knows whether to keep pointing at it. Called from the render thread: client reads only.
+     */
+    boolean inventoryLacks(Cue cue, int itemId)
+    {
+        Map<Integer, Integer> counts = countItems(INVENTORY_CONTAINER_ID);
+        if (counts == null) return true;
+        for (Cue.CueItem ci : cue.items)
+        {
+            if (ci.id == itemId)
+            {
+                return counts.getOrDefault(itemId, 0) < ci.qty;
+            }
+        }
+        return false;
+    }
+
+    // ---------------------------------------------------------------- menu clicks (use-on, talk-to)
+
+    @Subscribe
+    public void onMenuOptionClicked(MenuOptionClicked e)
+    {
+        String option = Text.removeTags(e.getMenuOption());
+        String target = Text.removeTags(e.getMenuTarget());
+        if (option == null || target == null) return;
+        if ("Use".equals(option) && target.contains(" -> "))
+        {
+            usedOn.add(SentenceIndex.normalize(target));
+        }
+        else if ("Talk-to".equals(option))
+        {
+            talkedTo.add(SentenceIndex.normalize(target));
+        }
     }
 
     private void advance(Active a)

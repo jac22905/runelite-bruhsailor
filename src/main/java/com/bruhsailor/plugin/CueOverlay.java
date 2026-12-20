@@ -52,9 +52,8 @@ public class CueOverlay extends Overlay
         Color color = config.highlightColor();
         Cue cue = a.cue;
 
-        if (cue.targets != null)
         {
-            for (Cue.Target t : cue.targets)
+            for (Cue.Target t : cue.allTargets())
             {
                 if (Cue.TARGET_NPC.equals(t.type))
                 {

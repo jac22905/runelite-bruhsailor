@@ -6,22 +6,64 @@
       "match": "Grab a knife, jug",
       "text": "Lumbridge Castle: go down the kitchen trapdoor to the cellar. Take a knife, a jug (fill it with water at the kitchen sink), 2 buckets, a cabbage and leather boots.",
       "targets": [
-        { "type": "OBJECT", "name": "Trapdoor" },
-        { "type": "GROUND_ITEM", "name": "Knife", "id": 946 },
-        { "type": "GROUND_ITEM", "name": "Jug", "id": 1935 },
-        { "type": "GROUND_ITEM", "name": "Bucket", "id": 1925 },
-        { "type": "GROUND_ITEM", "name": "Cabbage", "id": 1965 },
-        { "type": "GROUND_ITEM", "name": "Leather boots", "id": 1061 }
+        {
+          "type": "OBJECT",
+          "name": "Trapdoor"
+        },
+        {
+          "type": "GROUND_ITEM",
+          "name": "Knife",
+          "id": 946
+        },
+        {
+          "type": "GROUND_ITEM",
+          "name": "Jug",
+          "id": 1935
+        },
+        {
+          "type": "GROUND_ITEM",
+          "name": "Bucket",
+          "id": 1925
+        },
+        {
+          "type": "GROUND_ITEM",
+          "name": "Cabbage",
+          "id": 1965
+        },
+        {
+          "type": "GROUND_ITEM",
+          "name": "Leather boots",
+          "id": 1061
+        }
       ],
       "items": [
-        { "id": 946, "name": "Knife" },
-        { "id": 1937, "name": "Jug of water" },
-        { "id": 1925, "name": "Bucket", "qty": 2 },
-        { "id": 1965, "name": "Cabbage" },
-        { "id": 1061, "name": "Leather boots", "required": false }
+        {
+          "id": 946,
+          "name": "Knife"
+        },
+        {
+          "id": 1937,
+          "name": "Jug of water"
+        },
+        {
+          "id": 1925,
+          "name": "Bucket",
+          "qty": 2
+        },
+        {
+          "id": 1965,
+          "name": "Cabbage"
+        },
+        {
+          "id": 1061,
+          "name": "Leather boots",
+          "required": false
+        }
       ],
       "conditions": [
-        { "type": "HAS_ITEMS" }
+        {
+          "type": "HAS_ITEMS"
+        }
       ],
       "verified": false
     },
@@ -30,13 +72,344 @@
       "match": "Talk to Duke Horacio",
       "text": "Talk to Duke Horacio (castle second floor, his bedroom) to start Rune Mysteries, then burn logs to 15 Firemaking and bank 5 ashes.",
       "targets": [
-        { "type": "NPC", "name": "Duke Horacio", "id": 815 }
+        {
+          "type": "NPC",
+          "name": "Duke Horacio",
+          "id": 815
+        }
       ],
-      "area": { "x": 3210, "y": 3224, "plane": 1, "radius": 3 },
-      "dialogOptions": [ "Have you any quests for me?", "Yes." ],
+      "area": {
+        "x": 3210,
+        "y": 3224,
+        "plane": 1,
+        "radius": 3
+      },
+      "dialogOptions": [
+        "Have you any quests for me?",
+        "Yes."
+      ],
       "conditions": [
-        { "type": "QUEST_STARTED", "quest": "RUNE_MYSTERIES" },
-        { "type": "SKILL_LEVEL", "skill": "FIREMAKING", "level": 15 }
+        {
+          "type": "QUEST_STARTED",
+          "quest": "RUNE_MYSTERIES"
+        },
+        {
+          "type": "SKILL_LEVEL",
+          "skill": "FIREMAKING",
+          "level": 15
+        }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.1",
+      "match": "Grab 110 logs and bank them",
+      "text": "Chop trees for 110 logs and bank them (burn some to level 15 Firemaking first if you have not).",
+      "targets": [
+        {
+          "type": "OBJECT",
+          "name": "Tree"
+        }
+      ],
+      "bank": "DEPOSIT",
+      "items": [
+        {
+          "id": 1511,
+          "name": "Logs",
+          "qty": 110
+        }
+      ],
+      "conditions": [
+        {
+          "type": "BANK_HAS_ITEMS"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.2",
+      "match": "Grab coins, a knife, 24 logs",
+      "text": "Bank: withdraw coins, a knife, 24 logs, your mind runes and air runes.",
+      "bank": "WITHDRAW",
+      "items": [
+        {
+          "id": 995,
+          "name": "Coins"
+        },
+        {
+          "id": 946,
+          "name": "Knife"
+        },
+        {
+          "id": 1511,
+          "name": "Logs",
+          "qty": 24
+        },
+        {
+          "id": 558,
+          "name": "Mind rune"
+        },
+        {
+          "id": 556,
+          "name": "Air rune"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "HAS_ITEMS"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.2",
+      "match": "Pickpocket men",
+      "text": "Pickpocket Men until you have 235 gp in total.",
+      "targets": [
+        {
+          "type": "NPC",
+          "name": "Man"
+        }
+      ],
+      "items": [
+        {
+          "id": 995,
+          "name": "Coins",
+          "qty": 235
+        }
+      ],
+      "conditions": [
+        {
+          "type": "HAS_ITEMS"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.2",
+      "match": "Fletch the logs into arrow shafts",
+      "text": "Use your knife on your logs to fletch arrow shafts.",
+      "use": {
+        "item": {
+          "id": 946,
+          "name": "Knife"
+        },
+        "withItem": {
+          "id": 1511,
+          "name": "Logs"
+        }
+      },
+      "conditions": [
+        {
+          "type": "USED_ON"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.2",
+      "match": "Talk with Hans",
+      "text": "Talk to Hans (he wanders the Lumbridge courtyard) to check your age.",
+      "targets": [
+        {
+          "type": "NPC",
+          "name": "Hans"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "TALKED_TO",
+          "npc": "Hans"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.2",
+      "match": "Talk to Veos in The Sheared Ram",
+      "text": "Talk to Veos in the Sheared Ram pub to start X Marks the Spot.",
+      "targets": [
+        {
+          "type": "NPC",
+          "name": "Veos"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "QUEST_STARTED",
+          "quest": "X_MARKS_THE_SPOT"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.2",
+      "match": "Buy a spade, hammer and a chisel",
+      "text": "Lumbridge General Store: buy a spade, a hammer and a chisel.",
+      "targets": [
+        {
+          "type": "NPC",
+          "name": "Shop keeper"
+        },
+        {
+          "type": "NPC",
+          "name": "Shop assistant"
+        }
+      ],
+      "items": [
+        {
+          "id": 952,
+          "name": "Spade"
+        },
+        {
+          "id": 2347,
+          "name": "Hammer"
+        },
+        {
+          "id": 1755,
+          "name": "Chisel"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "HAS_ITEMS"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.2",
+      "match": "Talk to father Aereck",
+      "text": "Talk to Father Aereck in the Lumbridge church to start The Restless Ghost.",
+      "targets": [
+        {
+          "type": "NPC",
+          "name": "Father Aereck"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "QUEST_STARTED",
+          "quest": "THE_RESTLESS_GHOST"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.2",
+      "match": "Buy a steel axe from Bob",
+      "text": "Buy a steel axe from Bob's Brilliant Axes.",
+      "targets": [
+        {
+          "type": "NPC",
+          "name": "Bob"
+        }
+      ],
+      "items": [
+        {
+          "id": 1353,
+          "name": "Steel axe"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "HAS_ITEMS"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.3",
+      "match": "go south and do Misthalin Mystery",
+      "text": "Fletch arrow shafts as you move, and complete Misthalin Mystery.",
+      "items": [
+        {
+          "id": 946,
+          "name": "Knife",
+          "required": false
+        },
+        {
+          "id": 1511,
+          "name": "Logs",
+          "required": false
+        }
+      ],
+      "conditions": [
+        {
+          "type": "QUEST_COMPLETE",
+          "quest": "MISTHALIN_MYSTERY"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.3",
+      "match": "Head west to Father Urhney",
+      "text": "Talk to Father Urhney (Lumbridge Swamp) to get a ghostspeak amulet.",
+      "targets": [
+        {
+          "type": "NPC",
+          "name": "Father Urhney"
+        }
+      ],
+      "items": [
+        {
+          "id": 552,
+          "name": "Ghostspeak amulet"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "HAS_ITEMS"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.3",
+      "match": "Grab the leather gloves",
+      "text": "Take the leather gloves from Father Urhney's house.",
+      "targets": [
+        {
+          "type": "GROUND_ITEM",
+          "name": "Leather gloves",
+          "id": 1059
+        }
+      ],
+      "items": [
+        {
+          "id": 1059,
+          "name": "Leather gloves"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "HAS_ITEMS"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.3",
+      "match": "buy 26 wines",
+      "text": "Draynor: buy 26 jugs of wine from Fortunato.",
+      "targets": [
+        {
+          "type": "NPC",
+          "name": "Fortunato"
+        }
+      ],
+      "items": [
+        {
+          "id": 1993,
+          "name": "Jug of wine",
+          "qty": 26
+        }
+      ],
+      "conditions": [
+        {
+          "type": "HAS_ITEMS"
+        }
       ],
       "verified": false
     }

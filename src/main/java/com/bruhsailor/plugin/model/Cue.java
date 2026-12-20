@@ -1,6 +1,7 @@
 package com.bruhsailor.plugin.model;
 
 import com.bruhsailor.plugin.StepId;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -19,6 +20,15 @@ public class Cue
     public static final String COND_SKILL_LEVEL = "SKILL_LEVEL";
     public static final String COND_QUEST_STARTED = "QUEST_STARTED";
     public static final String COND_QUEST_COMPLETE = "QUEST_COMPLETE";
+    /** The items marked required are in the bank (last bank contents the client has seen). */
+    public static final String COND_BANK_HAS_ITEMS = "BANK_HAS_ITEMS";
+    /** The player has used {@link #use} (item on item / item on target) since the step started. */
+    public static final String COND_USED_ON = "USED_ON";
+    /** The player has clicked "Talk-to" on the NPC named in {@link Condition#npc} since the step started. */
+    public static final String COND_TALKED_TO = "TALKED_TO";
+
+    public static final String BANK_WITHDRAW = "WITHDRAW";
+    public static final String BANK_DEPOSIT = "DEPOSIT";
 
     /** Step id such as "1.1.1". */
     public String step;
@@ -31,6 +41,14 @@ public class Cue
     public List<CueItem> items;
     /** Optional location marker (hint arrow, world map point, tile highlight). */
     public Area area;
+    /**
+     * Optional bank step: WITHDRAW highlights the items to take out (when the bank is open) and
+     * DEPOSIT highlights the inventory items to put in. While the bank is closed, banks, bank booths
+     * and bank chests nearby are highlighted as targets.
+     */
+    public String bank;
+    /** Optional "use item on item / on target" step. */
+    public Use use;
     /** Exact chat-menu option texts to highlight when a dialogue choice menu is open. */
     public List<String> dialogOptions;
     /** All conditions must hold for auto-advance. Empty or missing means manual only. */
@@ -40,6 +58,50 @@ public class Cue
 
     // Populated by CueRepository after parse.
     public transient StepId stepId;
+    private transient List<Target> allTargets;
+
+    /** Explicit targets plus the use-on target and the bank targets implied by {@link #bank}. */
+    public List<Target> allTargets()
+    {
+        if (allTargets == null)
+        {
+            List<Target> out = new ArrayList<>();
+            if (targets != null) out.addAll(targets);
+            if (use != null && use.target != null) out.add(use.target);
+            if (bank != null)
+            {
+                out.add(target(TARGET_NPC, "Banker"));
+                out.add(target(TARGET_OBJECT, "Bank booth"));
+                out.add(target(TARGET_OBJECT, "Bank chest"));
+            }
+            allTargets = out;
+        }
+        return allTargets;
+    }
+
+    private static Target target(String type, String name)
+    {
+        Target t = new Target();
+        t.type = type;
+        t.name = name;
+        return t;
+    }
+
+    /** "Use {@link #item} on {@link #withItem} or on {@link #target}". Exactly one of the two is set. */
+    public static class Use
+    {
+        public CueItem item;
+        public CueItem withItem;
+        public Target target;
+
+        /** Name pair as RuneLite shows it in the menu target, e.g. "Knife -> Logs". */
+        public String menuTarget()
+        {
+            if (item == null || item.name == null) return null;
+            String other = withItem != null ? withItem.name : target != null ? target.name : null;
+            return other == null ? null : item.name + " -> " + other;
+        }
+    }
 
     public static class Target
     {
@@ -75,5 +137,7 @@ public class Cue
         public int level;
         /** QUEST_STARTED / QUEST_COMPLETE: net.runelite.api.Quest name, e.g. RUNE_MYSTERIES. */
         public String quest;
+        /** TALKED_TO: exact NPC name. */
+        public String npc;
     }
 }

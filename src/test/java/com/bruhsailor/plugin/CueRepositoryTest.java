@@ -25,7 +25,8 @@ public class CueRepositoryTest
         Cue.TARGET_NPC, Cue.TARGET_OBJECT, Cue.TARGET_GROUND_ITEM));
     private static final Set<String> CONDITION_TYPES = new HashSet<>(Arrays.asList(
         Cue.COND_HAS_ITEMS, Cue.COND_AT_AREA, Cue.COND_SKILL_LEVEL,
-        Cue.COND_QUEST_STARTED, Cue.COND_QUEST_COMPLETE));
+        Cue.COND_QUEST_STARTED, Cue.COND_QUEST_COMPLETE,
+        Cue.COND_BANK_HAS_ITEMS, Cue.COND_USED_ON, Cue.COND_TALKED_TO));
 
     private GuideRepository guide;
     private CueRepository cues;
@@ -114,6 +115,18 @@ public class CueRepositoryTest
                         assertTrue("HAS_ITEMS needs a required item in " + c.step,
                             c.items.stream().anyMatch(i -> i.required));
                         break;
+                    case Cue.COND_BANK_HAS_ITEMS:
+                        assertNotNull("BANK_HAS_ITEMS needs items in " + c.step, c.items);
+                        assertTrue("BANK_HAS_ITEMS needs a required item in " + c.step,
+                            c.items.stream().anyMatch(i -> i.required));
+                        break;
+                    case Cue.COND_USED_ON:
+                        assertNotNull("USED_ON needs a use block in " + c.step, c.use);
+                        assertNotNull("USED_ON needs named items/target in " + c.step, c.use.menuTarget());
+                        break;
+                    case Cue.COND_TALKED_TO:
+                        assertNotNull("TALKED_TO needs npc in " + c.step, cond.npc);
+                        break;
                     case Cue.COND_AT_AREA:
                         assertNotNull("AT_AREA needs an area in " + c.step, c.area);
                         break;
@@ -127,6 +140,31 @@ public class CueRepositoryTest
                         break;
                     default:
                         break;
+                }
+            }
+        }
+    }
+
+    @Test
+    public void bankAndUseBlocksAreWellFormed()
+    {
+        for (Cue c : cues.all())
+        {
+            if (c.bank != null)
+            {
+                assertTrue("bad bank mode in " + c.step,
+                    Cue.BANK_WITHDRAW.equals(c.bank) || Cue.BANK_DEPOSIT.equals(c.bank));
+                assertNotNull("bank cue needs items in " + c.step, c.items);
+            }
+            if (c.use != null)
+            {
+                assertNotNull("use needs an item in " + c.step, c.use.item);
+                assertTrue("use needs an item id in " + c.step, c.use.item.id > 0);
+                assertTrue("use needs exactly one of withItem/target in " + c.step,
+                    (c.use.withItem != null) != (c.use.target != null));
+                if (c.use.withItem != null)
+                {
+                    assertTrue("withItem needs an id in " + c.step, c.use.withItem.id > 0);
                 }
             }
         }

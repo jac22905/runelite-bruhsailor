@@ -45,3 +45,17 @@ outline, in the same spirit as Quest Helper (BSD-2, Zoinkwiz/quest-helper). They
 is on the same floor as the player; otherwise the info box shows "Go up/down a floor". The path line is drawn by
 the Shortest Path plugin (we send it the same `PluginMessage` Quest Helper does), so its colours are set in
 Shortest Path's own settings.
+
+## Bank, "use X on Y", and talk-to cues
+
+- `"bank": "WITHDRAW"` or `"DEPOSIT"` (plus `items`). While the bank is closed the nearest banker, bank booth or
+  bank chest in view is highlighted and arrowed. With the bank open, WITHDRAW outlines the bank items you still
+  lack (only if they are on the visible bank tab, so use the bank search or the right tab) and DEPOSIT outlines the
+  inventory items to put in. Complete with `HAS_ITEMS` (withdraw) or `BANK_HAS_ITEMS` (deposit; uses the bank
+  contents the client last saw, so open the bank once).
+- `"use": {"item": {...}, "withItem": {...}}` or `{"item": {...}, "target": {...}}`. The items are outlined in the
+  inventory and the target is highlighted. `USED_ON` completes once you click "Use" on that pair (names are the
+  in-game item/target names).
+- `TALKED_TO` (with `"npc": "Name"`) completes after you click Talk-to on that NPC during the step.
+- `HAS_ITEMS` counts worn equipment as well as the inventory.
+- Target selection picks the nearest match on your floor.
