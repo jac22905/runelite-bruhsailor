@@ -38,9 +38,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import javax.swing.SwingUtilities;
-import java.awt.Color;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -125,11 +122,30 @@ public class CueService
     private volatile StepId lastStep;
 
     // Marker bookkeeping (client thread only).
-    private String arrowKey;
     private String mapKey;
     private String pathKey;
     private WorldMapPoint mapPoint;
-    private BufferedImage mapIcon;
+
+    /** Where the current cue points; read by the arrow overlays. Null when there is nothing to point at. */
+    static final class Target
+    {
+        final NPC npc;
+        final WorldPoint point;
+
+        Target(NPC npc, WorldPoint point)
+        {
+            this.npc = npc;
+            this.point = point;
+        }
+
+        WorldPoint location()
+        {
+            return npc != null ? npc.getWorldLocation() : point;
+        }
+    }
+
+    private volatile Target target;
+    private volatile String floorHint;
 
     public CueService(Client client, ClientThread clientThread, ItemManager itemManager,
                       WorldMapPointManager worldMapPointManager, GuideRepository repo,
@@ -247,6 +263,17 @@ public class CueService
     Active active()
     {
         return active;
+    }
+
+    Target target()
+    {
+        return target;
+    }
+
+    /** "Go up a floor" style hint when the target is on a different plane, else null. */
+    String floorHint()
+    {
+        return floorHint;
     }
 
     // ---------------------------------------------------------------- spawn tracking
@@ -491,27 +518,25 @@ public class CueService
 
     private void applyMarkers(NPC npc, WorldPoint wp, String label)
     {
-        boolean wantArrow = config.showHintArrow() && (npc != null || wp != null);
-        String arrowWant = !wantArrow ? null : (npc != null ? "npc:" + npc.getIndex() : "wp:" + wp);
-        if (!Objects.equals(arrowWant, arrowKey))
-        {
-            // Only clear an arrow we set ourselves, so we never wipe Quest Helper's.
-            if (arrowWant == null)
-            {
-                client.clearHintArrow();
-            }
-            else if (npc != null)
-            {
-                client.setHintArrow(npc);
-            }
-            else
-            {
-                client.setHintArrow(wp);
-            }
-            arrowKey = arrowWant;
-        }
-
         WorldPoint mapWp = npc != null ? npc.getWorldLocation() : wp;
+
+        // The arrow overlays read this snapshot. We draw our own arrows (like Quest Helper) rather than
+        // using the game's hint arrow, so we can hide them when the target is on another floor.
+        target = config.showHintArrow() && (npc != null || wp != null) ? new Target(npc, wp) : null;
+
+        Player me = client.getLocalPlayer();
+        String hint = null;
+        if (mapWp != null && me != null)
+        {
+            int diff = mapWp.getPlane() - me.getWorldLocation().getPlane();
+            if (diff != 0)
+            {
+                int n = Math.abs(diff);
+                hint = (diff > 0 ? "Go up " : "Go down ") + (n == 1 ? "a floor" : n + " floors");
+            }
+        }
+        floorHint = hint;
+
         String mapWant = config.showWorldMapPoint() && mapWp != null ? mapWp.toString() : null;
         if (!Objects.equals(mapWant, mapKey))
         {
@@ -545,6 +570,11 @@ public class CueService
             else
             {
                 Map<String, Object> data = new HashMap<>();
+                // Same message shape Quest Helper sends: start (player) and target.
+                if (me != null)
+                {
+                    data.put("start", me.getWorldLocation());
+                }
                 data.put("target", mapWp);
                 bus.post(new PluginMessage(SHORTEST_PATH_NAMESPACE, "path", data));
             }
@@ -554,19 +584,7 @@ public class CueService
 
     private BufferedImage mapIcon()
     {
-        if (mapIcon == null)
-        {
-            BufferedImage img = new BufferedImage(20, 20, BufferedImage.TYPE_INT_ARGB);
-            Graphics2D g = img.createGraphics();
-            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g.setColor(new Color(255, 215, 0));
-            g.fillOval(2, 2, 16, 16);
-            g.setColor(Color.BLACK);
-            g.drawOval(2, 2, 16, 16);
-            g.dispose();
-            mapIcon = img;
-        }
-        return mapIcon;
+        return CueArrows.icon(config.highlightColor());
     }
 
     // ---------------------------------------------------------------- completion conditions

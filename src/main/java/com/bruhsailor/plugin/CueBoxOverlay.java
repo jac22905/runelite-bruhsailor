@@ -43,6 +43,15 @@ public class CueBoxOverlay extends OverlayPanel
             .left(a.displayText())
             .build());
 
+        String floor = service.floorHint();
+        if (floor != null)
+        {
+            panelComponent.getChildren().add(LineComponent.builder()
+                .left(floor)
+                .leftColor(config.highlightColor())
+                .build());
+        }
+
         if (a.cue.items != null)
         {
             for (Cue.CueItem ci : a.cue.items)

@@ -33,8 +33,8 @@ public interface CueConfig extends Config
 
     @ConfigItem(
         keyName = "showHintArrow",
-        name = "Hint arrow",
-        description = "Show the yellow hint arrow (also points on the minimap) at the current target",
+        name = "Target arrow",
+        description = "Show an arrow over the current target in the world and on the minimap, plus a world-map marker",
         position = 2
     )
     default boolean showHintArrow()

@@ -13,7 +13,7 @@ has a cue is the active one.
 | `text` | Short instruction for the on-screen box (falls back to the sentence). |
 | `targets` | `NPC`, `OBJECT` or `GROUND_ITEM`, each with `name` and/or `id`. `id` wins when present. |
 | `items` | Inventory highlights: `id`, `name`, `qty` (default 1), `required` (default true). |
-| `area` | Optional `x`, `y`, `plane`, `radius` marker: tile highlight, hint arrow, world map point. |
+| `area` | Optional `x`, `y`, `plane`, `radius` marker: tile highlight, target arrow, world map point. |
 | `dialogOptions` | Exact chat-menu option texts; the matching option's text turns blue when a "Select an Option" menu is open. |
 | `conditions` | All must hold to auto-advance. Omit for manual-only. |
 | `verified` | Flip to `true` once confirmed in game. |
@@ -37,3 +37,11 @@ and info panel show NPC ids, object ids, item ids and your world tile.
 
 `./gradlew test` fails if a cue's `match` hits zero or several sentences, if a target or condition
 type is invalid, or if a skill or quest name does not exist.
+
+## Arrows and path
+
+Target arrows are drawn by the plugin itself (world, minimap, world map) in the highlight colour with a black
+outline, in the same spirit as Quest Helper (BSD-2, Zoinkwiz/quest-helper). They are only drawn when the target
+is on the same floor as the player; otherwise the info box shows "Go up/down a floor". The path line is drawn by
+the Shortest Path plugin (we send it the same `PluginMessage` Quest Helper does), so its colours are set in
+Shortest Path's own settings.
