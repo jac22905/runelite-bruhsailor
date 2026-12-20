@@ -59,3 +59,10 @@ Shortest Path's own settings.
 - `TALKED_TO` (with `"npc": "Name"`) completes after you click Talk-to on that NPC during the step.
 - `HAS_ITEMS` counts worn equipment as well as the inventory.
 - Target selection picks the nearest match on your floor.
+
+## Stages
+
+Several cues can share one `match`, so one guide sentence becomes ordered stages (for example talk to Duke, burn
+logs to 15, bank ashes). The plugin shows the first stage whose conditions are not yet met, judged from game state
+every tick, and ticks the sentence when every stage is done. List them in order. A stage with no `conditions` is
+manual and holds the sentence open, so put it last.

@@ -75,15 +75,19 @@ public class CueService
         final StepId step;
         /** Bullet index, or -1 when the sentence has no checkbox (then the whole step completes). */
         final int bulletIdx;
+        /** The stage being shown now. */
         final Cue cue;
         final String sentenceText;
+        /** All stages of this sentence in order (one entry when the sentence has a single cue). */
+        final List<Cue> stages;
 
-        Active(StepId step, int bulletIdx, Cue cue, String sentenceText)
+        Active(StepId step, int bulletIdx, Cue cue, String sentenceText, List<Cue> stages)
         {
             this.step = step;
             this.bulletIdx = bulletIdx;
             this.cue = cue;
             this.sentenceText = sentenceText;
+            this.stages = stages;
         }
 
         String key()
@@ -226,17 +230,18 @@ public class CueService
             Step step = repo.findById(cur).orElse(null);
             if (step != null && !list.isEmpty())
             {
-                outer:
                 for (SentenceIndex.Sentence s : SentenceIndex.of(step))
                 {
                     if (s.bulletIdx >= 0 && state.isBulletComplete(cur, s.bulletIdx)) continue;
+                    List<Cue> stages = new ArrayList<>();
                     for (Cue c : list)
                     {
-                        if (SentenceIndex.matches(s, c.match))
-                        {
-                            next = new Active(cur, s.bulletIdx, c, s.text);
-                            break outer;
-                        }
+                        if (SentenceIndex.matches(s, c.match)) stages.add(c);
+                    }
+                    if (!stages.isEmpty())
+                    {
+                        next = new Active(cur, s.bulletIdx, stages.get(0), s.text, stages);
+                        break;
                     }
                 }
             }
@@ -460,13 +465,53 @@ public class CueService
             return;
         }
 
+        a = pickStage(a);
         locateTarget(a);
 
-        if (config.autoAdvance() && a.cue.conditions != null && !a.cue.conditions.isEmpty()
-            && !suppressed.contains(a.key()) && allConditionsMet(a.cue))
+        if (config.autoAdvance() && !suppressed.contains(a.key()) && allStagesDone(a))
         {
             advance(a);
         }
+    }
+
+    /** True when a stage has completion conditions and they all hold. */
+    private boolean stageDone(Cue stage)
+    {
+        return stage.conditions != null && !stage.conditions.isEmpty() && allConditionsMet(stage);
+    }
+
+    private boolean allStagesDone(Active a)
+    {
+        for (Cue stage : a.stages)
+        {
+            if (!stageDone(stage)) return false;
+        }
+        return true;
+    }
+
+    /**
+     * Shows the first stage that is not finished yet (the last stage when all are). Stage progress is
+     * read from game state each tick, so it does not matter in which order the player did them.
+     */
+    private Active pickStage(Active a)
+    {
+        if (a.stages.size() < 2) return a;
+        Cue chosen = a.stages.get(a.stages.size() - 1);
+        for (Cue stage : a.stages)
+        {
+            if (!stageDone(stage))
+            {
+                chosen = stage;
+                break;
+            }
+        }
+        if (chosen == a.cue) return a;
+        Active next = new Active(a.step, a.bulletIdx, chosen, a.sentenceText, a.stages);
+        if (active == a)
+        {
+            active = next;
+        }
+        return next;
     }
 
     /** Finds the nearest visible target (or the area) and points the arrow / map marker at it. */

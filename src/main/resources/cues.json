@@ -70,7 +70,7 @@
     {
       "step": "1.1.1",
       "match": "Talk to Duke Horacio",
-      "text": "Talk to Duke Horacio (castle second floor, his bedroom) to start Rune Mysteries, then burn logs to 15 Firemaking and bank 5 ashes.",
+      "text": "Talk to Duke Horacio (castle second floor, his bedroom) to start Rune Mysteries.",
       "targets": [
         {
           "type": "NPC",
@@ -92,11 +92,48 @@
         {
           "type": "QUEST_STARTED",
           "quest": "RUNE_MYSTERIES"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.1",
+      "match": "Talk to Duke Horacio",
+      "text": "Burn logs with your tinderbox until you reach level 15 Firemaking (keep the ashes).",
+      "use": {
+        "item": {
+          "id": 590,
+          "name": "Tinderbox"
         },
+        "withItem": {
+          "id": 1511,
+          "name": "Logs"
+        }
+      },
+      "conditions": [
         {
           "type": "SKILL_LEVEL",
           "skill": "FIREMAKING",
           "level": 15
+        }
+      ],
+      "verified": false
+    },
+    {
+      "step": "1.1.1",
+      "match": "Talk to Duke Horacio",
+      "text": "Bank 5 ashes.",
+      "bank": "DEPOSIT",
+      "items": [
+        {
+          "id": 592,
+          "name": "Ashes",
+          "qty": 5
+        }
+      ],
+      "conditions": [
+        {
+          "type": "BANK_HAS_ITEMS"
         }
       ],
       "verified": false
