@@ -64,7 +64,7 @@ public class CueMinimapOverlay extends Overlay
                 Point p = Perspective.localToMinimap(client, lp);
                 if (p != null)
                 {
-                    CueArrows.draw(g, p.x, p.y - 2, 0, 0.6, config.highlightColor());
+                    CueArrows.draw(g, p.getX(), p.getY() - 2, 0, 0.6, config.highlightColor());
                     return null;
                 }
             }
@@ -82,8 +82,8 @@ public class CueMinimapOverlay extends Overlay
         // World (x east, y north) -> screen offset, rotated by camera yaw.
         double sx = ux * Math.cos(yaw) + uy * Math.sin(yaw);
         double sy = -(uy * Math.cos(yaw) - ux * Math.sin(yaw));
-        int ax = centre.x + (int) Math.round(sx * EDGE_RADIUS);
-        int ay = centre.y + (int) Math.round(sy * EDGE_RADIUS);
+        int ax = centre.getX() + (int) Math.round(sx * EDGE_RADIUS);
+        int ay = centre.getY() + (int) Math.round(sy * EDGE_RADIUS);
         // Base arrow points down (+y on screen); rotate so it points along (sx, sy).
         double angle = Math.atan2(-sx, sy);
         CueArrows.draw(g, ax, ay, angle, 0.6, config.highlightColor());
