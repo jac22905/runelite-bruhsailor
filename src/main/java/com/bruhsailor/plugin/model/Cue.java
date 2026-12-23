@@ -45,6 +45,10 @@ public class Cue
     public static final String COND_LACKS_ITEMS = "LACKS_ITEMS";
     /** A message box or menu title containing {@link Condition#text} was shown while standing in the area. */
     public static final String COND_MESSAGE = "MESSAGE";
+    /** Bit {@link Condition#bit} of player variable {@link Condition#varp} is set, e.g. an achievement diary task. */
+    public static final String COND_VARP_BIT = "VARP_BIT";
+    /** Game variable {@link Condition#varbit} is at least {@link Condition#level}. */
+    public static final String COND_VARBIT = "VARBIT";
     /** The object {@link Condition#object} is in view; it must also be one of the cue's targets. */
     public static final String COND_OBJECT_PRESENT = "OBJECT_PRESENT";
 
@@ -179,6 +183,11 @@ public class Cue
         public String quest;
         /** TALKED_TO / KILLED: exact NPC name. */
         public String npc;
+        /** VARP_BIT: player variable id and bit number. */
+        public int varp;
+        public int bit;
+        /** VARBIT: varbit id. */
+        public int varbit;
         /** OBJECT_PRESENT: object id, e.g. a lever in its "up" position. */
         public int object;
         /** MESSAGE: text to look for, ignoring case. */

@@ -1122,6 +1122,10 @@ public class CueService
             {
                 case Cue.COND_HAS_ITEMS:
                     return hasRequiredItems(cue, INVENTORY_CONTAINER_ID);
+                case Cue.COND_VARP_BIT:
+                    return (client.getVarpValue(c.varp) >> c.bit & 1) == 1;
+                case Cue.COND_VARBIT:
+                    return client.getVarbitValue(c.varbit) >= Math.max(1, c.level);
                 case Cue.COND_OBJECT_PRESENT:
                     for (Cue.Target t : cue.allTargets())
                     {

@@ -3,11 +3,6 @@ shop from its name, so without this such a line points at the middle of the town
 (step, words in the line) -> (shopkeeper, spawn to use when several share the name)"""
 SHOPS={
  ('1.1.9','lovecraft'):('Ezekial Lovecraft',None),
- ('1.1.11','raw chicken, three raw beef'):('Wydin',None),
- ('1.1.11','woad leaves'):('Wyson the gardener',None),
- ('1.1.13','buy 100 mind'):('Aubury',None),
- ('1.1.15','steel nails'):('Sawmill operator',(3302,3492)),
- ('1.1.17','shears'):('Jennifer',None),
  ('1.2.1','chronicle cards'):('Diango',None),
  ('1.2.2','run to betty'):('Betty',None),
  ('1.2.9','mage arena'):('Lundail',None),
@@ -43,7 +38,6 @@ def add_shops(cues,sentences,spawns):
         line=next((norm(x['t']) for x in sentences[c['step']] if norm(c['match']) in norm(x['t'])),'')
         for (step,words),(name,at) in SHOPS.items():
             if c['step']!=step or words not in line: continue
-            if c['step']=='1.1.17' and 'Shears' not in c['text']: continue   # the chef's hat is sold next door
             s=[n for n in spawns if n['name']==name and (at is None or (abs(n['x']-at[0])<9 and abs(n['y']-at[1])<9))]
             t={'type':'NPC','name':name}
             if s:

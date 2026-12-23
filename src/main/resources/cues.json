@@ -2690,7 +2690,7 @@
   {
    "step": "1.1.7",
    "match": "Restore your prayer at the",
-   "text": "Pray at the altar in the East Ardougne church.",
+   "text": "Restore your prayer at the altar in the East Ardougne church.",
    "targets": [
     {
      "type": "OBJECT",
@@ -2713,8 +2713,9 @@
    "onTheWay": true,
    "conditions": [
     {
-     "type": "MESSAGE",
-     "text": "prayer points"
+     "type": "VARP_BIT",
+     "varp": 1196,
+     "bit": 4
     }
    ],
    "verified": false
@@ -2739,8 +2740,9 @@
    "onTheWay": true,
    "conditions": [
     {
-     "type": "TALKED_TO",
-     "npc": "Probita"
+     "type": "VARP_BIT",
+     "varp": 1196,
+     "bit": 12
     }
    ],
    "verified": false
@@ -2845,25 +2847,8 @@
   },
   {
    "step": "1.1.8",
-   "match": "Do Sheep Herder while fletching",
-   "text": "Start Sheep Herder: talk to Councillor Halgrive.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Councillor Halgrive",
-     "id": 8765
-    }
-   ],
-   "area": {
-    "x": 2615,
-    "y": 3298,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "What's wrong?",
-    "Yes."
-   ],
+   "match": "Do Sheep Herder while",
+   "text": "Start Sheep Herder.",
    "guide": "SHEEP_HERDER",
    "conditions": [
     {
@@ -2871,13 +2856,12 @@
      "quest": "SHEEP_HERDER"
     }
    ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
    "step": "1.1.8",
-   "match": "Do Sheep Herder while fletching",
-   "text": "Complete Sheep Herder.",
+   "match": "Do Sheep Herder while",
+   "text": "Complete Sheep Herder, fletching logs as you go. Bring a spade.",
    "guide": "SHEEP_HERDER",
    "conditions": [
     {
@@ -2885,81 +2869,44 @@
      "quest": "SHEEP_HERDER"
     }
    ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
    "step": "1.1.8",
-   "match": "Do Sheep Herder while fletching",
-   "text": "Do Sheep Herder while fletching more logs, bring a spade to dig up clue hunter gloves and boots (http://i.imgur.com/sOD5Zhz.png)",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.9",
-   "match": "Take your gp, a small",
-   "text": "Buy Swamp paste, 7 x Soda ash, 7 x Bucket of sand, Cake tin, Glassblowing pipe.",
+   "match": "Do Sheep Herder while",
+   "text": "Dig by the oak tree south-west of the Fishing Guild for the clue hunter gloves and boots.",
+   "area": {
+    "x": 2579,
+    "y": 3378,
+    "plane": 0,
+    "radius": 2
+   },
    "items": [
     {
-     "id": 1941,
-     "name": "Swamp paste"
+     "id": 19691,
+     "name": "Clue hunter gloves"
     },
     {
-     "id": 1781,
-     "name": "Soda ash",
-     "qty": 7
-    },
-    {
-     "id": 1783,
-     "name": "Bucket of sand",
-     "qty": 7
-    },
-    {
-     "id": 1887,
-     "name": "Cake tin"
-    },
-    {
-     "id": 1785,
-     "name": "Glassblowing pipe"
+     "id": 19695,
+     "name": "Clue hunter boots"
     }
    ],
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Trader Crewmember",
-     "id": 1334
-    }
-   ],
-   "area": {
-    "x": 2759,
-    "y": 3239,
-    "plane": 0,
-    "radius": 5
-   },
    "conditions": [
     {
      "type": "HAS_ITEMS"
     }
    ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
    "step": "1.1.9",
-   "match": "Take your gp, a small",
-   "text": "Take your gp, a small fishing net, knife and 5 more logs (if you are running low: make sure to leave 10 in the bank for future quests), fletch as you move and take the boat to Brimhaven, buy a swamp paste, 7 soda ash, 7 buckets of sand, a cake tin and a glassblowing pipe from Trader Stan.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Trader Crewmember",
-     "id": 1334
-    }
-   ],
+   "match": "Take your gp, a",
+   "text": "Take your coins, small fishing net, knife and 5 logs from the bank. Leave 10 logs in the bank.",
    "area": {
-    "x": 2759,
-    "y": 3239,
+    "x": 2655,
+    "y": 3283,
     "plane": 0,
-    "radius": 5
+    "radius": 6
    },
    "items": [
     {
@@ -2978,7 +2925,64 @@
      "id": 1511,
      "name": "Logs",
      "qty": 5
-    },
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.9",
+   "match": "Take your gp, a",
+   "text": "Take the boat to Brimhaven from the Ardougne docks.",
+   "onTheWay": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Captain Barnaby",
+     "id": 8764
+    }
+   ],
+   "area": {
+    "x": 2683,
+    "y": 3275,
+    "plane": 0,
+    "radius": 4
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2760,
+      "y": 3230,
+      "plane": 0,
+      "radius": 40
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.9",
+   "match": "Take your gp, a",
+   "text": "Buy 1 swamp paste, 7 soda ash, 7 buckets of sand, a cake tin and a glassblowing pipe from the trader.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Trader Crewmember",
+     "id": 1329
+    }
+   ],
+   "area": {
+    "x": 2760,
+    "y": 3239,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
     {
      "id": 1941,
      "name": "Swamp paste"
@@ -3002,8 +3006,161 @@
      "name": "Glassblowing pipe"
     }
    ],
-   "verified": false,
-   "generated": true
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.9",
+   "match": "Fish an anchovy or",
+   "text": "Fish a shrimp or anchovy on the Fishing Platform, after the quest.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Fishing spot",
+     "id": 1514
+    }
+   ],
+   "area": {
+    "x": 2790,
+    "y": 3276,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 303,
+     "name": "Small fishing net"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "VARP_BIT",
+     "varp": 1196,
+     "bit": 19
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.9",
+   "match": "Continue Tribal Totem to",
+   "text": "Continue Tribal Totem until you have the totem.",
+   "guide": "TRIBAL_TOTEM",
+   "items": [
+    {
+     "id": 1857,
+     "name": "Totem"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.9",
+   "match": "Sell 73 silk back",
+   "text": "Take 73 silk from the bank. Leave 11 there.",
+   "area": {
+    "x": 2655,
+    "y": 3283,
+    "plane": 0,
+    "radius": 6
+   },
+   "items": [
+    {
+     "id": 950,
+     "name": "Silk",
+     "qty": 73
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.9",
+   "match": "Sell 73 silk back",
+   "text": "Sell the silk to the Silk merchant for 60 coins each.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Silk merchant",
+     "id": 8728
+    }
+   ],
+   "area": {
+    "x": 2656,
+    "y": 3301,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 950,
+     "name": "Silk"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "LACKS_ITEMS"
+    },
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.9",
+   "match": "Sell 73 silk back",
+   "text": "Sell any oyster pearls at the general store.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Aemad",
+     "id": 8682
+    },
+    {
+     "type": "NPC",
+     "name": "Kortan",
+     "id": 8683
+    }
+   ],
+   "area": {
+    "x": 2613,
+    "y": 3294,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 411,
+     "name": "Oyster pearl"
+    },
+    {
+     "id": 413,
+     "name": "Oyster pearls"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "LACKS_ITEMS"
+    },
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
   },
   {
    "step": "1.1.9",
@@ -3083,19 +3240,6 @@
   },
   {
    "step": "1.1.9",
-   "match": "Fish an anchovy or shrimp",
-   "text": "Fish an anchovy or shrimp after the quest for Ardy diary.",
-   "conditions": [
-    {
-     "type": "DIARY_TASK",
-     "level": 1
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.9",
    "match": "Buy a raw sardine, two",
    "text": "Buy Raw sardine, 2 x Fishing rod, Fly fishing rod, Harpoon, 10 x Fishing bait, Lobster pot.",
    "items": [
@@ -3148,69 +3292,36 @@
    }
   },
   {
-   "step": "1.1.9",
-   "match": "Continue Tribal Totem to the",
-   "text": "Continue Tribal Totem to the point where you collect the totem.",
-   "guide": "TRIBAL_TOTEM",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.9",
-   "match": "Continue Tribal Totem to the",
-   "text": "Collect Totem.",
+   "step": "1.1.10",
+   "match": "Put the cards in",
+   "text": "Use the teleport cards on the Chronicle.",
    "items": [
     {
-     "id": 1857,
-     "name": "Totem"
-    }
-   ],
-   "targets": [
-    {
-     "type": "GROUND_ITEM",
-     "name": "Totem",
-     "id": 1857
+     "id": 13658,
+     "name": "Teleport card"
     }
    ],
    "conditions": [
     {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.9",
-   "match": "Sell 73 silk back to",
-   "text": "Sell 73 silk back to the trader (leave 11 in the bank) for 60gp each and sell your oyster pearls to the general store.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.10",
-   "match": "talk to the restless ghost",
-   "text": "Teleport to Lumbridge, then continue The Restless Ghost: talk to the ghost.",
-   "guide": "THE_RESTLESS_GHOST",
-   "conditions": [
-    {
-     "type": "QUEST_PROGRESS",
-     "quest": "THE_RESTLESS_GHOST",
-     "level": 3
+     "type": "LACKS_ITEMS"
     }
    ],
    "verified": false
   },
   {
    "step": "1.1.10",
-   "match": "skull from the altar for Restless Ghost",
-   "text": "Continue The Restless Ghost: get the ghost's skull from the altar in the Wizards' Tower basement.",
-   "guide": "THE_RESTLESS_GHOST",
+   "match": "Fletching as you move,",
+   "text": "Bring the air talisman to Sedridor in the Wizards' Tower basement and get the research package. Fletch as you move.",
+   "guide": "RUNE_MYSTERIES",
+   "items": [
+    {
+     "id": 290,
+     "name": "Research package"
+    }
+   ],
    "conditions": [
     {
-     "type": "QUEST_PROGRESS",
-     "quest": "THE_RESTLESS_GHOST",
-     "level": 4
+     "type": "HAS_ITEMS"
     }
    ],
    "verified": false
@@ -3298,6 +3409,19 @@
      "quest": "TRIBAL_TOTEM"
     }
    ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.10",
+   "match": "Teleport to Lumbridge (optional: minigame",
+   "text": "Teleport to Lumbridge (optional: minigame teleport to clan wars first to restore run energy), talk to the restless ghost.",
+   "area": {
+    "x": 3222,
+    "y": 3218,
+    "plane": 0,
+    "radius": 10
+   },
    "verified": false,
    "generated": true
   },
@@ -3445,13 +3569,6 @@
   },
   {
    "step": "1.1.10",
-   "match": "Put the cards in the",
-   "text": "Put the cards in the chronicle.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.10",
    "match": "Grab the air talisman, a",
    "text": "Grab Air talisman, Knife, Logs from the bank.",
    "items": [
@@ -3479,60 +3596,875 @@
   },
   {
    "step": "1.1.10",
-   "match": "Fletching as you move, head",
-   "text": "Talk to Sedridor.",
+   "match": "Grab the ghost’s skull from",
+   "text": "Grab Ghost's skull.",
+   "items": [
+    {
+     "id": 553,
+     "name": "Ghost's skull"
+    }
+   ],
    "targets": [
     {
-     "type": "NPC",
-     "name": "Sedridor",
-     "id": 5034
+     "type": "GROUND_ITEM",
+     "name": "Ghost's skull",
+     "id": 553
     }
    ],
-   "area": {
-    "x": 3103,
-    "y": 9571,
-    "plane": 0,
-    "radius": 5
-   },
    "conditions": [
     {
-     "type": "TALKED_TO",
-     "npc": "Sedridor"
+     "type": "HAS_ITEMS"
     }
    ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.10",
-   "match": "Fletching as you move, head",
-   "text": "Fletching as you move, head to the Wizards' Tower with the air talisman, talk to Wizard Sedridor and trade the air talisman for a research package.",
-   "area": {
-    "x": 3114,
-    "y": 3181,
-    "plane": 0,
-    "radius": 10
-   },
    "verified": false,
    "generated": true
   },
   {
    "step": "1.1.11",
-   "match": "Go back to Draynor bank.",
-   "text": "Go back to Draynor bank.",
+   "match": "Go back to Draynor",
+   "text": "Go to Draynor bank and use it.",
    "area": {
-    "x": 3105,
-    "y": 3251,
+    "x": 3092,
+    "y": 3244,
     "plane": 0,
-    "radius": 10
+    "radius": 6
    },
    "conditions": [
     {
      "type": "BANK_OPENED"
     }
    ],
-   "verified": false,
-   "generated": true
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Walk to Port Sarim",
+   "text": "Speak to Veos in Port Sarim to complete X Marks the Spot. Destroy the lamp; you can reclaim it later.",
+   "guide": "X_MARKS_THE_SPOT",
+   "conditions": [
+    {
+     "type": "QUEST_COMPLETE",
+     "quest": "X_MARKS_THE_SPOT"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Start Pirate’s Treasure, and",
+   "text": "Start Pirate's Treasure with Redbeard Frank.",
+   "guide": "PIRATES_TREASURE",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "PIRATES_TREASURE"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Fish at Musa point",
+   "text": "Sail to Musa Point.",
+   "onTheWay": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Seaman Lorris",
+     "id": 3645
+    }
+   ],
+   "area": {
+    "x": 3027,
+    "y": 3218,
+    "plane": 0,
+    "radius": 4
+   },
+   "dialogOptions": [
+    "Yes please."
+   ],
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2925,
+      "y": 3165,
+      "plane": 0,
+      "radius": 45
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Fish at Musa point",
+   "text": "Fish north of the banana plantation for the diary.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Fishing spot",
+     "id": 1521
+    }
+   ],
+   "area": {
+    "x": 2924,
+    "y": 3178,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 303,
+     "name": "Small fishing net"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "VARBIT",
+     "varbit": 3572,
+     "level": 1
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Fish at Musa point",
+   "text": "Buy a Karamjan rum from Zembo in the bar.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Zembo",
+     "id": 13655
+    }
+   ],
+   "area": {
+    "x": 2929,
+    "y": 3145,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 431,
+     "name": "Karamjan rum"
+    }
+   ],
+   "dialogOptions": [
+    "Yes please."
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Fish at Musa point",
+   "text": "Pick 10 bananas from the trees.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Banana Tree"
+    }
+   ],
+   "area": {
+    "x": 2930,
+    "y": 3160,
+    "plane": 0,
+    "radius": 12
+   },
+   "items": [
+    {
+     "id": 1963,
+     "name": "Banana",
+     "qty": 10
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Fish at Musa point",
+   "text": "Ask Luthas for a job.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Luthas",
+     "id": 3647
+    }
+   ],
+   "area": {
+    "x": 2938,
+    "y": 3154,
+    "plane": 0,
+    "radius": 5
+   },
+   "dialogOptions": [
+    "Could you offer me employment on your plantation?"
+   ],
+   "conditions": [
+    {
+     "type": "TALKED_TO",
+     "npc": "Luthas"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Fish at Musa point",
+   "text": "Use the rum on the banana crate outside.",
+   "items": [
+    {
+     "id": 431,
+     "name": "Karamjan rum"
+    }
+   ],
+   "use": {
+    "item": {
+     "id": 431,
+     "name": "Karamjan rum"
+    },
+    "target": {
+     "type": "OBJECT",
+     "name": "Crate",
+     "id": 2072,
+     "at": {
+      "x": 2939,
+      "y": 3149,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   },
+   "area": {
+    "x": 2939,
+    "y": 3149,
+    "plane": 0,
+    "radius": 4
+   },
+   "conditions": [
+    {
+     "type": "LACKS_ITEMS"
+    },
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Fish at Musa point",
+   "text": "Fill the crate with your bananas.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Crate",
+     "id": 2072,
+     "at": {
+      "x": 2939,
+      "y": 3149,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "items": [
+    {
+     "id": 1963,
+     "name": "Banana"
+    }
+   ],
+   "area": {
+    "x": 2939,
+    "y": 3149,
+    "plane": 0,
+    "radius": 4
+   },
+   "conditions": [
+    {
+     "type": "LACKS_ITEMS"
+    },
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Fish at Musa point",
+   "text": "Tell Luthas the crate is full.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Luthas",
+     "id": 3647
+    }
+   ],
+   "area": {
+    "x": 2938,
+    "y": 3154,
+    "plane": 0,
+    "radius": 8
+   },
+   "conditions": [
+    {
+     "type": "MESSAGE",
+     "text": "hands you 30 coins"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Fish at Musa point",
+   "text": "Sail back to Port Sarim.",
+   "onTheWay": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Customs officer",
+     "id": 3648
+    }
+   ],
+   "area": {
+    "x": 2955,
+    "y": 3146,
+    "plane": 0,
+    "radius": 4
+   },
+   "dialogOptions": [
+    "Can I journey on this ship?",
+    "Search away, I have nothing to hide.",
+    "Search away. I have nothing to hide.",
+    "Ok.",
+    "Okay."
+   ],
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 3030,
+      "y": 3225,
+      "plane": 0,
+      "radius": 32
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Fish at Musa point",
+   "text": "Take the white apron from Gerrant's fishing shop and wear it.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "White apron",
+     "id": 7957
+    }
+   ],
+   "area": {
+    "x": 3016,
+    "y": 3229,
+    "plane": 0,
+    "radius": 3
+   },
+   "items": [
+    {
+     "id": 1005,
+     "name": "White apron"
+    }
+   ],
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Fish at Musa point",
+   "text": "Ask Wydin for a job, then search the crate in his back room for the rum.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Crate",
+     "id": 2071,
+     "at": {
+      "x": 3009,
+      "y": 3207,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 3009,
+    "y": 3207,
+    "plane": 0,
+    "radius": 3
+   },
+   "items": [
+    {
+     "id": 431,
+     "name": "Karamjan rum"
+    }
+   ],
+   "dialogOptions": [
+    "Well, can I get a job here?"
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Buy a raw chicken,",
+   "text": "Buy 1 raw chicken, 3 raw beef, 2 cheese, 8 redberries, 1 banana and 3 pots of flour from Wydin.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Wydin",
+     "id": 2890
+    }
+   ],
+   "area": {
+    "x": 3014,
+    "y": 3204,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 2138,
+     "name": "Raw chicken"
+    },
+    {
+     "id": 2132,
+     "name": "Raw beef",
+     "qty": 3
+    },
+    {
+     "id": 1985,
+     "name": "Cheese",
+     "qty": 2
+    },
+    {
+     "id": 1951,
+     "name": "Redberries",
+     "qty": 8
+    },
+    {
+     "id": 1963,
+     "name": "Banana"
+    },
+    {
+     "id": 1933,
+     "name": "Pot of flour",
+     "qty": 3
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Open the packs while",
+   "text": "Open all the feather packs.",
+   "items": [
+    {
+     "id": 11881,
+     "name": "Feather pack"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "LACKS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Use your incredible skill",
+   "text": "Cook one beef, burn one beef (cook it again) and leave one raw.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Range"
+    }
+   ],
+   "items": [
+    {
+     "id": 2142,
+     "name": "Cooked meat"
+    },
+    {
+     "id": 2146,
+     "name": "Burnt meat"
+    },
+    {
+     "id": 2132,
+     "name": "Raw beef"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Talk to Frank to",
+   "text": "Give Frank the rum to get the pirate's key.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Redbeard Frank",
+     "id": 3643
+    }
+   ],
+   "area": {
+    "x": 3053,
+    "y": 3251,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 432,
+     "name": "Chest key"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Deposit all items except",
+   "text": "Deposit everything except the bucket and coins.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Bank Deposit Box",
+     "id": 10529
+    }
+   ],
+   "area": {
+    "x": 3045,
+    "y": 3235,
+    "plane": 0,
+    "radius": 3
+   },
+   "conditions": [
+    {
+     "type": "BANK_OPENED"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Head to Entrana and",
+   "text": "Sail to Entrana with the monks. No weapons or armour allowed.",
+   "onTheWay": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Monk of Entrana",
+     "id": 1165
+    }
+   ],
+   "area": {
+    "x": 3047,
+    "y": 3235,
+    "plane": 0,
+    "radius": 4
+   },
+   "dialogOptions": [
+    "Yes, okay, I'm ready to go.",
+    "Yes please."
+   ],
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2845,
+      "y": 3355,
+      "plane": 0,
+      "radius": 45
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Head to Entrana and",
+   "text": "Collect 10 planks near the law altar.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Plank",
+     "id": 960
+    }
+   ],
+   "items": [
+    {
+     "id": 960,
+     "name": "Plank",
+     "qty": 10
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Head to Entrana and",
+   "text": "Collect 2 eggs.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Egg",
+     "id": 1944
+    }
+   ],
+   "items": [
+    {
+     "id": 1944,
+     "name": "Egg",
+     "qty": 2
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Go to Sarah to",
+   "text": "Talk to Sarah to progress A Porcine of Interest.",
+   "guide": "A_PORCINE_OF_INTEREST",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "A_PORCINE_OF_INTEREST",
+     "level": 10
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Go to Sarah to",
+   "text": "Buy 9 sacks, secateurs, a seed dibber, rake, trowel, 3 plant pots, a watering can and 2 plant cures from Sarah.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Sarah",
+     "id": 501
+    }
+   ],
+   "area": {
+    "x": 3038,
+    "y": 3292,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 5418,
+     "name": "Empty sack",
+     "qty": 9
+    },
+    {
+     "id": 5329,
+     "name": "Secateurs"
+    },
+    {
+     "id": 5343,
+     "name": "Seed dibber"
+    },
+    {
+     "id": 5341,
+     "name": "Rake"
+    },
+    {
+     "id": 5325,
+     "name": "Gardening trowel"
+    },
+    {
+     "id": 5350,
+     "name": "Empty plant pot",
+     "qty": 3
+    },
+    {
+     "id": 5331,
+     "name": "Watering can"
+    },
+    {
+     "id": 6036,
+     "name": "Plant cure",
+     "qty": 2
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Go to Sarah to",
+   "text": "Milk the dairy cow with your bucket.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Dairy cow",
+     "id": 8689
+    }
+   ],
+   "items": [
+    {
+     "id": 1927,
+     "name": "Bucket of milk"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Head to Falador, grab",
+   "text": "Go to Falador bank and take your coins, raw sardine and chronicle.",
+   "area": {
+    "x": 3012,
+    "y": 3355,
+    "plane": 0,
+    "radius": 6
+   },
+   "items": [
+    {
+     "id": 995,
+     "name": "Coins"
+    },
+    {
+     "id": 327,
+     "name": "Raw sardine"
+    },
+    {
+     "id": 13660,
+     "name": "Chronicle"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Buy 2 woad leaves",
+   "text": "Buy 2 woad leaves from Wyson. Offer 20 coins.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Wyson the gardener",
+     "id": 5422
+    }
+   ],
+   "area": {
+    "x": 3027,
+    "y": 3379,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 1793,
+     "name": "Woad leaf",
+     "qty": 2
+    }
+   ],
+   "dialogOptions": [
+    "Yes please, I need woad leaves.",
+    "How about 20 coins?"
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Buy 2 woad leaves",
+   "text": "Start The Knight's Sword with the Squire. He sends you to Reldo.",
+   "guide": "THE_KNIGHTS_SWORD",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "THE_KNIGHTS_SWORD"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.11",
+   "match": "Buy 2 woad leaves",
+   "text": "Start Black Knights' Fortress with Sir Amik Varze.",
+   "guide": "BLACK_KNIGHTS_FORTRESS",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "BLACK_KNIGHTS_FORTRESS"
+    }
+   ],
+   "verified": false
   },
   {
    "step": "1.1.11",
@@ -3641,142 +4573,6 @@
   },
   {
    "step": "1.1.11",
-   "match": "Walk to Port Sarim and",
-   "text": "Talk to Veos to finish X Marks the Spot.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Veos",
-     "id": 8484
-    }
-   ],
-   "area": {
-    "x": 3054,
-    "y": 3245,
-    "plane": 0,
-    "radius": 5
-   },
-   "guide": "VAMPYRE_SLAYER",
-   "conditions": [
-    {
-     "type": "QUEST_COMPLETE",
-     "quest": "X_MARKS_THE_SPOT"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.11",
-   "match": "Start Pirate’s Treasure, and continue",
-   "text": "Start Pirate's Treasure: talk to Redbeard Frank.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Redbeard Frank",
-     "id": 3643
-    }
-   ],
-   "area": {
-    "x": 3053,
-    "y": 3251,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "I'm in search of treasure.",
-    "Yes."
-   ],
-   "guide": "PIRATES_TREASURE",
-   "conditions": [
-    {
-     "type": "QUEST_STARTED",
-     "quest": "PIRATES_TREASURE"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.11",
-   "match": "Start Pirate’s Treasure, and continue",
-   "text": "Start Pirate's Treasure, and continue the quest.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.11",
-   "match": "Fish at Musa point for",
-   "text": "Fish at Musa point for the diary.",
-   "conditions": [
-    {
-     "type": "DIARY_TASK",
-     "level": 1
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.11",
-   "match": "Fish at Musa point for",
-   "text": "Continue Pirate's Treasure until you get the rum from the crate in Port Sarim.",
-   "guide": "PIRATES_TREASURE",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.11",
-   "match": "Buy a raw chicken, three",
-   "text": "Buy a raw chicken, three raw beef, two cheese, eight redberries, one banana and three pots of flour, depositing items (not the raw meat!) in the deposit box at the Musa Point sailors if you need inventory space.",
-   "items": [
-    {
-     "id": 2138,
-     "name": "Raw chicken"
-    },
-    {
-     "id": 2132,
-     "name": "Raw beef",
-     "qty": 3
-    },
-    {
-     "id": 1985,
-     "name": "Cheese",
-     "qty": 2
-    },
-    {
-     "id": 1951,
-     "name": "Redberries",
-     "qty": 8
-    },
-    {
-     "id": 1963,
-     "name": "Banana"
-    },
-    {
-     "id": 1933,
-     "name": "Pot of flour",
-     "qty": 3
-    }
-   ],
-   "verified": false,
-   "generated": true,
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Wydin",
-     "id": 2890
-    }
-   ],
-   "area": {
-    "x": 3014,
-    "y": 3204,
-    "plane": 0,
-    "radius": 5
-   }
-  },
-  {
-   "step": "1.1.11",
    "match": "Buy 16 feather packs from",
    "text": "Buy 16 x Feather pack.",
    "items": [
@@ -3809,20 +4605,6 @@
   },
   {
    "step": "1.1.11",
-   "match": "Open the packs while running",
-   "text": "Open the packs while running north to the range.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.11",
-   "match": "Use your incredible skill to",
-   "text": "Use your incredible skill to leave one beef raw (no action needed), cook one beef and burn one beef on the range (cook twice if needed).",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.11",
    "match": "Buy an eye of newt",
    "text": "Buy Eye of newt.",
    "items": [
@@ -3844,84 +4626,6 @@
     "plane": 0,
     "radius": 5
    },
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.11",
-   "match": "Talk to Frank to get",
-   "text": "Talk to Redbeard Frank.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Redbeard Frank",
-     "id": 3643
-    }
-   ],
-   "area": {
-    "x": 3053,
-    "y": 3251,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "I'm in search of treasure.",
-    "Yes."
-   ],
-   "conditions": [
-    {
-     "type": "TALKED_TO",
-     "npc": "Redbeard Frank"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.11",
-   "match": "Deposit all items except the",
-   "text": "Deposit all items except the bucket and coins in the deposit box.",
-   "conditions": [
-    {
-     "type": "BANK_OPENED"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.11",
-   "match": "Head to Entrana and collect",
-   "text": "Collect 10 x Plank, 2 x Egg.",
-   "items": [
-    {
-     "id": 960,
-     "name": "Plank",
-     "qty": 10
-    },
-    {
-     "id": 1944,
-     "name": "Egg",
-     "qty": 2
-    }
-   ],
-   "targets": [
-    {
-     "type": "GROUND_ITEM",
-     "name": "Plank",
-     "id": 960
-    },
-    {
-     "type": "GROUND_ITEM",
-     "name": "Egg",
-     "id": 1944
-    }
-   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -3961,252 +4665,280 @@
    "generated": true
   },
   {
-   "step": "1.1.11",
-   "match": "Go to Sarah to progress",
-   "text": "Continue A Porcine of Interest.",
-   "guide": "A_PORCINE_OF_INTEREST",
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Talk to Aris to start Demon Slayer.",
+   "guide": "DEMON_SLAYER",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "DEMON_SLAYER"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Talk to Romeo to start Romeo & Juliet.",
+   "guide": "ROMEO__JULIET",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "ROMEO__JULIET"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Talk to Shilop or Wilough for Gertrude's Cat.",
+   "guide": "GERTRUDES_CAT",
    "conditions": [
     {
      "type": "QUEST_PROGRESS",
-     "quest": "A_PORCINE_OF_INTEREST",
-     "level": 10
+     "quest": "GERTRUDES_CAT",
+     "level": 2
     }
    ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
-   "step": "1.1.11",
-   "match": "Go to Sarah to progress",
-   "text": "Collect Bucket of milk.",
-   "items": [
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Start Children of the Sun.",
+   "guide": "CHILDREN_OF_THE_SUN",
+   "conditions": [
     {
-     "id": 1927,
-     "name": "Bucket of milk"
+     "type": "QUEST_STARTED",
+     "quest": "CHILDREN_OF_THE_SUN"
     }
    ],
-   "targets": [
+   "verified": false
+  },
+  {
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Complete Children of the Sun.",
+   "guide": "CHILDREN_OF_THE_SUN",
+   "conditions": [
     {
-     "type": "GROUND_ITEM",
-     "name": "Bucket of milk",
-     "id": 1927
+     "type": "QUEST_COMPLETE",
+     "quest": "CHILDREN_OF_THE_SUN"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Talk to Sir Prysin downstairs in Varrock Castle.",
+   "guide": "DEMON_SLAYER",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "DEMON_SLAYER",
+     "level": 2
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Talk to Captain Rovin for his Silverlight key.",
+   "guide": "DEMON_SLAYER",
+   "items": [
+    {
+     "id": 2400,
+     "name": "Silverlight key"
     }
    ],
    "conditions": [
     {
-     "type": "HAS_ITEMS"
+     "type": "OWNS_ITEMS"
     }
    ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
-   "step": "1.1.11",
-   "match": "Go to Sarah to progress",
-   "text": "Go to Sarah to progress A Porcine of Interest, buy 9 sacks, secateurs, seed dibber, rake, trowel, 3 plant pots, 1 watering can, 2 plant cures, then collect a bucket of milk from the dairy cow.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Sarah",
-     "id": 501
-    },
-    {
-     "type": "GROUND_ITEM",
-     "name": "Bucket of milk",
-     "id": 1927
-    }
-   ],
-   "area": {
-    "x": 3033,
-    "y": 3293,
-    "plane": 0,
-    "radius": 5
-   },
-   "items": [
-    {
-     "id": 5329,
-     "name": "Secateurs"
-    },
-    {
-     "id": 5343,
-     "name": "Seed dibber"
-    },
-    {
-     "id": 5341,
-     "name": "Rake"
-    },
-    {
-     "id": 676,
-     "name": "Trowel"
-    },
-    {
-     "id": 5356,
-     "name": "Plant pot",
-     "qty": 3
-    },
-    {
-     "id": 5331,
-     "name": "Watering can"
-    },
-    {
-     "id": 6036,
-     "name": "Plant cure",
-     "qty": 2
-    },
-    {
-     "id": 1927,
-     "name": "Bucket of milk"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.11",
-   "match": "Head to Falador, grab your",
-   "text": "Grab Coins, Raw sardine, Chronicle from the bank.",
-   "items": [
-    {
-     "id": 995,
-     "name": "Coins"
-    },
-    {
-     "id": 327,
-     "name": "Raw sardine"
-    },
-    {
-     "id": 13660,
-     "name": "Chronicle"
-    }
-   ],
-   "bank": "WITHDRAW",
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.11",
-   "match": "Head to Falador, grab your",
-   "text": "Head to Falador, grab your coins, raw sardine and chronicle.",
-   "area": {
-    "x": 2965,
-    "y": 3381,
-    "plane": 0,
-    "radius": 10
-   },
-   "items": [
-    {
-     "id": 995,
-     "name": "Coins"
-    },
-    {
-     "id": 327,
-     "name": "Raw sardine"
-    },
-    {
-     "id": 13660,
-     "name": "Chronicle"
-    }
-   ],
-   "bank": "WITHDRAW",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.11",
-   "match": "Buy 2 woad leaves (offer",
-   "text": "Start The Knight's Sword: talk to Squire.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Squire",
-     "id": 4737
-    }
-   ],
-   "area": {
-    "x": 2978,
-    "y": 3341,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "And how is life as a squire?",
-    "I can make a new sword if you like...",
-    "So would these dwarves make another one?",
-    "Yes."
-   ],
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Talk to Reldo about The Knight's Sword.",
    "guide": "THE_KNIGHTS_SWORD",
    "conditions": [
     {
-     "type": "QUEST_STARTED",
-     "quest": "THE_KNIGHTS_SWORD"
+     "type": "QUEST_PROGRESS",
+     "quest": "THE_KNIGHTS_SWORD",
+     "level": 2
     }
    ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
-   "step": "1.1.11",
-   "match": "Buy 2 woad leaves (offer",
-   "text": "Start Black Knights' Fortress: talk to Sir Amik Varze.",
-   "targets": [
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Start Shield of Arrav with Reldo, read the book, then talk to Reldo again.",
+   "guide": "SHIELD_OF_ARRAV",
+   "conditions": [
     {
-     "type": "NPC",
-     "name": "Sir Amik Varze",
-     "id": 4771
+     "type": "QUEST_PROGRESS",
+     "quest": "SHIELD_OF_ARRAV",
+     "level": 3
     }
    ],
-   "area": {
-    "x": 2959,
-    "y": 3339,
-    "plane": 2,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "I seek a quest!",
-    "I laugh in the face of danger!",
-    "Yes."
+   "verified": false
+  },
+  {
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Grab the pie dish in the castle kitchen.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Pie dish",
+     "id": 2313
+    }
    ],
-   "guide": "BLACK_KNIGHTS_FORTRESS",
+   "items": [
+    {
+     "id": 2313,
+     "name": "Pie dish"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Fill your bucket with water at the kitchen sink.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Sink"
+    }
+   ],
+   "items": [
+    {
+     "id": 1929,
+     "name": "Bucket of water"
+    }
+   ],
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Use the bucket of water on the drain outside the kitchen.",
+   "items": [
+    {
+     "id": 1929,
+     "name": "Bucket of water"
+    }
+   ],
+   "use": {
+    "item": {
+     "id": 1929,
+     "name": "Bucket of water"
+    },
+    "target": {
+     "type": "OBJECT",
+     "name": "Drain"
+    }
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "LACKS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Talk to King Roald to start Priest in Peril.",
+   "guide": "PRIEST_IN_PERIL",
    "conditions": [
     {
      "type": "QUEST_STARTED",
-     "quest": "BLACK_KNIGHTS_FORTRESS"
+     "quest": "PRIEST_IN_PERIL"
     }
    ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
-   "step": "1.1.11",
-   "match": "Buy 2 woad leaves (offer",
-   "text": "Buy 2 woad leaves (offer 20gp to Wyson), start The Knight's Sword and get told to talk to Reldo, start Black Knights' Fortress.",
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Go down the manhole east of the castle and pick up the Silverlight key.",
+   "guide": "DEMON_SLAYER",
    "items": [
     {
-     "id": 1793,
-     "name": "Woad leaf",
-     "qty": 2
+     "id": 2401,
+     "name": "Silverlight key"
     }
    ],
-   "verified": false,
-   "generated": true,
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Collect a saw at the estate agent's, north of the castle road.",
    "targets": [
     {
-     "type": "NPC",
-     "name": "Wyson the gardener",
-     "id": 5422
+     "type": "GROUND_ITEM",
+     "name": "Saw",
+     "id": 8794
     }
    ],
    "area": {
-    "x": 3027,
-    "y": 3379,
+    "x": 3240,
+    "y": 3476,
     "plane": 0,
     "radius": 5
-   }
+   },
+   "items": [
+    {
+     "id": 8794,
+     "name": "Saw"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.12",
+   "match": "Talk to Aris Maye",
+   "text": "Talk to Marlo to start Daddy's Home.",
+   "guide": "DADDYS_HOME",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "DADDYS_HOME"
+    }
+   ],
+   "verified": false
   },
   {
    "step": "1.1.12",
@@ -4300,392 +5032,40 @@
    "generated": true
   },
   {
-   "step": "1.1.12",
-   "match": "Talk to Aris Maye (formerly",
-   "text": "Start Demon Slayer: talk to Aris.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Aris",
-     "id": 11868
-    }
-   ],
-   "area": {
-    "x": 3204,
-    "y": 3424,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "The Demon Slayer Quest",
-    "Yes.",
-    "Ok, here you go.",
-    "Okay, where is he? I'll kill him for you!",
-    "So how did Wally kill Delrith?"
-   ],
-   "conditions": [
-    {
-     "type": "QUEST_STARTED",
-     "quest": "DEMON_SLAYER"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.12",
-   "match": "Talk to Aris Maye (formerly",
-   "text": "Start Romeo & Juliet: talk to Romeo.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Romeo",
-     "id": 5037
-    }
-   ],
-   "area": {
-    "x": 3211,
-    "y": 3422,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "Yes, I have seen her actually!",
-    "Yes, ok, I'll let her know.",
-    "Yes."
-   ],
-   "conditions": [
-    {
-     "type": "QUEST_STARTED",
-     "quest": "ROMEO__JULIET"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.12",
-   "match": "Talk to Aris Maye (formerly",
-   "text": "Continue Gertrude's Cat.",
-   "guide": "GERTRUDES_CAT",
-   "conditions": [
-    {
-     "type": "QUEST_PROGRESS",
-     "quest": "GERTRUDES_CAT",
-     "level": 2
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.12",
-   "match": "Talk to Aris Maye (formerly",
-   "text": "Start Children of the Sun: talk to Alina.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Alina",
-     "id": 12644
-    }
-   ],
-   "area": {
-    "x": 3225,
-    "y": 3426,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "When will this delegation arrive?",
-    "Yes."
-   ],
-   "guide": "CHILDREN_OF_THE_SUN",
-   "conditions": [
-    {
-     "type": "QUEST_STARTED",
-     "quest": "CHILDREN_OF_THE_SUN"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.12",
-   "match": "Talk to Aris Maye (formerly",
-   "text": "Complete Children of the Sun.",
-   "guide": "CHILDREN_OF_THE_SUN",
-   "conditions": [
-    {
-     "type": "QUEST_COMPLETE",
-     "quest": "CHILDREN_OF_THE_SUN"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.12",
-   "match": "Talk to Aris Maye (formerly",
-   "text": "Continue Demon Slayer.",
-   "guide": "DEMON_SLAYER",
-   "conditions": [
-    {
-     "type": "QUEST_PROGRESS",
-     "quest": "DEMON_SLAYER",
-     "level": 2
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.12",
-   "match": "Talk to Aris Maye (formerly",
-   "text": "Continue Demon Slayer.",
-   "guide": "DEMON_SLAYER",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.12",
-   "match": "Talk to Aris Maye (formerly",
-   "text": "Continue The Knight's Sword.",
-   "guide": "THE_KNIGHTS_SWORD",
-   "conditions": [
-    {
-     "type": "QUEST_PROGRESS",
-     "quest": "THE_KNIGHTS_SWORD",
-     "level": 2
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.12",
-   "match": "Talk to Aris Maye (formerly",
-   "text": "Start Shield of Arrav: talk to Reldo.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Reldo",
-     "id": 4243
-    }
-   ],
-   "area": {
-    "x": 3210,
-    "y": 3494,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "I'm in search of a quest.",
-    "Yes."
-   ],
-   "guide": "SHIELD_OF_ARRAV",
-   "conditions": [
-    {
-     "type": "QUEST_STARTED",
-     "quest": "SHIELD_OF_ARRAV"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.12",
-   "match": "Talk to Aris Maye (formerly",
-   "text": "Grab Pie dish.",
-   "items": [
-    {
-     "id": 2313,
-     "name": "Pie dish"
-    }
-   ],
-   "targets": [
-    {
-     "type": "GROUND_ITEM",
-     "name": "Pie dish",
-     "id": 2313
-    }
-   ],
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.12",
-   "match": "Talk to Aris Maye (formerly",
-   "text": "Start Priest in Peril: talk to King Roald.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "King Roald",
-     "id": 5215
-    }
-   ],
-   "area": {
-    "x": 3222,
-    "y": 3473,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "I'm looking for a quest!",
-    "Yes."
-   ],
-   "conditions": [
-    {
-     "type": "QUEST_STARTED",
-     "quest": "PRIEST_IN_PERIL"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.12",
-   "match": "Talk to Aris Maye (formerly",
-   "text": "Collect Key.",
-   "items": [
-    {
-     "id": 275,
-     "name": "Key"
-    }
-   ],
-   "targets": [
-    {
-     "type": "GROUND_ITEM",
-     "name": "Key",
-     "id": 275
-    }
-   ],
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.12",
-   "match": "Talk to Aris Maye (formerly",
-   "text": "Collect Saw.",
-   "items": [
-    {
-     "id": 8794,
-     "name": "Saw"
-    }
-   ],
-   "targets": [
-    {
-     "type": "GROUND_ITEM",
-     "name": "Saw",
-     "id": 8794
-    }
-   ],
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.12",
-   "match": "Talk to Aris Maye (formerly",
-   "text": "Start Daddy's Home: talk to Marlo.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Marlo",
-     "id": 10408
-    }
-   ],
-   "area": {
-    "x": 3241,
-    "y": 3471,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "What kind of favour do you want me to do?",
-    "Tell me more about the job.",
-    "Tell me where he lives, and I'll do the job.",
-    "Yes."
-   ],
-   "guide": "DADDYS_HOME",
-   "conditions": [
-    {
-     "type": "QUEST_STARTED",
-     "quest": "DADDYS_HOME"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.12",
-   "match": "Talk to Aris Maye (formerly",
-   "text": "Talk to Aris Maye (formerly Gypsy Aris) to start Demon Slayer, Romeo to start Romeo and Juliet, Shilop and Wilough to progress Gertrude's Cat, Noah to start and complete Children of the Sun, Sir Prysin downstairs to progress Demon Slayer (and again), Captain Rovin to progress Demon Slayer, Reldo to progress The Knight's Sword and start Shield of Arrav (then check the book and speak with Reldo again), grab the pie dish in the kitchen, fill your bucket with water and use the bucket of water on the drain outside the kitchen to flush the Demon Slayer key, speak with King Roald to start Priest in Peril, head east down the manhole and collect the key, go back out and north to the estate agent and collect a saw, start Daddy's Home.",
-   "targets": [
-    {
-     "type": "GROUND_ITEM",
-     "name": "Pie dish",
-     "id": 2313
-    },
-    {
-     "type": "GROUND_ITEM",
-     "name": "Key",
-     "id": 275
-    },
-    {
-     "type": "GROUND_ITEM",
-     "name": "Saw",
-     "id": 8794
-    }
-   ],
-   "items": [
-    {
-     "id": 2313,
-     "name": "Pie dish"
-    },
-    {
-     "id": 275,
-     "name": "Key"
-    },
-    {
-     "id": 8794,
-     "name": "Saw"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
    "step": "1.1.13",
-   "match": "Optional but recommended: slap the",
-   "text": "Optional but recommended: slap the combat dummies to get 5 attack so you can equip your steel axe later at wintertodt.",
-   "verified": false,
-   "generated": true
+   "match": "Optional but recommended: slap",
+   "text": "Optional: hit the combat dummies until 5 Attack.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Dummy",
+     "id": 1764
+    }
+   ],
+   "conditions": [
+    {
+     "type": "SKILL_LEVEL",
+     "skill": "ATTACK",
+     "level": 5
+    }
+   ],
+   "verified": false
   },
   {
    "step": "1.1.13",
    "match": "Go to the Varrock East",
-   "text": "Go to the Varrock East bank, take the Pirates' Treasure key, research package, hammer, saw, some runes for casting wind strike and coins.",
+   "text": "Take the pirate's chest key, research package, hammer, saw, about 30 air and mind runes, and at least 1,204 coins.",
    "area": {
-    "x": 3213,
-    "y": 3424,
+    "x": 3253,
+    "y": 3420,
     "plane": 0,
-    "radius": 10
+    "radius": 6
    },
    "items": [
+    {
+     "id": 432,
+     "name": "Chest key"
+    },
     {
      "id": 290,
      "name": "Research package"
@@ -4697,23 +5077,24 @@
     {
      "id": 8794,
      "name": "Saw"
+    },
+    {
+     "id": 995,
+     "name": "Coins",
+     "qty": 1204
     }
    ],
-   "bank": "WITHDRAW",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.13",
-   "match": "However, it is recommended to",
-   "text": "However, it is recommended to postpone the quest and join the Black Arm Gang later (red, underlined), since that is usually in higher demand.",
-   "verified": false,
-   "generated": true
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
   },
   {
    "step": "1.1.13",
    "match": "Go to the Varrock center,",
-   "text": "Continue Shield of Arrav: go to the Varrock center, talk to Baraek and pay him 20gp to progress Shield of Arrav (Phoenix clan) make sure to check all dialogue options.",
+   "text": "Phoenix Gang route only (skip if joining the Black Arm Gang): pay Baraek 20 coins and go through all his options.",
    "guide": "SHIELD_OF_ARRAV",
    "conditions": [
     {
@@ -4722,18 +5103,31 @@
      "level": 4
     }
    ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
    "step": "1.1.13",
-   "match": "Make sure you have at",
-   "text": "Make sure you have at least 3704 gp left after the next Aubury shopping trip.",
+   "match": "Go to Aubury, give",
+   "text": "Give Aubury the research package and keep talking until he hands you the notes. Have some tea.",
+   "guide": "RUNE_MYSTERIES",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "RUNE_MYSTERIES",
+     "level": 5
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.13",
+   "match": "Buy 100 mind, 100",
+   "text": "Buy 100 mind, 100 air, 50 water, 50 earth and 20 fire runes from Aubury. Keep 3,704 coins.",
    "targets": [
     {
      "type": "NPC",
      "name": "Aubury",
-     "id": 2886
+     "id": 11434
     }
    ],
    "area": {
@@ -4742,55 +5136,270 @@
     "plane": 0,
     "radius": 5
    },
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.13",
-   "match": "Go to Aubury, give him",
-   "text": "Go to Aubury, give him the research notes and continue the dialogue to get offered a cup of tea - this restores your run energy.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Aubury",
-     "id": 2886
-    }
-   ],
-   "area": {
-    "x": 3253,
-    "y": 3402,
-    "plane": 0,
-    "radius": 5
-   },
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.13",
-   "match": "Buy 100 mind, 100 air,",
-   "text": "Buy 100 mind, 100 air, 50 water, 50 earth and 20 fire runes (no rune packs).",
    "items": [
+    {
+     "id": 558,
+     "name": "Mind rune",
+     "qty": 100
+    },
+    {
+     "id": 556,
+     "name": "Air rune",
+     "qty": 100
+    },
+    {
+     "id": 555,
+     "name": "Water rune",
+     "qty": 50
+    },
+    {
+     "id": 557,
+     "name": "Earth rune",
+     "qty": 50
+    },
     {
      "id": 554,
      "name": "Fire rune",
      "qty": 20
     }
    ],
-   "verified": false,
-   "generated": true,
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.13",
+   "match": "Head to Old Man",
+   "text": "Progress Daddy's Home until you have the waxwood logs.",
+   "guide": "DADDYS_HOME",
+   "items": [
+    {
+     "id": 24938,
+     "name": "Waxwood log",
+     "qty": 3
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.13",
+   "match": "Head south to the",
+   "text": "Phoenix Gang route only (skip if joining the Black Arm Gang): talk to Straven.",
+   "guide": "SHIELD_OF_ARRAV",
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "SHIELD_OF_ARRAV",
+     "level": 8
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.13",
+   "match": "Head south to the",
+   "text": "Open the chest upstairs in the Blue Moon Inn with the key, then read the message.",
+   "guide": "PIRATES_TREASURE",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "PIRATES_TREASURE",
+     "level": 3
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.13",
+   "match": "Go back downstairs and",
+   "text": "Phoenix Gang route only (skip if joining the Black Arm Gang): kill Jonny the beard with magic and pick up the report.",
    "targets": [
     {
      "type": "NPC",
-     "name": "Aubury",
-     "id": 2886
+     "name": "Jonny the beard",
+     "id": 5213
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Intel report",
+     "id": 761
     }
    ],
    "area": {
-    "x": 3253,
-    "y": 3402,
+    "x": 3223,
+    "y": 3395,
     "plane": 0,
     "radius": 5
-   }
+   },
+   "items": [
+    {
+     "id": 761,
+     "name": "Intel report"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.13",
+   "match": "Talk to Dr Harlow",
+   "text": "Talk to Dr Harlow.",
+   "guide": "VAMPYRE_SLAYER",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "VAMPYRE_SLAYER",
+     "level": 2
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.13",
+   "match": "Talk to Dr Harlow",
+   "text": "Buy Dr Harlow a beer to get the stake.",
+   "guide": "VAMPYRE_SLAYER",
+   "items": [
+    {
+     "id": 1549,
+     "name": "Stake"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.13",
+   "match": "Buy an extra beer",
+   "text": "Buy another beer for later.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Bartender",
+     "id": 1312
+    }
+   ],
+   "area": {
+    "x": 3226,
+    "y": 3399,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 1917,
+     "name": "Beer"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.13",
+   "match": "Go back to Straven,",
+   "text": "Phoenix Gang route only (skip if joining the Black Arm Gang): give Straven the report for the weapon store key.",
+   "guide": "SHIELD_OF_ARRAV",
+   "items": [
+    {
+     "id": 759,
+     "name": "Weapon store key"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.13",
+   "match": "Grab half of the",
+   "text": "Phoenix Gang route only (skip if joining the Black Arm Gang): search the chest in the hideout for half of the shield.",
+   "guide": "SHIELD_OF_ARRAV",
+   "items": [
+    {
+     "id": 763,
+     "name": "Broken shield"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.13",
+   "match": "If you plan to",
+   "text": "Black Arm Gang route only: talk to Charlie the Tramp.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Charlie the Tramp",
+     "id": 5209
+    }
+   ],
+   "area": {
+    "x": 3208,
+    "y": 3391,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "TALKED_TO",
+     "npc": "Charlie the Tramp"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.13",
+   "match": "If you plan to",
+   "text": "Black Arm Gang route only: talk to Katrine in the hideout to the west.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Katrine",
+     "id": 5210
+    }
+   ],
+   "area": {
+    "x": 3186,
+    "y": 3385,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "TALKED_TO",
+     "npc": "Katrine"
+    }
+   ],
+   "verified": false
   },
   {
    "step": "1.1.13",
@@ -4824,204 +5433,32 @@
    "generated": true
   },
   {
-   "step": "1.1.13",
-   "match": "Head to Old Man Yarlo",
-   "text": "Collect Waxwood log.",
-   "items": [
-    {
-     "id": 24938,
-     "name": "Waxwood log"
-    }
-   ],
-   "targets": [
-    {
-     "type": "GROUND_ITEM",
-     "name": "Waxwood log",
-     "id": 24938
-    }
-   ],
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.13",
-   "match": "Head south to the Phoenix",
-   "text": "Continue Shield of Arrav.",
-   "guide": "SHIELD_OF_ARRAV",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.13",
-   "match": "Head south to the Phoenix",
-   "text": "Head south to the Phoenix hideout and talk to Straven to progress Shield of Arrav then head to the Blue Moon Inn, go upstairs and open the chest at the end of the hall, read the message (you can drop it after).",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.13",
-   "match": "Go back downstairs and kill",
-   "text": "Go back downstairs and kill Johnny the beard (with magic) and pick up the report.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.13",
-   "match": "Talk to Dr Harlow to",
-   "text": "Continue Vampyre Slayer: talk to Dr Harlow to progress Vampyre Slayer, buy him a beer.",
-   "guide": "VAMPYRE_SLAYER",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.13",
-   "match": "Talk to Dr Harlow to",
-   "text": "Talk to Dr Harlow to progress Vampyre Slayer, buy him a beer.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.13",
-   "match": "Buy an extra beer for",
-   "text": "Buy Beer.",
-   "items": [
-    {
-     "id": 1917,
-     "name": "Beer"
-    }
-   ],
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.13",
-   "match": "Go back to Straven, give",
-   "text": "Talk to Straven.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Straven",
-     "id": 5212
-    }
-   ],
-   "area": {
-    "x": 3247,
-    "y": 9781,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "I know who you are!",
-    "I'd like to offer you my services."
-   ],
-   "conditions": [
-    {
-     "type": "TALKED_TO",
-     "npc": "Straven"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.13",
-   "match": "Go back to Straven, give",
-   "text": "Get Weapon store key.",
-   "items": [
-    {
-     "id": 759,
-     "name": "Weapon store key"
-    }
-   ],
-   "targets": [
-    {
-     "type": "GROUND_ITEM",
-     "name": "Weapon store key",
-     "id": 759
-    }
-   ],
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.13",
-   "match": "Grab half of the Shield",
-   "text": "Grab half of the Shield of Arrav.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.13",
-   "match": "Use clan chat “osrs soa”",
-   "text": "Use clan chat “osrs soa” to find a partner.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.13",
-   "match": "If you plan to join",
-   "text": "Continue Shield of Arrav.",
-   "guide": "SHIELD_OF_ARRAV",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.13",
-   "match": "If you plan to join",
-   "text": "If you plan to join the Black Arm Gang: head southwest to Charlie the Tramp, speak with him, then enter the Black Arm Gang hideout to the west, speak with Katrine and progress the quest.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Charlie the Tramp",
-     "id": 5209
-    }
-   ],
-   "area": {
-    "x": 3208,
-    "y": 3392,
-    "plane": 0,
-    "radius": 5
-   },
-   "verified": false,
-   "generated": true
-  },
-  {
    "step": "1.1.14",
-   "match": "Go to the Varrock East",
-   "text": "Go to the Varrock East bank.",
+   "match": "Go to the Varrock",
+   "text": "Go to the Varrock East bank and use it.",
    "area": {
-    "x": 3213,
-    "y": 3424,
+    "x": 3253,
+    "y": 3420,
     "plane": 0,
-    "radius": 10
+    "radius": 6
    },
    "conditions": [
     {
      "type": "BANK_OPENED"
     }
    ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
    "step": "1.1.14",
-   "match": "Grab your steel axe, forestry",
-   "text": "Grab your steel axe, forestry kit, tinderbox, knife and all but 10 of your logs (if you have more than that remaining).",
+   "match": "Grab your steel axe,",
+   "text": "Take your steel axe, forestry kit, tinderbox, knife and all but 10 of your logs.",
+   "area": {
+    "x": 3253,
+    "y": 3420,
+    "plane": 0,
+    "radius": 6
+   },
    "items": [
     {
      "id": 1353,
@@ -5040,28 +5477,42 @@
      "name": "Knife"
     }
    ],
-   "bank": "WITHDRAW",
-   "verified": false,
-   "generated": true
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
   },
   {
    "step": "1.1.14",
-   "match": "Fletch remaining logs (of the",
-   "text": "Talk to Regulus Cento.",
+   "match": "Fletch remaining logs (of",
+   "text": "Fletch your logs on the way to Regulus Cento and take the quetzal to Varlamore.",
    "targets": [
     {
      "type": "NPC",
-     "name": "Regulus Cento"
+     "name": "Regulus Cento",
+     "id": 12883
     }
    ],
+   "area": {
+    "x": 3281,
+    "y": 3413,
+    "plane": 0,
+    "radius": 5
+   },
    "conditions": [
     {
-     "type": "TALKED_TO",
-     "npc": "Regulus Cento"
+     "type": "AT_AREA",
+     "area": {
+      "x": 1699,
+      "y": 3141,
+      "plane": 0,
+      "radius": 60
+     }
     }
    ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
    "step": "1.1.14",
@@ -5123,13 +5574,265 @@
   },
   {
    "step": "1.1.15",
-   "match": "speak to Gertrude and complete the quest",
-   "text": "Return to Gertrude to complete Gertrude's Cat.",
-   "guide": "GERTRUDES_CAT",
+   "match": "Travel back to Varrock",
+   "text": "Take the quetzal back to Varrock, then use the East bank.",
+   "area": {
+    "x": 3253,
+    "y": 3420,
+    "plane": 0,
+    "radius": 6
+   },
+   "conditions": [
+    {
+     "type": "BANK_OPENED"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.15",
+   "match": "Run southeast to the",
+   "text": "Talk to Farmer Bea at the Digsite to start The Birds and the Wasps.",
+   "guide": "THE_BIRDS_AND_THE_WASPS",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "THE_BIRDS_AND_THE_WASPS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.15",
+   "match": "Run southeast to the",
+   "text": "Run north to the sawmill.",
+   "area": {
+    "x": 3302,
+    "y": 3490,
+    "plane": 0,
+    "radius": 12
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.15",
+   "match": "Chop down a dying",
+   "text": "Chop a dying tree at the sawmill.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Dying tree",
+     "id": 3648
+    }
+   ],
+   "area": {
+    "x": 3308,
+    "y": 3495,
+    "plane": 0,
+    "radius": 4
+   },
+   "conditions": [
+    {
+     "type": "VARP_BIT",
+     "varp": 1176,
+     "bit": 7
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.15",
+   "match": "Make the logs into",
+   "text": "Have the sawmill operator make a plank from a normal log.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Sawmill operator",
+     "id": 3101
+    }
+   ],
+   "area": {
+    "x": 3302,
+    "y": 3492,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "VARP_BIT",
+     "varp": 1176,
+     "bit": 4
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.15",
+   "match": "Make the logs into",
+   "text": "Buy 5 bolts of cloth and 100 steel nails.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Sawmill operator",
+     "id": 3101
+    }
+   ],
+   "area": {
+    "x": 3302,
+    "y": 3492,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 8790,
+     "name": "Bolt of cloth",
+     "qty": 5
+    },
+    {
+     "id": 1539,
+     "name": "Steel nails",
+     "qty": 100
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.15",
+   "match": "Make the logs into",
+   "text": "Turn the waxwood logs into planks.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Sawmill operator",
+     "id": 3101
+    }
+   ],
+   "area": {
+    "x": 3302,
+    "y": 3492,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 24939,
+     "name": "Waxwood plank",
+     "qty": 3
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.15",
+   "match": "Grab a saw, hammer,",
+   "text": "Take the saw, hammer, 10 planks, 5 bolts of cloth, 3 waxwood planks, Juliet's letter and steel nails.",
+   "items": [
+    {
+     "id": 8794,
+     "name": "Saw"
+    },
+    {
+     "id": 2347,
+     "name": "Hammer"
+    },
+    {
+     "id": 960,
+     "name": "Plank",
+     "qty": 10
+    },
+    {
+     "id": 8790,
+     "name": "Bolt of cloth",
+     "qty": 5
+    },
+    {
+     "id": 24939,
+     "name": "Waxwood plank",
+     "qty": 3
+    },
+    {
+     "id": 755,
+     "name": "Message"
+    },
+    {
+     "id": 1539,
+     "name": "Steel nails"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.15",
+   "match": "Give the letter to",
+   "text": "Give Juliet's letter to Romeo.",
+   "guide": "ROMEO__JULIET",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "ROMEO__JULIET",
+     "level": 30
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.15",
+   "match": "Go to Old Man",
+   "text": "Fix Old Man Yarlo's house.",
+   "guide": "DADDYS_HOME",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "DADDYS_HOME",
+     "level": 10
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.15",
+   "match": "Go to Marlo and",
+   "text": "Talk to Marlo to complete Daddy's Home.",
+   "guide": "DADDYS_HOME",
    "conditions": [
     {
      "type": "QUEST_COMPLETE",
-     "quest": "GERTRUDES_CAT"
+     "quest": "DADDYS_HOME"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.15",
+   "match": "Go to Marlo and",
+   "text": "Talk to Father Lawrence in the church.",
+   "guide": "ROMEO__JULIET",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "ROMEO__JULIET",
+     "level": 40
     }
    ],
    "verified": false
@@ -5154,24 +5857,6 @@
    "conditions": [
     {
      "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.15",
-   "match": "Travel back to Varrock via",
-   "text": "Run to the East bank.",
-   "area": {
-    "x": 3213,
-    "y": 3424,
-    "plane": 0,
-    "radius": 10
-   },
-   "conditions": [
-    {
-     "type": "BANK_OPENED"
     }
    ],
    "verified": false,
@@ -5223,115 +5908,9 @@
   },
   {
    "step": "1.1.15",
-   "match": "Run southeast to the Digsite",
-   "text": "Start The Birds and the Wasps: talk to Farmer Bea.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Farmer Bea",
-     "id": 3217
-    }
-   ],
-   "area": {
-    "x": 3313,
-    "y": 3376,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "Yes."
-   ],
-   "guide": "THE_BIRDS_AND_THE_WASPS",
-   "conditions": [
-    {
-     "type": "QUEST_STARTED",
-     "quest": "THE_BIRDS_AND_THE_WASPS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.15",
-   "match": "Run southeast to the Digsite",
-   "text": "Run southeast to the Digsite and start The Birds and the Wasps by speaking with Farmer Bea, then run north to the sawmill.",
-   "area": {
-    "x": 3339,
-    "y": 3445,
-    "plane": 0,
-    "radius": 10
-   },
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.15",
    "match": "Enter the Lumber Yard, proceed",
    "text": "Continue Gertrude's Cat until the cat goes home.",
    "guide": "GERTRUDES_CAT",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.15",
-   "match": "Chop down a dying tree.",
-   "text": "Chop down a dying tree.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.15",
-   "match": "Make the logs into a",
-   "text": "Buy 5 x Bolt of cloth, 100 x Steel nails.",
-   "items": [
-    {
-     "id": 8790,
-     "name": "Bolt of cloth",
-     "qty": 5
-    },
-    {
-     "id": 1539,
-     "name": "Steel nails",
-     "qty": 100
-    }
-   ],
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true,
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Sawmill operator",
-     "id": 3101
-    }
-   ],
-   "area": {
-    "x": 3302,
-    "y": 3492,
-    "plane": 0,
-    "radius": 5
-   }
-  },
-  {
-   "step": "1.1.15",
-   "match": "Make the logs into a",
-   "text": "Make the logs into a plank, buy 5 bolts of cloth and 100 steel nails, turn the waxwood logs into planks.",
-   "items": [
-    {
-     "id": 8790,
-     "name": "Bolt of cloth",
-     "qty": 5
-    },
-    {
-     "id": 1539,
-     "name": "Steel nails",
-     "qty": 100
-    }
-   ],
    "verified": false,
    "generated": true
   },
@@ -5353,6 +5932,73 @@
    "conditions": [
     {
      "type": "QUEST_STARTED",
+     "quest": "RAG_AND_BONE_MAN_I"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.15",
+   "match": "Teleport using the chronicle, speak",
+   "text": "Talk to Gertrude.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Gertrude",
+     "id": 7284
+    }
+   ],
+   "area": {
+    "x": 3148,
+    "y": 3413,
+    "plane": 0,
+    "radius": 5
+   },
+   "dialogOptions": [
+    "Yes."
+   ],
+   "conditions": [
+    {
+     "type": "TALKED_TO",
+     "npc": "Gertrude"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.15",
+   "match": "Teleport using the chronicle, speak",
+   "text": "Start Rag and Bone Man I.",
+   "area": {
+    "x": 3362,
+    "y": 3502,
+    "plane": 0,
+    "radius": 5
+   },
+   "dialogOptions": [
+    "Anything I can do to help?",
+    "Yes."
+   ],
+   "guide": "RAG_AND_BONE_MAN_I",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "RAG_AND_BONE_MAN_I"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.15",
+   "match": "Teleport using the chronicle, speak",
+   "text": "Complete Rag and Bone Man I.",
+   "guide": "RAG_AND_BONE_MAN_I",
+   "conditions": [
+    {
+     "type": "QUEST_COMPLETE",
      "quest": "RAG_AND_BONE_MAN_I"
     }
    ],
@@ -5430,143 +6076,91 @@
    "generated": true
   },
   {
-   "step": "1.1.15",
-   "match": "Grab a saw, hammer, 10",
-   "text": "Grab a saw, hammer, 10 planks, 5 bolts of cloth, 3 waxwood logs, Julia's letter and your steel nails.",
+   "step": "1.1.16",
+   "match": "Break the POH tab",
+   "text": "Break the house teleport and build: 6 wooden chairs, 1 crude wooden chair, 1 brown rug and 1 torn curtains. Phials un-notes your planks and cloth.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Phials",
+     "id": 1614
+    }
+   ],
    "items": [
     {
-     "id": 8794,
-     "name": "Saw"
-    },
-    {
-     "id": 2347,
-     "name": "Hammer"
-    },
-    {
-     "id": 960,
-     "name": "Plank",
-     "qty": 10
-    },
-    {
-     "id": 8790,
-     "name": "Bolt of cloth",
-     "qty": 5
-    },
-    {
-     "id": 24938,
-     "name": "Waxwood log",
-     "qty": 3
-    },
-    {
-     "id": 1539,
-     "name": "Steel nails"
+     "id": 8013,
+     "name": "Teleport to house"
     }
    ],
-   "bank": "WITHDRAW",
    "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.15",
-   "match": "Give the letter to Romeo.",
-   "text": "Give the letter to Romeo.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Romeo",
-     "id": 5037
-    }
-   ],
    "area": {
-    "x": 3211,
-    "y": 3425,
+    "x": 2950,
+    "y": 3212,
     "plane": 0,
     "radius": 5
-   },
-   "verified": false,
-   "generated": true
+   }
   },
   {
-   "step": "1.1.15",
-   "match": "Go to Old Man Yarlo",
-   "text": "Go to Old Man Yarlo and fix his house.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Old Man Yarlo",
-     "id": 10425
-    }
-   ],
-   "area": {
-    "x": 3239,
-    "y": 3395,
-    "plane": 0,
-    "radius": 5
-   },
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.15",
-   "match": "Go to Marlo and complete",
-   "text": "Start Daddy's Home: talk to Marlo.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Marlo",
-     "id": 10408
-    }
-   ],
-   "area": {
-    "x": 3241,
-    "y": 3471,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "What kind of favour do you want me to do?",
-    "Tell me more about the job.",
-    "Tell me where he lives, and I'll do the job.",
-    "Yes."
-   ],
-   "guide": "DADDYS_HOME",
+   "step": "1.1.16",
+   "match": "Talk to Hetty to",
+   "text": "Talk to Hetty to start Witch's Potion.",
+   "guide": "WITCHS_POTION",
    "conditions": [
     {
      "type": "QUEST_STARTED",
-     "quest": "DADDYS_HOME"
+     "quest": "WITCHS_POTION"
     }
    ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
-   "step": "1.1.15",
-   "match": "Go to Marlo and complete",
-   "text": "Complete Daddy's Home.",
-   "guide": "DADDYS_HOME",
+   "step": "1.1.16",
+   "match": "Talk to Hetty to",
+   "text": "Kill a rat and take its tail.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Rat",
+     "id": 2855
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Rat's tail",
+     "id": 300
+    }
+   ],
+   "area": {
+    "x": 2957,
+    "y": 3203,
+    "plane": 0,
+    "radius": 6
+   },
+   "items": [
+    {
+     "id": 300,
+     "name": "Rat's tail"
+    }
+   ],
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.16",
+   "match": "Talk to Hetty to",
+   "text": "Return to Hetty, then drink from the cauldron.",
+   "guide": "WITCHS_POTION",
    "conditions": [
     {
      "type": "QUEST_COMPLETE",
-     "quest": "DADDYS_HOME"
+     "quest": "WITCHS_POTION"
     }
    ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.15",
-   "match": "Go to Marlo and complete",
-   "text": "Continue Romeo & Juliet: go to Marlo and complete Daddy's Home, enter the church and speak with Father Lawrence to progress Romeo & Juliet.",
-   "guide": "ROMEO__JULIET",
-   "conditions": [
-    {
-     "type": "QUEST_PROGRESS",
-     "quest": "ROMEO__JULIET",
-     "level": 40
-    }
-   ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
    "step": "1.1.16",
@@ -5626,118 +6220,15 @@
    "generated": true
   },
   {
-   "step": "1.1.16",
-   "match": "Break the POH tab and",
-   "text": "Break the POH tab and use your planks to train construction (6 wooden chairs, unnote your planks and cloth at Phials, 1 crude wooden chair, 1 brown rug and 1 torn curtains).",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.16",
-   "match": "Talk to Hetty to start",
-   "text": "Start Witch's Potion: talk to Hetty.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Hetty",
-     "id": 4619
-    }
-   ],
-   "area": {
-    "x": 2968,
-    "y": 3205,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "I am in search of a quest.",
-    "Yes."
-   ],
-   "conditions": [
-    {
-     "type": "QUEST_STARTED",
-     "quest": "WITCHS_POTION"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.16",
-   "match": "Talk to Hetty to start",
-   "text": "Kill Rat.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Rat"
-    }
-   ],
-   "conditions": [
-    {
-     "type": "KILLED",
-     "npc": "Rat",
-     "level": 1
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.16",
-   "match": "Talk to Hetty to start",
-   "text": "Start Witch's Potion: talk to Hetty.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Hetty",
-     "id": 4619
-    }
-   ],
-   "area": {
-    "x": 2968,
-    "y": 3205,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "I am in search of a quest.",
-    "Yes."
-   ],
-   "guide": "WITCHS_POTION",
-   "conditions": [
-    {
-     "type": "QUEST_STARTED",
-     "quest": "WITCHS_POTION"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.16",
-   "match": "Talk to Hetty to start",
-   "text": "Complete Witch's Potion.",
-   "guide": "WITCHS_POTION",
-   "conditions": [
-    {
-     "type": "QUEST_COMPLETE",
-     "quest": "WITCHS_POTION"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.16",
-   "match": "Talk to Hetty to start",
-   "text": "Talk to Hetty to start Witch's Potion, kill a rat, then return to Hetty complete Witch's Potion.",
-   "verified": false,
-   "generated": true
-  },
-  {
    "step": "1.1.17",
-   "match": "Minigame teleport to Fishing Trawler,",
-   "text": "Minigame teleport to Fishing Trawler, grab your gp, leather gloves, spade, hammer, saw, one beer, a house teleport, 1500 arrow shafts and 1501 feathers and head north.",
+   "match": "Minigame teleport to Fishing",
+   "text": "Teleport to Fishing Trawler. Take coins, leather gloves, spade, hammer, saw, 1 beer, a house teleport, 1,500 arrow shafts and 1,501 feathers.",
+   "area": {
+    "x": 2661,
+    "y": 3162,
+    "plane": 0,
+    "radius": 8
+   },
    "items": [
     {
      "id": 995,
@@ -5764,6 +6255,10 @@
      "name": "Beer"
     },
     {
+     "id": 8013,
+     "name": "Teleport to house"
+    },
+    {
      "id": 52,
      "name": "Arrow shaft",
      "qty": 1500
@@ -5774,9 +6269,242 @@
      "qty": 1501
     }
    ],
-   "bank": "WITHDRAW",
-   "verified": false,
-   "generated": true
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.17",
+   "match": "Adding feathers to arrow",
+   "text": "Break the house teleport, walk to Port Sarim and sail to Great Kourend with Veos.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Veos",
+     "id": 1063
+    }
+   ],
+   "area": {
+    "x": 3054,
+    "y": 3245,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 1810,
+      "y": 3690,
+      "plane": 0,
+      "radius": 60
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.17",
+   "match": "Do the Client of",
+   "text": "Start Client of Kourend and visit the shops around Kourend. The orb comes later.",
+   "guide": "CLIENT_OF_KOUREND",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "CLIENT_OF_KOUREND"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.17",
+   "match": "While visiting Jennifer, buy",
+   "text": "Talk to Jennifer for the quest and buy shears.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Jennifer",
+     "id": 305
+    }
+   ],
+   "area": {
+    "x": 1519,
+    "y": 3591,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 1735,
+     "name": "Shears"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.17",
+   "match": "While visiting Jennifer, buy",
+   "text": "Buy a chef's hat at Shayzien Styles, just west of Jennifer's shop.",
+   "items": [
+    {
+     "id": 1949,
+     "name": "Chef's hat"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.17",
+   "match": "While visiting Jennifer, buy",
+   "text": "Take the orange dye there.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Orange dye",
+     "id": 1769
+    }
+   ],
+   "items": [
+    {
+     "id": 1769,
+     "name": "Orange dye"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.17",
+   "match": "While visiting Jennifer, buy",
+   "text": "Take the black wizard hat there.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Wizard hat",
+     "id": 1017
+    }
+   ],
+   "items": [
+    {
+     "id": 1017,
+     "name": "Wizard hat"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.17",
+   "match": "While visiting Jennifer, buy",
+   "text": "Do a lap of the Shayzien agility course.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Ladder",
+     "id": 42209,
+     "at": {
+      "x": 1554,
+      "y": 3631,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 1554,
+    "y": 3631,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "VARP_BIT",
+     "varp": 2085,
+     "bit": 10
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.17",
+   "match": "When leaving Shayzien dig",
+   "text": "Dig north-east of the Shayzien East minecart station for the clue hunter garb.",
+   "area": {
+    "x": 1595,
+    "y": 3628,
+    "plane": 0,
+    "radius": 2
+   },
+   "items": [
+    {
+     "id": 19689,
+     "name": "Clue hunter garb"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.17",
+   "match": "Continue the quest until",
+   "text": "Continue Client of Kourend until you have activated the orb at the Dark Altar.",
+   "guide": "CLIENT_OF_KOUREND",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "CLIENT_OF_KOUREND",
+     "level": 5
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.17",
+   "match": "Continue the quest until",
+   "text": "Take the mine cart to the Northern Tundras and go to Wintertodt.",
+   "area": {
+    "x": 1624,
+    "y": 3938,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 1628,
+      "y": 3950,
+      "plane": 0,
+      "radius": 40
+     }
+    }
+   ],
+   "verified": false
   },
   {
    "step": "1.1.17",
@@ -5823,451 +6551,28 @@
    "generated": true
   },
   {
-   "step": "1.1.17",
-   "match": "Adding feathers to arrow shafts",
-   "text": "Talk to Veos.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Veos",
-     "id": 8484
-    }
-   ],
+   "step": "1.1.18",
+   "match": "Do Wintertodt for a",
+   "text": "Do Wintertodt until you have the supplies and levels listed below. Wear your warm clothes.",
    "area": {
-    "x": 3054,
-    "y": 3245,
-    "plane": 0,
-    "radius": 5
-   },
-   "conditions": [
-    {
-     "type": "TALKED_TO",
-     "npc": "Veos"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.17",
-   "match": "Adding feathers to arrow shafts",
-   "text": "Adding feathers to arrow shafts as you move, break another POH tab, walk to Port Sarim and talk to Veos to go to Zeah.",
-   "area": {
-    "x": 3051,
-    "y": 3253,
+    "x": 1628,
+    "y": 3950,
     "plane": 0,
     "radius": 10
    },
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.17",
-   "match": "Destroy the XP lamp again.",
-   "text": "Destroy the XP lamp again.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.17",
-   "match": "Do the Client of Kourend",
-   "text": "Start Client of Kourend.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Veos",
-     "id": 10727
-    }
-   ],
-   "area": {
-    "x": 1824,
-    "y": 3690,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "Sounds interesting! How can I help?",
-    "Can you take me to Great Kourend?",
-    "Have you got any quests for me?",
-    "Let's talk about your client...",
-    "I've lost something you've given me.",
-    "Yes."
-   ],
-   "guide": "CLIENT_OF_KOUREND",
-   "conditions": [
-    {
-     "type": "QUEST_STARTED",
-     "quest": "CLIENT_OF_KOUREND"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.17",
-   "match": "Do the Client of Kourend",
-   "text": "Continue Client of Kourend up to and including the point where you activate the orb at the Dark Altar.",
-   "guide": "CLIENT_OF_KOUREND",
-   "conditions": [
-    {
-     "type": "QUEST_PROGRESS",
-     "quest": "CLIENT_OF_KOUREND",
-     "level": 4
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.17",
-   "match": "While visiting Jennifer, buy shears",
-   "text": "Buy Shears.",
-   "items": [
-    {
-     "id": 1735,
-     "name": "Shears"
-    }
-   ],
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true,
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Jennifer",
-     "id": 305
-    }
-   ],
-   "area": {
-    "x": 1519,
-    "y": 3591,
-    "plane": 0,
-    "radius": 5
-   }
-  },
-  {
-   "step": "1.1.17",
-   "match": "While visiting Jennifer, buy shears",
-   "text": "Buy Chef's hat.",
-   "items": [
-    {
-     "id": 1949,
-     "name": "Chef's hat"
-    }
-   ],
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.17",
-   "match": "While visiting Jennifer, buy shears",
-   "text": "Do a lap of the Shayzien agility course for the diary.",
-   "conditions": [
-    {
-     "type": "DIARY_TASK",
-     "level": 1
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.17",
-   "match": "While visiting Jennifer, buy shears",
-   "text": "While visiting Jennifer, buy shears from her shop, then visit the Shayzien Styles directly west of her general store, buy a chef's hat, grab an orange dye and a black wizard's hat (spawn in the building), and do a lap of the Shayzien agility course for the diary.",
-   "targets": [
-    {
-     "type": "GROUND_ITEM",
-     "name": "Orange dye",
-     "id": 1769
-    }
-   ],
-   "items": [
-    {
-     "id": 1735,
-     "name": "Shears"
-    },
-    {
-     "id": 1949,
-     "name": "Chef's hat"
-    },
-    {
-     "id": 1769,
-     "name": "Orange dye"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.17",
-   "match": "Continue the quest until visiting",
-   "text": "Continue Client of Kourend until visiting the Dark Altar.",
-   "guide": "CLIENT_OF_KOUREND",
-   "conditions": [
-    {
-     "type": "QUEST_PROGRESS",
-     "quest": "CLIENT_OF_KOUREND",
-     "level": 4
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.17",
-   "match": "Continue the quest until visiting",
-   "text": "Head to Wintertodt (again, mine cart to Northern Tundras).",
-   "area": {
-    "x": 1624,
-    "y": 3938,
-    "plane": 0,
-    "radius": 30
-   },
-   "conditions": [
-    {
-     "type": "AT_AREA"
-    }
-   ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
    "step": "1.1.18",
-   "match": "Do Wintertodt for a long",
-   "text": "Do Wintertodt for a long time.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "Shortly after this step it",
-   "text": "Shortly after this step it is a goal to get to level 46 fletching, if you do hoptodt (instead of no-fletch single world or multiskilling in the bank between games) you will get way higher fletching from todt (hitting the mid 60's fletching if you go all the way to 99 firemaking).",
-   "conditions": [
-    {
-     "type": "SKILL_LEVEL",
-     "skill": "FLETCHING",
-     "level": 46
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "Shortly after this step it",
-   "text": "Shortly after this step it is a goal to get to level 46 fletching, if you do hoptodt (instead of no-fletch single world or multiskilling in the bank between games) you will get way higher fletching from todt (hitting the mid 60's fletching if you go all the way to 99 firemaking).",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "If you do not get at",
-   "text": "If you do not get at least 46 fletching from wintertodt, get some extra gp (explained below) for steel arrowtips to train fletching after.",
+   "match": "If you do wait",
+   "text": "Before you leave, open all but 30-50 of your reward rolls. Save those for after The Dig Site.",
    "area": {
-    "x": 1624,
-    "y": 3938,
+    "x": 1628,
+    "y": 3950,
     "plane": 0,
     "radius": 10
    },
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "If you want to take",
-   "text": "If you want to take this strategy, stop training FM at level 98.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "If you did not go",
-   "text": "Buy Adamant axe.",
-   "items": [
-    {
-     "id": 1357,
-     "name": "Adamant axe"
-    }
-   ],
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "If you did not go",
-   "text": "If you did not go all the way to 60 woodcutting, buy an adamant axe at Lunami's Axe Shop in Auburnvale at your convenience later for speeding up the training.",
-   "items": [
-    {
-     "id": 1357,
-     "name": "Adamant axe"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "Uncut rubies and emeralds, at",
-   "text": "Buy 120 x Ruby.",
-   "items": [
-    {
-     "id": 1603,
-     "name": "Ruby",
-     "qty": 120
-    }
-   ],
-   "conditions": [
-    {
-     "type": "OWNS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "Uncut rubies and emeralds, at",
-   "text": "Uncut rubies and emeralds, at least 50 each (more is better, you will have to buy up to ~120 rubies so if you go lower you need more gp down the line.",
-   "items": [
-    {
-     "id": 1603,
-     "name": "Ruby",
-     "qty": 120
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "If you do not get enough of",
-   "text": "If you do not get enough of these logs, chop them at your convenience later (e.g. after getting the rune axe).",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "10 willow logs and 20",
-   "text": "10 willow logs and 20 mahogany logs for the Varrock medium diary.",
-   "conditions": [
-    {
-     "type": "DIARY_TASK",
-     "level": 1
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "10 willow logs and 20",
-   "text": "11 yew logs for the Ardougne medium diary.",
-   "conditions": [
-    {
-     "type": "DIARY_TASK",
-     "level": 2
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "10 willow logs and 20",
-   "text": "1 yew log for the Desert hard diary.",
-   "conditions": [
-    {
-     "type": "DIARY_TASK",
-     "level": 3
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "10 willow logs and 20",
-   "text": "10 willow logs and 20 mahogany logs for the Varrock medium diary, 11 yew logs for the Ardougne medium diary, 1 yew log for the Desert hard diary, 1 oak, willow and maple log for Enakhra's Lament, 1 willow log for Icthlarin's Little Helper.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "Oak logs to cut into",
-   "text": "Oak logs to cut into headless arrows, to make arrow shafts for 46 fletching (only as many as needed - you will get 190 fletching xp per oak log).",
-   "conditions": [
-    {
-     "type": "SKILL_LEVEL",
-     "skill": "FLETCHING",
-     "level": 46
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "Oak logs to cut into",
-   "text": "Oak logs to cut into headless arrows, to make arrow shafts for 46 fletching (only as many as needed - you will get 190 fletching xp per oak log).",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "If possible, save around more",
-   "text": "If possible, save around more 20 logs for future uses.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "Wait until 60 woodcutting to",
-   "text": "Wait until 60 woodcutting to open any rewards.",
-   "conditions": [
-    {
-     "type": "SKILL_LEVEL",
-     "skill": "WOODCUTTING",
-     "level": 60
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "If you do wait until",
-   "text": "If you do wait until 60wc, open all but 30-50 of them.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "Do not wait for other",
-   "text": "Do not wait for other levels (herblore, farming, etc.) with collecting the rewards.",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.18",
-   "match": "If you have more rewards",
-   "text": "If you have more rewards then collect them as soon as you can use the loot.",
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
    "step": "1.2.1",
@@ -38683,10 +38988,6 @@
    "match": "From now on every time"
   },
   {
-   "step": "1.1.17",
-   "match": "When leaving Shayzien dig up"
-  },
-  {
    "step": "1.1.18",
    "match": "If you want to get"
   },
@@ -41133,6 +41434,70 @@
   {
    "step": "3.2.14",
    "match": "This takes approximately 10.5k mahogany"
+  },
+  {
+   "step": "1.1.13",
+   "match": "However, it is recommended"
+  },
+  {
+   "step": "1.1.13",
+   "match": "Make sure you have"
+  },
+  {
+   "step": "1.1.13",
+   "match": "Use clan chat “osrs"
+  },
+  {
+   "step": "1.1.17",
+   "match": "Destroy the XP lamp"
+  },
+  {
+   "step": "1.1.18",
+   "match": "Shortly after this step"
+  },
+  {
+   "step": "1.1.18",
+   "match": "If you do not get at"
+  },
+  {
+   "step": "1.1.18",
+   "match": "If you want to take"
+  },
+  {
+   "step": "1.1.18",
+   "match": "If you did not"
+  },
+  {
+   "step": "1.1.18",
+   "match": "Uncut rubies and emeralds,"
+  },
+  {
+   "step": "1.1.18",
+   "match": "If you do not get enough of"
+  },
+  {
+   "step": "1.1.18",
+   "match": "10 willow logs and"
+  },
+  {
+   "step": "1.1.18",
+   "match": "Oak logs to cut"
+  },
+  {
+   "step": "1.1.18",
+   "match": "If possible, save around"
+  },
+  {
+   "step": "1.1.18",
+   "match": "Wait until 60 woodcutting"
+  },
+  {
+   "step": "1.1.18",
+   "match": "Do not wait for other"
+  },
+  {
+   "step": "1.1.18",
+   "match": "If you have more"
   }
  ]
 }

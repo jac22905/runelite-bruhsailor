@@ -28,7 +28,8 @@ public class CueRepositoryTest
         Cue.COND_QUEST_STARTED, Cue.COND_QUEST_COMPLETE,
         Cue.COND_BANK_HAS_ITEMS, Cue.COND_USED_ON, Cue.COND_TALKED_TO, Cue.COND_QUEST_PROGRESS,
         Cue.COND_OWNS_ITEMS, Cue.COND_BANK_OPENED, Cue.COND_DIARY_TASK, Cue.COND_KILLED, Cue.COND_XP_GAINED,
-        Cue.COND_LACKS_ITEMS, Cue.COND_MESSAGE, Cue.COND_OBJECT_PRESENT));
+        Cue.COND_LACKS_ITEMS, Cue.COND_MESSAGE, Cue.COND_OBJECT_PRESENT,
+        Cue.COND_VARP_BIT, Cue.COND_VARBIT));
 
     private GuideRepository guide;
     private CueRepository cues;
@@ -141,6 +142,13 @@ public class CueRepositoryTest
                         assertNotNull("LACKS_ITEMS needs items in " + c.step, c.items);
                         assertTrue("LACKS_ITEMS needs a required item in " + c.step,
                             c.items.stream().anyMatch(i -> i.required));
+                        break;
+                    case Cue.COND_VARP_BIT:
+                        assertTrue("VARP_BIT needs a varp and a bit in " + c.step,
+                            cond.varp > 0 && cond.bit >= 0 && cond.bit < 32);
+                        break;
+                    case Cue.COND_VARBIT:
+                        assertTrue("VARBIT needs a varbit in " + c.step, cond.varbit > 0);
                         break;
                     case Cue.COND_OBJECT_PRESENT:
                         assertTrue("OBJECT_PRESENT must be a target in " + c.step,

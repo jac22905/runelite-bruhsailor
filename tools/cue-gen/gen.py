@@ -4,7 +4,7 @@ import os
 W=os.environ.get('CUEGEN_WORK','work')+'/'; R=os.environ.get('CUEGEN_RES','src/main/resources')+'/'
 sent=json.load(open(W+'sentences.json')); qh=json.load(open(W+'qh.json')); ID=json.load(open(W+'ids.json'))
 qenum=json.load(open(W+'quests_enum.json')); maps=json.load(open(R+'step_mappings.json'))['steps']
-hand=json.load(open(sys.argv[1]))['cues']
+_h=json.load(open(sys.argv[1])); hand=_h['cues']; HAND_NOTES=_h.get('notes',[])
 def N(s): return re.sub(r'\s+',' ',s.replace('’',"'").replace('‘',"'").replace('–','-').replace('\u00a0',' '))
 # ---------- quests
 RFD={'RFDDwarf':'MOUNTAIN_DWARF','RFDGoblins':'WARTFACE__BENTNOZE','RFDPiratePete':'PIRATE_PETE','RFDLumbridgeGuide':'LUMBRIDGE_GUIDE','RFDEvilDave':'EVIL_DAVE','RFDAwowogei':'KING_AWOWOGEI','RFDSirAmikVarze':'SIR_AMIK_VARZE','RFDSkrachUglogwee':'SKRACH_UGLOGWEE','RFDFinal':'CULINAROMANCER','RFDStart':'ANOTHER_COOKS_QUEST'}
@@ -582,6 +582,14 @@ for q,L in prog.items():
             c.pop('conditions'); dropped+=1
         else: hi=v
 print('stop points kept',sum(1 for L in prog.values() for c,_ in L if c.get('conditions')),'dropped',dropped)
+# hand.json may also mark a line as advice only, and a hand cue wins over a line taken for advice
+_line=lambda st,m: next((norm_line(x['t']) for x in sent[st] if norm_line(m) in norm_line(x['t'])),None)
+norm_line=lambda z:' '.join(z.split()).lower()
+advice={(n['step'],_line(n['step'],n['match'])) for n in HAND_NOTES}
+assert all(l for _,l in advice),[n for n in HAND_NOTES if not _line(n['step'],n['match'])]
+out=[c for c in out if (c['step'],_line(c['step'],c['match'])) not in advice]
+byhand={(c['step'],_line(c['step'],c['match'])) for c in hand}
+notes=[n for n in notes if (n['step'],_line(n['step'],n['match'])) not in byhand|advice]+HAND_NOTES
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from shops import add_shops
 print('shopkeepers added',add_shops(out,sent,json.load(open(W+'npcspawns.json'))))
 cues=sorted(hand+out,key=lambda c:([int(z) for z in c['step'].split('.')]))
