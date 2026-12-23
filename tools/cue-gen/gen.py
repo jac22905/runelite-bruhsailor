@@ -582,6 +582,8 @@ for q,L in prog.items():
             c.pop('conditions'); dropped+=1
         else: hi=v
 print('stop points kept',sum(1 for L in prog.values() for c,_ in L if c.get('conditions')),'dropped',dropped)
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from shops import add_shops
+print('shopkeepers added',add_shops(out,sent,json.load(open(W+'npcspawns.json'))))
 cues=sorted(hand+out,key=lambda c:([int(z) for z in c['step'].split('.')]))
 json.dump({'cues':cues,'notes':notes},open(W+'cues_out.json','w'),ensure_ascii=False,indent=1)
 print(dict(stats),len(cues)); print('nomatch',missing[:10])

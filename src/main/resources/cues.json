@@ -2640,7 +2640,25 @@
   {
    "step": "1.1.7",
    "match": "Head to Ardougne general store",
-   "text": "Buy 3 x Rope, Water-filled vial pack, 30 x Ball of wool, 7 x Papyrus.",
+   "text": "Buy 3 ropes, 1 water-filled vial pack, 30 balls of wool and 7 papyrus from Aemad's Adventuring Supplies.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Aemad",
+     "id": 8682
+    },
+    {
+     "type": "NPC",
+     "name": "Kortan",
+     "id": 8683
+    }
+   ],
+   "area": {
+    "x": 2613,
+    "y": 3294,
+    "plane": 0,
+    "radius": 5
+   },
    "items": [
     {
      "id": 954,
@@ -2662,31 +2680,75 @@
      "qty": 7
     }
    ],
-   "area": {
-    "x": 2664,
-    "y": 3306,
-    "plane": 0,
-    "radius": 15
-   },
    "conditions": [
     {
      "type": "OWNS_ITEMS"
     }
    ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
    "step": "1.1.7",
    "match": "Restore your prayer at the",
-   "text": "Buy 2 x Silver bar.",
-   "items": [
+   "text": "Pray at the altar in the East Ardougne church.",
+   "targets": [
     {
-     "id": 2355,
-     "name": "Silver bar",
-     "qty": 2
+     "type": "OBJECT",
+     "name": "Altar",
+     "id": 409,
+     "at": {
+      "x": 2618,
+      "y": 3309,
+      "plane": 0,
+      "radius": 3
+     }
     }
    ],
+   "area": {
+    "x": 2618,
+    "y": 3309,
+    "plane": 0,
+    "radius": 10
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "MESSAGE",
+     "text": "prayer points"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.7",
+   "match": "Restore your prayer at the",
+   "text": "Check your insured pets with Probita.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Probita",
+     "id": 5906
+    }
+   ],
+   "area": {
+    "x": 2622,
+    "y": 3293,
+    "plane": 0,
+    "radius": 5
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "TALKED_TO",
+     "npc": "Probita"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.7",
+   "match": "Restore your prayer at the",
+   "text": "Buy 2 silver bars from the Silver Merchant (hop worlds once).",
    "targets": [
     {
      "type": "NPC",
@@ -2700,36 +2762,6 @@
     "plane": 0,
     "radius": 5
    },
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.7",
-   "match": "Restore your prayer at the",
-   "text": "Restore your prayer at the East Ardougne church, check your insured pets at Probita, buy two silver bars from the Silver Merchant (hop worlds once).",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Probita",
-     "id": 5906
-    },
-    {
-     "type": "NPC",
-     "name": "Silver merchant",
-     "id": 8722
-    }
-   ],
-   "area": {
-    "x": 2621,
-    "y": 3294,
-    "plane": 0,
-    "radius": 5
-   },
    "items": [
     {
      "id": 2355,
@@ -2737,27 +2769,66 @@
      "qty": 2
     }
    ],
-   "verified": false,
-   "generated": true
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
   },
   {
    "step": "1.1.7",
    "match": "Steal food to bank at",
-   "text": "Steal food to bank at least 14 bread and as many cakes as you get until level 20 thieving, then steal 84 silk.",
+   "text": "Steal from the baker's stall until 20 Thieving. Bank at least 14 bread and all your cakes.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Baker's stall",
+     "id": 11730
+    }
+   ],
+   "area": {
+    "x": 2668,
+    "y": 3311,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 2309,
+     "name": "Bread",
+     "qty": 14
+    }
+   ],
    "conditions": [
     {
      "type": "SKILL_LEVEL",
      "skill": "THIEVING",
      "level": 20
+    },
+    {
+     "type": "OWNS_ITEMS"
     }
    ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
    "step": "1.1.7",
    "match": "Steal food to bank at",
-   "text": "Steal 84 silk.",
+   "text": "Steal 84 silk from the silk stall.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Silk stall",
+     "id": 11729
+    }
+   ],
+   "area": {
+    "x": 2656,
+    "y": 3301,
+    "plane": 0,
+    "radius": 5
+   },
    "items": [
     {
      "id": 950,
@@ -2770,8 +2841,7 @@
      "type": "OWNS_ITEMS"
     }
    ],
-   "verified": false,
-   "generated": true
+   "verified": false
   },
   {
    "step": "1.1.8",
@@ -3062,7 +3132,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Ezekial Lovecraft",
+     "id": 4789
+    }
+   ],
+   "area": {
+    "x": 2732,
+    "y": 3290,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "1.1.9",
@@ -3677,7 +3760,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Wydin",
+     "id": 2890
+    }
+   ],
+   "area": {
+    "x": 3014,
+    "y": 3204,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "1.1.11",
@@ -4097,7 +4193,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Wyson the gardener",
+     "id": 5422
+    }
+   ],
+   "area": {
+    "x": 3027,
+    "y": 3379,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "1.1.12",
@@ -4668,7 +4777,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Aubury",
+     "id": 2886
+    }
+   ],
+   "area": {
+    "x": 3253,
+    "y": 3402,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "1.1.13",
@@ -5179,7 +5301,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Sawmill operator",
+     "id": 3101
+    }
+   ],
+   "area": {
+    "x": 3302,
+    "y": 3492,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "1.1.15",
@@ -5799,7 +5934,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Jennifer",
+     "id": 305
+    }
+   ],
+   "area": {
+    "x": 1519,
+    "y": 3591,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "1.1.17",
@@ -6160,7 +6308,20 @@
    "match": "Buy 10 chronicle cards.",
    "text": "Buy 10 chronicle cards.",
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Diango",
+     "id": 8693
+    }
+   ],
+   "area": {
+    "x": 3081,
+    "y": 3247,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "1.2.1",
@@ -6307,7 +6468,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Betty",
+     "id": 5905
+    }
+   ],
+   "area": {
+    "x": 3012,
+    "y": 3259,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "1.2.2",
@@ -8954,7 +9128,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Lundail",
+     "id": 1601
+    }
+   ],
+   "area": {
+    "x": 2534,
+    "y": 4719,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "1.2.9",
@@ -9631,10 +9818,10 @@
     }
    ],
    "area": {
-    "x": 2898,
-    "y": 3554,
+    "x": 2906,
+    "y": 3537,
     "plane": 0,
-    "radius": 15
+    "radius": 5
    },
    "conditions": [
     {
@@ -9642,7 +9829,14 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Tostig",
+     "id": 4102
+    }
+   ]
   },
   {
    "step": "1.2.14",
@@ -9686,7 +9880,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Martin Thwait",
+     "id": 3193
+    }
+   ],
+   "area": {
+    "x": 3048,
+    "y": 4975,
+    "plane": 1,
+    "radius": 5
+   }
   },
   {
    "step": "1.2.14",
@@ -9915,7 +10122,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Lundail",
+     "id": 1601
+    }
+   ],
+   "area": {
+    "x": 2534,
+    "y": 4719,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "1.3.2",
@@ -10415,7 +10635,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Candle maker",
+     "id": 3199
+    }
+   ],
+   "area": {
+    "x": 2800,
+    "y": 3439,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "1.3.5",
@@ -11861,10 +12094,10 @@
     }
    ],
    "area": {
-    "x": 2826,
-    "y": 10215,
+    "x": 2925,
+    "y": 10210,
     "plane": 0,
-    "radius": 15
+    "radius": 5
    },
    "conditions": [
     {
@@ -11872,7 +12105,14 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Tati",
+     "id": 2365
+    }
+   ]
   },
   {
    "step": "1.3.11",
@@ -13724,7 +13964,19 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Razmire Keelgan"
+    }
+   ],
+   "area": {
+    "x": 3489,
+    "y": 3296,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "1.3.22",
@@ -15374,7 +15626,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Sawmill operator",
+     "id": 3101
+    }
+   ],
+   "area": {
+    "x": 3302,
+    "y": 3492,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "1.3.30",
@@ -15747,7 +16012,20 @@
    "match": "Buy 5 extra pairs of",
    "text": "Buy 5 extra pairs of climbing boots.",
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Tenzing",
+     "id": 4094
+    }
+   ],
+   "area": {
+    "x": 2820,
+    "y": 3556,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "1.4.1",
@@ -19918,7 +20196,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Elnock Inquisitor",
+     "id": 5734
+    }
+   ],
+   "area": {
+    "x": 2586,
+    "y": 4314,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "1.4.17",
@@ -22504,10 +22795,10 @@
     }
    ],
    "area": {
-    "x": 2654,
-    "y": 3441,
+    "x": 2661,
+    "y": 3419,
     "plane": 0,
-    "radius": 15
+    "radius": 5
    },
    "conditions": [
     {
@@ -22515,7 +22806,14 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Tribal Weapon Salesman",
+     "id": 6069
+    }
+   ]
   },
   {
    "step": "1.4.31",
@@ -23123,10 +23421,10 @@
     }
    ],
    "area": {
-    "x": 2584,
-    "y": 3097,
-    "plane": 0,
-    "radius": 15
+    "x": 2595,
+    "y": 3087,
+    "plane": 1,
+    "radius": 5
    },
    "conditions": [
     {
@@ -23134,7 +23432,14 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Wizard Akutha",
+     "id": 3247
+    }
+   ]
   },
   {
    "step": "2.1.1",
@@ -23249,7 +23554,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Wizard Akutha",
+     "id": 3247
+    }
+   ],
+   "area": {
+    "x": 2595,
+    "y": 3087,
+    "plane": 1,
+    "radius": 5
+   }
   },
   {
    "step": "2.1.2",
@@ -23983,7 +24301,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Stonemason",
+     "id": 3098
+    }
+   ],
+   "area": {
+    "x": 2849,
+    "y": 10184,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "2.1.8",
@@ -24015,7 +24346,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Vermundi",
+     "id": 2367
+    }
+   ],
+   "area": {
+    "x": 2887,
+    "y": 10189,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "2.1.9",
@@ -24140,10 +24484,10 @@
     }
    ],
    "area": {
-    "x": 3097,
-    "y": 9880,
+    "x": 3011,
+    "y": 3453,
     "plane": 0,
-    "radius": 15
+    "radius": 5
    },
    "conditions": [
     {
@@ -24151,7 +24495,14 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Nulodion",
+     "id": 1400
+    }
+   ]
   },
   {
    "step": "2.1.10",
@@ -26562,7 +26913,19 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Razmire Keelgan"
+    }
+   ],
+   "area": {
+    "x": 3489,
+    "y": 3296,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "2.1.26",
@@ -26611,7 +26974,19 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Razmire Keelgan"
+    }
+   ],
+   "area": {
+    "x": 3489,
+    "y": 3296,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "2.1.26",
@@ -26625,7 +27000,19 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Razmire Keelgan"
+    }
+   ],
+   "area": {
+    "x": 3489,
+    "y": 3296,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "2.1.26",
@@ -26980,7 +27367,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Hudo",
+     "id": 12
+    }
+   ],
+   "area": {
+    "x": 2448,
+    "y": 3509,
+    "plane": 1,
+    "radius": 5
+   }
   },
   {
    "step": "2.1.30",
@@ -27004,7 +27404,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Hudo",
+     "id": 12
+    }
+   ],
+   "area": {
+    "x": 2448,
+    "y": 3509,
+    "plane": 1,
+    "radius": 5
+   }
   },
   {
    "step": "2.1.30",
@@ -27114,9 +27527,9 @@
    ],
    "area": {
     "x": 3489,
-    "y": 3288,
+    "y": 3296,
     "plane": 0,
-    "radius": 15
+    "radius": 5
    },
    "conditions": [
     {
@@ -27124,7 +27537,13 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Razmire Keelgan"
+    }
+   ]
   },
   {
    "step": "2.1.31",
@@ -27337,7 +27756,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Wizard Akutha",
+     "id": 3247
+    }
+   ],
+   "area": {
+    "x": 2595,
+    "y": 3087,
+    "plane": 1,
+    "radius": 5
+   }
   },
   {
    "step": "2.1.33",
@@ -29493,7 +29925,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Wayne",
+     "id": 5897
+    }
+   ],
+   "area": {
+    "x": 2973,
+    "y": 3312,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "2.2.5",
@@ -29506,7 +29951,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Wayne",
+     "id": 5897
+    }
+   ],
+   "area": {
+    "x": 2973,
+    "y": 3312,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "2.2.5",
@@ -35860,7 +36318,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Helemos",
+     "id": 4924
+    }
+   ],
+   "area": {
+    "x": 2894,
+    "y": 3510,
+    "plane": 1,
+    "radius": 5
+   }
   },
   {
    "step": "3.1.5",
@@ -37780,7 +38251,20 @@
     }
    ],
    "verified": false,
-   "generated": true
+   "generated": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Stonemason",
+     "id": 3098
+    }
+   ],
+   "area": {
+    "x": 2849,
+    "y": 10184,
+    "plane": 0,
+    "radius": 5
+   }
   },
   {
    "step": "3.2.7",

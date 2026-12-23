@@ -2263,6 +2263,212 @@
     }
    ],
    "verified": false
+  },
+  {
+   "step": "1.1.7",
+   "match": "Head to Ardougne general store",
+   "text": "Buy 3 ropes, 1 water-filled vial pack, 30 balls of wool and 7 papyrus from Aemad's Adventuring Supplies.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Aemad",
+     "id": 8682
+    },
+    {
+     "type": "NPC",
+     "name": "Kortan",
+     "id": 8683
+    }
+   ],
+   "area": {
+    "x": 2613,
+    "y": 3294,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 954,
+     "name": "Rope",
+     "qty": 3
+    },
+    {
+     "id": 11879,
+     "name": "Water-filled vial pack"
+    },
+    {
+     "id": 1759,
+     "name": "Ball of wool",
+     "qty": 30
+    },
+    {
+     "id": 970,
+     "name": "Papyrus",
+     "qty": 7
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.7",
+   "match": "Restore your prayer at the",
+   "text": "Pray at the altar in the East Ardougne church.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Altar",
+     "id": 409,
+     "at": {
+      "x": 2618,
+      "y": 3309,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2618,
+    "y": 3309,
+    "plane": 0,
+    "radius": 10
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "MESSAGE",
+     "text": "prayer points"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.7",
+   "match": "Restore your prayer at the",
+   "text": "Check your insured pets with Probita.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Probita",
+     "id": 5906
+    }
+   ],
+   "area": {
+    "x": 2622,
+    "y": 3293,
+    "plane": 0,
+    "radius": 5
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "TALKED_TO",
+     "npc": "Probita"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.7",
+   "match": "Restore your prayer at the",
+   "text": "Buy 2 silver bars from the Silver Merchant (hop worlds once).",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Silver merchant",
+     "id": 8722
+    }
+   ],
+   "area": {
+    "x": 2658,
+    "y": 3316,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 2355,
+     "name": "Silver bar",
+     "qty": 2
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.7",
+   "match": "Steal food to bank at",
+   "text": "Steal from the baker's stall until 20 Thieving. Bank at least 14 bread and all your cakes.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Baker's stall",
+     "id": 11730
+    }
+   ],
+   "area": {
+    "x": 2668,
+    "y": 3311,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 2309,
+     "name": "Bread",
+     "qty": 14
+    }
+   ],
+   "conditions": [
+    {
+     "type": "SKILL_LEVEL",
+     "skill": "THIEVING",
+     "level": 20
+    },
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.7",
+   "match": "Steal food to bank at",
+   "text": "Steal 84 silk from the silk stall.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Silk stall",
+     "id": 11729
+    }
+   ],
+   "area": {
+    "x": 2656,
+    "y": 3301,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 950,
+     "name": "Silk",
+     "qty": 84
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
   }
  ]
 }

@@ -41,6 +41,17 @@ public class CueRepositoryTest
         cues = CueRepository.loadBundled(gson);
     }
 
+    /** A "buy" line must lead to a shopkeeper, not to the middle of the town the shop is in. */
+    @Test
+    public void shoppingNeverPointsAtATownCentre()
+    {
+        for (Cue c : cues.all())
+        {
+            boolean townOnly = c.area != null && c.area.radius >= 15 && (c.targets == null || c.targets.isEmpty());
+            assertFalse(c.step + ": " + c.text, c.text != null && c.text.startsWith("Buy") && townOnly);
+        }
+    }
+
     @Test
     public void bundledCuesLoad()
     {
