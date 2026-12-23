@@ -191,6 +191,13 @@
    "generated": true
   },
   {
+   "step": "1.1.1",
+   "match": "All lamps, unless mentioned otherwise,",
+   "text": "All lamps, unless mentioned otherwise, go on Herblore until the end of Chapter 2 (Song Of The Elves completed).",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "1.1.2",
    "match": "Grab coins, a knife, 24 logs",
    "text": "Bank: withdraw coins, a knife, 24 logs, your mind runes and air runes.",
@@ -726,6 +733,48 @@
   },
   {
    "step": "1.1.4",
+   "match": "head south and grab two nettles",
+   "text": "Pick two nettles (wear your leather gloves), fletching arrow shafts as you walk.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Nettles"
+    }
+   ],
+   "items": [
+    {
+     "id": 4241,
+     "name": "Nettles",
+     "qty": 2
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.4",
+   "match": "head south and grab two nettles",
+   "text": "Pull the lever in Edgeville. It leads to level 51 Wilderness, where players can attack you. Pull again for Ardougne, again for the diary, and again to end up back in Ardougne.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Lever"
+    }
+   ],
+   "area": {
+    "x": 3090,
+    "y": 3475,
+    "plane": 0,
+    "radius": 5
+   },
+   "verified": false
+  },
+  {
+   "step": "1.1.4",
    "match": "Use the clan wars minigame",
    "text": "Use the clan wars minigame teleport to go to Ferox' enclave, restore your run energy if you wish (clan portal or northwest) and deposit all your items.",
    "area": {
@@ -1001,6 +1050,51 @@
    "step": "1.1.6",
    "match": "Go down the ladder and",
    "text": "Go down the ladder and start the steps for the white cog (north-west direction), grabbing a second rat poison along the way.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.6",
+   "match": "When you exit through the",
+   "text": "Grab Child's blanket.",
+   "items": [
+    {
+     "id": 90,
+     "name": "Child's blanket"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Child's blanket",
+     "id": 90
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.6",
+   "match": "When you exit through the",
+   "text": "When you exit through the ladder head southwest to the stone circle and go down the ladder, run past the thieves (use prayer here, deplete the point) and grab the child's blanket.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Child's blanket",
+     "id": 90
+    }
+   ],
+   "items": [
+    {
+     "id": 90,
+     "name": "Child's blanket"
+    }
+   ],
    "verified": false,
    "generated": true
   },
@@ -1709,6 +1803,31 @@
    "match": "Continue Tribal Totem to the",
    "text": "Continue Tribal Totem to the point where you collect the totem.",
    "guide": "TRIBAL_TOTEM",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.9",
+   "match": "Continue Tribal Totem to the",
+   "text": "Collect Totem.",
+   "items": [
+    {
+     "id": 1857,
+     "name": "Totem"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Totem",
+     "id": 1857
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
    "verified": false,
    "generated": true
   },
@@ -3163,6 +3282,13 @@
   },
   {
    "step": "1.1.13",
+   "match": "Optional but recommended: slap the",
+   "text": "Optional but recommended: slap the combat dummies to get 5 attack so you can equip your steel axe later at wintertodt.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.13",
    "match": "Go to the Varrock East",
    "text": "Go to the Varrock East bank, take the Pirates' Treasure key, research package, hammer, saw, some runes for casting wind strike and coins.",
    "area": {
@@ -3186,6 +3312,13 @@
     }
    ],
    "bank": "WITHDRAW",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.13",
+   "match": "However, it is recommended to",
+   "text": "However, it is recommended to postpone the quest and join the Black Arm Gang later (red, underlined), since that is usually in higher demand.",
    "verified": false,
    "generated": true
   },
@@ -3319,13 +3452,6 @@
    "match": "Head south to the Phoenix",
    "text": "Continue Shield of Arrav.",
    "guide": "SHIELD_OF_ARRAV",
-   "conditions": [
-    {
-     "type": "QUEST_PROGRESS",
-     "quest": "SHIELD_OF_ARRAV",
-     "level": 8
-    }
-   ],
    "verified": false,
    "generated": true
   },
@@ -3442,6 +3568,34 @@
    "step": "1.1.13",
    "match": "Use clan chat “osrs soa”",
    "text": "Use clan chat “osrs soa” to find a partner.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.13",
+   "match": "If you plan to join",
+   "text": "Continue Shield of Arrav.",
+   "guide": "SHIELD_OF_ARRAV",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.13",
+   "match": "If you plan to join",
+   "text": "If you plan to join the Black Arm Gang: head southwest to Charlie the Tramp, speak with him, then enter the Black Arm Gang hideout to the west, speak with Katrine and progress the quest.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Charlie the Tramp",
+     "id": 5209
+    }
+   ],
+   "area": {
+    "x": 3208,
+    "y": 3392,
+    "plane": 0,
+    "radius": 5
+   },
    "verified": false,
    "generated": true
   },
@@ -4560,6 +4714,57 @@
   },
   {
    "step": "1.1.18",
+   "match": "If you do not get at",
+   "text": "If you do not get at least 46 fletching from wintertodt, get some extra gp (explained below) for steel arrowtips to train fletching after.",
+   "area": {
+    "x": 1624,
+    "y": 3938,
+    "plane": 0,
+    "radius": 10
+   },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.18",
+   "match": "If you want to take",
+   "text": "If you want to take this strategy, stop training FM at level 98.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.18",
+   "match": "If you did not go",
+   "text": "Buy Adamant axe.",
+   "items": [
+    {
+     "id": 1357,
+     "name": "Adamant axe"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.18",
+   "match": "If you did not go",
+   "text": "If you did not go all the way to 60 woodcutting, buy an adamant axe at Lunami's Axe Shop in Auburnvale at your convenience later for speeding up the training.",
+   "items": [
+    {
+     "id": 1357,
+     "name": "Adamant axe"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.18",
    "match": "Uncut rubies and emeralds, at",
    "text": "Buy 120 x Ruby.",
    "items": [
@@ -4593,6 +4798,13 @@
   },
   {
    "step": "1.1.18",
+   "match": "If you do not get enough of",
+   "text": "If you do not get enough of these logs, chop them at your convenience later (e.g. after getting the rune axe).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.18",
    "match": "Oak logs to cut into",
    "text": "Oak logs to cut into headless arrows, to make arrow shafts for 46 fletching (only as many as needed - you will get 190 fletching xp per oak log).",
    "conditions": [
@@ -4614,6 +4826,13 @@
   },
   {
    "step": "1.1.18",
+   "match": "If possible, save around more",
+   "text": "If possible, save around more 20 logs for future uses.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.18",
    "match": "Wait until 60 woodcutting to",
    "text": "Wait until 60 woodcutting to open any rewards.",
    "conditions": [
@@ -4623,6 +4842,27 @@
      "level": 60
     }
    ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.18",
+   "match": "If you do wait until",
+   "text": "If you do wait until 60wc, open all but 30-50 of them.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.18",
+   "match": "Do not wait for other",
+   "text": "Do not wait for other levels (herblore, farming, etc.) with collecting the rewards.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.1.18",
+   "match": "If you have more rewards",
+   "text": "If you have more rewards then collect them as soon as you can use the loot.",
    "verified": false,
    "generated": true
   },
@@ -4742,6 +4982,13 @@
      "type": "HAS_ITEMS"
     }
    ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.2.2",
+   "match": "If you do not have",
+   "text": "If you do not have level 46 fletching yet, also buy feathers to get that level.",
    "verified": false,
    "generated": true
   },
@@ -6073,6 +6320,19 @@
   },
   {
    "step": "1.2.6",
+   "match": "Ferox teleporting for run energy",
+   "text": "Ferox teleporting for run energy if necessary, chronicle teleport to Varrock.",
+   "area": {
+    "x": 3213,
+    "y": 3424,
+    "plane": 0,
+    "radius": 10
+   },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.2.6",
    "match": "Speak with Curator Haig Halen",
    "text": "Continue Ethically Acquired Antiquities until you have his confession.",
    "guide": "ETHICALLY_ACQUIRED_ANTIQUITIES",
@@ -6375,6 +6635,13 @@
      "npc": "Ali Morrisane"
     }
    ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.2.6",
+   "match": "Carry chaos runes for bolt",
+   "text": "Carry chaos runes for bolt spells here!",
    "verified": false,
    "generated": true
   },
@@ -7072,6 +7339,50 @@
    "generated": true
   },
   {
+   "step": "1.2.8",
+   "match": "If you went all the",
+   "text": "Buy Firemaking cape.",
+   "items": [
+    {
+     "id": 9804,
+     "name": "Firemaking cape"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.2.8",
+   "match": "If you went all the",
+   "text": "If you went all the way to 99 firemaking, and therefore also made at least 99000 gp in excess of the amount you needed at WT, make a detour to Ignatius Vulcan when picking flax and buy the Firemaking cape.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Ignatius Vulcan",
+     "id": 118
+    }
+   ],
+   "area": {
+    "x": 2719,
+    "y": 3431,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 9804,
+     "name": "Firemaking cape"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "1.2.9",
    "match": "Fishing trawler teleport, do the",
    "text": "Fishing trawler teleport, do the fishing trawler minigame for a complete Angler's outfit (48 games average, you can use an axe+hammer instead of needing swamp paste, bailing bucket optional for more activity.",
@@ -7104,6 +7415,37 @@
    "conditions": [
     {
      "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.2.9",
+   "match": "Make sure to collect a",
+   "text": "Make sure to collect a rusty sword along the way, and have the Tindel Marchant identify it.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Rusty sword",
+     "id": 686
+    },
+    {
+     "type": "NPC",
+     "name": "Tindel Marchant",
+     "id": 1358
+    }
+   ],
+   "area": {
+    "x": 2678,
+    "y": 3153,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 686,
+     "name": "Rusty sword"
     }
    ],
    "verified": false,
@@ -7642,6 +7984,13 @@
    "generated": true
   },
   {
+   "step": "1.2.12",
+   "match": "If you have more gp",
+   "text": "If you have more gp than required at this step, buy premade gnome food (all choc bombs, veg balls, ttl's, worm holes and all battas) from the gnome waiter, banking the food for quests/generic use.",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "1.2.13",
    "match": "Minigame teleport to the barbarian",
    "text": "Minigame teleport to the barbarian outpost, grab a rope, Glarial's pebble, some food, water strikes and the runes for Waterfall quest (optional: already bring your feathers).",
@@ -7859,6 +8208,13 @@
   },
   {
    "step": "1.2.13",
+   "match": "If you only collected 2",
+   "text": "If you only collected 2 iron bars earlier, collect 5 more upstairs in the Shields of Mistrock store.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.2.13",
    "match": "Minigame teleport back to Barbarian",
    "text": "Minigame teleport back to Barbarian Assault and resume barbarian fishing to level 50 agility.",
    "conditions": [
@@ -8043,6 +8399,13 @@
    "step": "1.2.15",
    "match": "Break your last POH tab,",
    "text": "Break your last POH tab, enter your house for the diary, blackjack to 1.25m GP (level 77 thieving, lower if you did more wintertodt).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.2.15",
+   "match": "Whenever convenient past 750 total",
+   "text": "Whenever convenient past 750 total level, which will likely happen around this step or soon after (you gain a lot of levels in step 35 as well) depending on how much wintertodt you did, do Last Man Standing for points for a rune pouch (the recommended strategy is to play games for 1 def pures, either outskilling your opponents or bum rushing the closest player with dds specs at the start of the game into manual casting barrage from a distance while wielding a crossbow to confuse bots).",
    "verified": false,
    "generated": true
   },
@@ -8581,6 +8944,39 @@
   },
   {
    "step": "1.3.5",
+   "match": "You cannot flinch with magic),",
+   "text": "Buy 2 x Candle.",
+   "items": [
+    {
+     "id": 36,
+     "name": "Candle",
+     "qty": 2
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.3.5",
+   "match": "You cannot flinch with magic),",
+   "text": "You cannot flinch with magic), buy two candles from the candle maker, buy a big net and fish two raw cods for RFD/Pirate and a raw mackerel for the diary and a bass when you're in Catherby (you only need one cod if you've collected xp outside this guide and are at least 62 cooking) and cook the bass.",
+   "items": [
+    {
+     "id": 36,
+     "name": "Candle",
+     "qty": 2
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.3.5",
    "match": "Collect all the fish for",
    "text": "Continue Family Crest to the step where you need to visit Avan.",
    "guide": "FAMILY_CREST",
@@ -9063,6 +9459,20 @@
    "generated": true
   },
   {
+   "step": "1.3.6",
+   "match": "Make sure to keep the",
+   "text": "Make sure to keep the level 3 certificate for later.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.3.7",
+   "match": "If you still have unclaimed",
+   "text": "If you still have unclaimed rewards from Wintertodt, open those now to get 8-12 coal.",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "1.3.7",
    "match": "Teleport to Camelot, if necessary",
    "text": "Teleport to Camelot, if necessary run to the Coal Trucks and mine 8 coal (12 if you wish to own your own mind shield).",
@@ -9173,6 +9583,13 @@
   },
   {
    "step": "1.3.8",
+   "match": "Do not drop the certificates.",
+   "text": "Do not drop the certificates.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.3.8",
    "match": "Grab chisel, GP, earth runes",
    "text": "Grab Chisel, Coins, Earth rune.",
    "items": [
@@ -9260,6 +9677,19 @@
    "step": "1.3.9",
    "match": "Hop to PVP world to",
    "text": "Hop to PVP world to rebank for all items while standing in the middle of the castle courtyard, then hop back (or just go to the top of the castle).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.3.9",
+   "match": "Whenever you teleport, if you",
+   "text": "Whenever you teleport, if you are low on run energy instead teleport to Ferox Enclave, restore your run energy, then teleport where you were going.",
+   "area": {
+    "x": 3151,
+    "y": 3636,
+    "plane": 0,
+    "radius": 10
+   },
    "verified": false,
    "generated": true
   },
@@ -9482,6 +9912,26 @@
     "plane": 0,
     "radius": 10
    },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.3.9",
+   "match": "If you get a bronze",
+   "text": "If you get a bronze spear, keep it.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Bronze spear",
+     "id": 1237
+    }
+   ],
+   "items": [
+    {
+     "id": 1237,
+     "name": "Bronze spear"
+    }
+   ],
    "verified": false,
    "generated": true
   },
@@ -10145,6 +10595,10 @@
     {
      "id": 1353,
      "name": "Steel axe"
+    },
+    {
+     "id": 1289,
+     "name": "Rune shortsword"
     }
    ],
    "bank": "WITHDRAW",
@@ -10484,6 +10938,13 @@
   },
   {
    "step": "1.3.15",
+   "match": "Figure out how to obtain",
+   "text": "Figure out how to obtain the item and weave it into the steps below if you wish.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.3.15",
    "match": "Take the train cart to",
    "text": "Take the train cart to the pub under the White Wolf Mountain and get (the second) kelda seed from Khorvak.",
    "targets": [
@@ -10503,6 +10964,20 @@
      "name": "Kelda seed"
     }
    ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.3.15",
+   "match": "If you wear full HAM",
+   "text": "If you wear full HAM robes and join the Purple Pewter you get to skip one task, making this the most efficient consortium to join.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.3.15",
+   "match": "Furthermore, if you complete three",
+   "text": "Furthermore, if you complete three ore tasks and then ask for another one you will get a bars task, but if you prefer you can instead go for another ores task by unequipping the outfit.",
    "verified": false,
    "generated": true
   },
@@ -10606,6 +11081,13 @@
    "match": "Speak with the Mage of",
    "text": "Continue Enter the Abyss: speak with the Mage of Zamorak to obtain the scrying orb and progress Enter the Abyss.",
    "guide": "ENTER_THE_ABYSS",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.3.16",
+   "match": "Have Aubury teleport you to",
+   "text": "Have Aubury teleport you to the Rune Essence mine with your scrying orb (first scrying orb charge), check the Zamorakian temple's altar for the inscription (Merlin's Crystal).",
    "verified": false,
    "generated": true
   },
@@ -11408,6 +11890,13 @@
    "step": "1.3.21",
    "match": "Do the Nature Spirit and",
    "text": "Do the Nature Spirit and Shades of Mort'ton (when you need to make the oil hop the official world, 377.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.3.21",
+   "match": "It is recommended to do",
+   "text": "It is recommended to do the rest of the quest on other worlds to avoid raggers) quests (make sure you have all the items on you for the last two before heading into the swamp, and take your best food in the rest of your inventory) and restoring your prayer at the end of Nature Spirit for the diary.",
    "verified": false,
    "generated": true
   },
@@ -12670,6 +13159,29 @@
   {
    "step": "1.3.28",
    "match": "Take the rope swing to",
+   "text": "Bring Rune shortsword, Excalibur from the bank.",
+   "items": [
+    {
+     "id": 1289,
+     "name": "Rune shortsword"
+    },
+    {
+     "id": 35,
+     "name": "Excalibur"
+    }
+   ],
+   "bank": "WITHDRAW",
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.3.28",
+   "match": "Take the rope swing to",
    "text": "Take the rope swing to Moss Giant Island for the diary, run to the horseshoe mine, mine a gold ore for the diary and blow the whistle, continue Holy Grail (kill the Black Knight Titan, bring your rune shortsword and Excalibur.",
    "targets": [
     {
@@ -12689,6 +13201,10 @@
     "radius": 5
    },
    "items": [
+    {
+     "id": 1289,
+     "name": "Rune shortsword"
+    },
     {
      "id": 35,
      "name": "Excalibur"
@@ -12793,6 +13309,13 @@
    "step": "1.3.30",
    "match": "Plant barley in the patch",
    "text": "Plant barley in the patch (make sure to pay the farmer with 3 regular compost, also use compost on the patch itself.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.3.30",
+   "match": "Keep the weeds.).",
+   "text": "Keep the weeds.).",
    "verified": false,
    "generated": true
   },
@@ -13320,6 +13843,13 @@
   },
   {
    "step": "1.4.2",
+   "match": "If you are not level",
+   "text": "If you are not level 27 herblore yet, make serum 207's, compost potions and energy potions in the bank using your wintertodt herbs.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.2",
    "match": "Grab a botanical pie and",
    "text": "Grab Botanical pie.",
    "items": [
@@ -13360,6 +13890,39 @@
      "name": "Botanical pie"
     }
    ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.2",
+   "match": "If you haven’t spoken with",
+   "text": "Talk to Alain.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Alain",
+     "id": 2678
+    }
+   ],
+   "area": {
+    "x": 2933,
+    "y": 3438,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "TALKED_TO",
+     "npc": "Alain"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.2",
+   "match": "If you haven’t spoken with",
+   "text": "If you haven't spoken with 5 farmers yet for Fairytale I speak to Alain.",
    "verified": false,
    "generated": true
   },
@@ -13644,6 +14207,13 @@
    "generated": true
   },
   {
+   "step": "1.4.4",
+   "match": "Nature talisman: kill abyssal leeches",
+   "text": "Nature talisman: kill abyssal leeches in the abyss.",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "1.4.5",
    "match": "Complete The Shadow of the",
    "text": "Start Shadow of the Storm: talk to Father Reen.",
@@ -13692,6 +14262,13 @@
    "step": "1.4.5",
    "match": "Complete The Shadow of the",
    "text": "Complete The Shadow of the Storm (you can flinch the demon with a rune shortsword just like during Holy Grail, and deal the last hit with darklight.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.5",
+   "match": "Oziris recommends the northwest torch",
+   "text": "Oziris recommends the northwest torch https://i.imgur.com/kvn6Mf5.png), put the xp on ranged.",
    "verified": false,
    "generated": true
   },
@@ -14177,6 +14754,13 @@
   },
   {
    "step": "1.4.7",
+   "match": "If you have not collected",
+   "text": "If you have not collected the item for Forgettable Tale… by now, go get it.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.7",
    "match": "Continue Forgettable Tale…, get the",
    "text": "Continue Forgettable Tale... until you have planted your kelda hops.",
    "guide": "FORGETTABLE_TALE",
@@ -14466,6 +15050,19 @@
    "area": {
     "x": 3051,
     "y": 3253,
+    "plane": 0,
+    "radius": 10
+   },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.9",
+   "match": "Whenever you are about to",
+   "text": "Whenever you are about to take a minecart or go to an area where you need one, consider using a games necklace to teleport to Wintertodt instead.",
+   "area": {
+    "x": 1624,
+    "y": 3938,
     "plane": 0,
     "radius": 10
    },
@@ -15201,6 +15798,40 @@
   },
   {
    "step": "1.4.9",
+   "match": "Kharedst’s memoirs teleport to the",
+   "text": "Kharedst's memoirs teleport to the Graveyard of Heroes (Shayzien), run southwest and complete the Garden of Death at the Ruins of Morra.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.9",
+   "match": "If you are not cut-eating",
+   "text": "If you are not cut-eating all of your barbarian fishing, Kharedst's memoirs teleport to Hosidius, spin your ten linen yarn into five bolts of linen, then run to the mess hall and train to level 70 cooking (if you are cut-eating the whole way you will get this level later passively).",
+   "conditions": [
+    {
+     "type": "SKILL_LEVEL",
+     "skill": "COOKING",
+     "level": 70
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.9",
+   "match": "If you are not cut-eating",
+   "text": "If you are not cut-eating all of your barbarian fishing, Kharedst's memoirs teleport to Hosidius, spin your ten linen yarn into five bolts of linen, then run to the mess hall and train to level 70 cooking (if you are cut-eating the whole way you will get this level later passively).",
+   "area": {
+    "x": 1713,
+    "y": 3612,
+    "plane": 0,
+    "radius": 10
+   },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.9",
    "match": "Either way, next enter the",
    "text": "Either way, next enter the woodcutting guild and buy an iron, mithril and a rune axe.",
    "area": {
@@ -15351,7 +15982,47 @@
   {
    "step": "1.4.11",
    "match": "When doing bird runs, do",
+   "text": "Get 5 x Sulliuscep cap.",
+   "items": [
+    {
+     "id": 21626,
+     "name": "Sulliuscep cap",
+     "qty": 5
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Sulliuscep cap",
+     "id": 21626
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.11",
+   "match": "When doing bird runs, do",
    "text": "When doing bird runs, do sulliusceps to get 5 sulliuscep caps (note: this can take a long time, long enough to cover multiple bird run timers).",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Sulliuscep cap",
+     "id": 21626
+    }
+   ],
+   "items": [
+    {
+     "id": 21626,
+     "name": "Sulliuscep cap",
+     "qty": 5
+    }
+   ],
    "verified": false,
    "generated": true
   },
@@ -15372,6 +16043,13 @@
      "name": "Rake"
     }
    ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.11",
+   "match": "Identify the fossils for filling",
+   "text": "Identify the fossils for filling in the Varrock Museum display cases at your convenience - you can do this whenever.",
    "verified": false,
    "generated": true
   },
@@ -15540,6 +16218,13 @@
     "plane": 0,
     "radius": 5
    },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.12",
+   "match": "If you need magic logs,",
+   "text": "If you need magic logs, chop them on the tree in the southeast of the Gnome Stronghold.",
    "verified": false,
    "generated": true
   },
@@ -16008,6 +16693,13 @@
   },
   {
    "step": "1.4.14",
+   "match": "Have Wizard Cromperty teleport you",
+   "text": "Have Wizard Cromperty teleport you to the Rune essence mine for the diary.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.14",
    "match": "Have captain Barnaby take you to Rimmington,",
    "text": "Start The Corsair Curse: talk to Captain Tock.",
    "targets": [
@@ -16190,6 +16882,10 @@
     {
      "id": 3105,
      "name": "Climbing boots"
+    },
+    {
+     "id": 1289,
+     "name": "Rune shortsword"
     }
    ],
    "bank": "WITHDRAW",
@@ -16879,6 +17575,37 @@
   },
   {
    "step": "1.4.18",
+   "match": "If you are taking too",
+   "text": "Buy Bread.",
+   "items": [
+    {
+     "id": 2309,
+     "name": "Bread"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.18",
+   "match": "If you are taking too",
+   "text": "If you are taking too much damage, buy more bread from the general store.",
+   "items": [
+    {
+     "id": 2309,
+     "name": "Bread"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.18",
    "match": "When done, go to Ardougne",
    "text": "When done, go to Ardougne and bank, grabbing a pickaxe, harralander seeds, Draynor manor teleport runes and your farming tools if needed.",
    "area": {
@@ -17019,7 +17746,26 @@
   {
    "step": "1.4.18",
    "match": "Make sure to collect 3",
-   "text": "Make sure to collect 3 goutweed.",
+   "text": "Collect 3 x Goutweed.",
+   "items": [
+    {
+     "id": 3261,
+     "name": "Goutweed",
+     "qty": 3
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Goutweed",
+     "id": 3261
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
    "verified": false,
    "generated": true
   },
@@ -17077,6 +17823,13 @@
    "step": "1.4.19",
    "match": "Smelt 50 silver ore at",
    "text": "Smelt 50 silver ore at the Blast Furnace, buying ores if necessary.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.19",
+   "match": "If you have more silver",
+   "text": "If you have more silver ore, smelt it here.",
    "verified": false,
    "generated": true
   },
@@ -17160,6 +17913,13 @@
    "step": "1.4.20",
    "match": "Enchant those too.",
    "text": "Enchant those too.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.20",
+   "match": "Keep doing poor man’s harralander",
+   "text": "Keep doing poor man's harralander herb runs (skip forward to step 93 to check a more detailed explanation of these) (make ~10 compost potions and ~120 energy potions to get to 16,224 herblore xp, almost level 32.",
    "verified": false,
    "generated": true
   },
@@ -17662,8 +18422,35 @@
   },
   {
    "step": "1.4.25",
+   "match": "Do not use your last",
+   "text": "Do not use your last 100 chaos runes - if your runes are depleting, swap over to water strike instead.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.25",
+   "match": "This requires killing 70 green",
+   "text": "This requires killing 70 green dragons, games necklace to Corporeal Beast then run east, bank the hides with a looting bag.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.25",
    "match": "Make sure to bank at",
    "text": "Make sure to bank at least one spare set of dragon bones.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.25",
+   "match": "For using the bones up,",
+   "text": "For using the bones up, run from Ferox Enclave).",
+   "area": {
+    "x": 3151,
+    "y": 3636,
+    "plane": 0,
+    "radius": 10
+   },
    "verified": false,
    "generated": true
   },
@@ -17776,6 +18563,13 @@
   },
   {
    "step": "1.4.26",
+   "match": "If you had 3 trees",
+   "text": "If you had 3 trees grown, collect 18 instead.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.26",
    "match": "Buy 26 garden pies from",
    "text": "Buy 26 x Garden pie.",
    "items": [
@@ -17856,6 +18650,13 @@
   },
   {
    "step": "1.4.26",
+   "match": "If you only collected 12",
+   "text": "If you only collected 12 branches earlier, collect 6 more now.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.26",
    "match": "Digsite teleport to the digsite,",
    "text": "Start A Soul's Bane: talk to Launa.",
    "targets": [
@@ -17922,6 +18723,13 @@
     "plane": 0,
     "radius": 10
    },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.27",
+   "match": "Alternatively, collect a temporary boost",
+   "text": "Alternatively, collect a temporary boost (for example, Sq'irk juice) at your own convenience.",
    "verified": false,
    "generated": true
   },
@@ -18195,6 +19003,54 @@
   {
    "step": "1.4.28",
    "match": "While in Yanille start Hand",
+   "text": "Buy Insect net, 5 x Butterfly jar, Noose wand, Teasing stick, Rabbit snare.",
+   "items": [
+    {
+     "id": 10010,
+     "name": "Insect net"
+    },
+    {
+     "id": 10012,
+     "name": "Butterfly jar",
+     "qty": 5
+    },
+    {
+     "id": 10150,
+     "name": "Noose wand"
+    },
+    {
+     "id": 10029,
+     "name": "Teasing stick"
+    },
+    {
+     "id": 10031,
+     "name": "Rabbit snare"
+    }
+   ],
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Sandy",
+     "id": 6537
+    }
+   ],
+   "area": {
+    "x": 2787,
+    "y": 3176,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.28",
+   "match": "While in Yanille start Hand",
    "text": "Continue The Hand in the Sand.",
    "guide": "THE_HAND_IN_THE_SAND",
    "conditions": [
@@ -18235,6 +19091,10 @@
     "radius": 5
    },
    "items": [
+    {
+     "id": 10010,
+     "name": "Insect net"
+    },
     {
      "id": 10012,
      "name": "Butterfly jar",
@@ -18340,6 +19200,13 @@
    "generated": true
   },
   {
+   "step": "1.4.28",
+   "match": "Karambwanji (the bait) are a",
+   "text": "Karambwanji (the bait) are a popular food for growing cats since it stacks, fish some at your convenience.",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "1.4.29",
    "match": "Do tithe farming until you",
    "text": "Do tithe farming until you have level 62.",
@@ -18361,6 +19228,94 @@
   },
   {
    "step": "1.4.29",
+   "match": "You will need a whiteberry",
+   "text": "You will need a whiteberry soon, so make sure to grow a whiteberry bush.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.29",
+   "match": "If you ever run out",
+   "text": "If you ever run out of garden pies, buy some more.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.29",
+   "match": "On your first trip to",
+   "text": "On your first trip to the Farming guild, first travel to the North side outside the guild and chop mahogany logs for the diary step.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.29",
+   "match": "The first time you go",
+   "text": "Grab 6 x Yellow dye, 7 x Red dye.",
+   "items": [
+    {
+     "id": 1765,
+     "name": "Yellow dye",
+     "qty": 6
+    },
+    {
+     "id": 1763,
+     "name": "Red dye",
+     "qty": 7
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Yellow dye",
+     "id": 1765
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Red dye",
+     "id": 1763
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.29",
+   "match": "The first time you go",
+   "text": "The first time you go to the farming guild, grab six yellow dyes and seven red dyes from the shelves in the Getting Ahead farm.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Yellow dye",
+     "id": 1765
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Red dye",
+     "id": 1763
+    }
+   ],
+   "items": [
+    {
+     "id": 1765,
+     "name": "Yellow dye",
+     "qty": 6
+    },
+    {
+     "id": 1763,
+     "name": "Red dye",
+     "qty": 7
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.29",
    "match": "Mix one yellow and red",
    "text": "Mix one yellow and red dye to make an orange dye.",
    "verified": false,
@@ -18370,6 +19325,41 @@
    "step": "1.4.29",
    "match": "Make sure to plant at",
    "text": "Make sure to plant at least one in Catherby for the diary)",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.29",
+   "match": "If you worry you might",
+   "text": "If you worry you might not one-shot the fight, get 30-40 of them instead.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.29",
+   "match": "If you find you need",
+   "text": "If you find you need herblore levels, potions or want to do herb runs anyway, check the farming guide linked below and ignore patches that are difficult to reach (on the Arceuus spellbook), doing runs with fewer patches instead.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.29",
+   "match": "Until Chapter 2, Step 66",
+   "text": "Until Chapter 2, Step 66 all mentions of herb runs refer to optional, low efficiency herb runs.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.29",
+   "match": "Once you hit level 85",
+   "text": "Once you hit level 85 (boostable) farming you can plant Celastrus saplings, and harvest them for bark which makes battlestaves.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.29",
+   "match": "If you are ever low",
+   "text": "If you are ever low on money you can alch the staves from celastrus harvests 'raw', or blow and charge more orbs for them.",
    "verified": false,
    "generated": true
   },
@@ -18532,6 +19522,13 @@
     "plane": 0,
     "radius": 10
    },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.31",
+   "match": "Bringing all remaining Blackbird reds",
+   "text": "Bringing all remaining Blackbird reds (at least 5) and at least 500gp, take fairy ring AKQ to the Piscatoris Hunter area.",
    "verified": false,
    "generated": true
   },
@@ -18920,6 +19917,58 @@
   },
   {
    "step": "1.4.33",
+   "match": "If you have at least",
+   "text": "Start Scrambled!: talk to Alan.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Alan",
+     "id": 14475
+    }
+   ],
+   "area": {
+    "x": 1247,
+    "y": 3167,
+    "plane": 0,
+    "radius": 5
+   },
+   "dialogOptions": [
+    "Yes.",
+    "Of course!"
+   ],
+   "guide": "SCRAMBLED",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "SCRAMBLED"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.33",
+   "match": "If you have at least",
+   "text": "Complete Scrambled!.",
+   "guide": "SCRAMBLED",
+   "conditions": [
+    {
+     "type": "QUEST_COMPLETE",
+     "quest": "SCRAMBLED"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.33",
+   "match": "If you have at least",
+   "text": "If you have at least 38 construction, start and complete Scrambled!.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.33",
    "match": "Buy cosmic runes at the",
    "text": "Buy Cosmic rune.",
    "items": [
@@ -18974,6 +20023,20 @@
    "step": "1.4.33",
    "match": "Teleport to the bank (if",
    "text": "Teleport to the bank (if you do the entire process on a PvP world you are already at a bank chest and can skip that teleport).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.33",
+   "match": "Sip an antipoison in the",
+   "text": "Sip an antipoison in the bank (to prevent poison splats from the spider interrupting your charging.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "1.4.33",
+   "match": "Alternatively, you can have a",
+   "text": "Alternatively, you can have a skeleton/black demon attack you and run past while the spiders cannot attack).",
    "verified": false,
    "generated": true
   },
@@ -19192,9 +20255,44 @@
    "generated": true
   },
   {
+   "step": "2.1.1",
+   "match": "Repeat the whole process a",
+   "text": "Repeat the whole process a second time.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.1",
+   "match": "After this buy staves with",
+   "text": "After this buy staves with your entire cash stack, banking them.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.1",
+   "match": "To clarify: at first you",
+   "text": "To clarify: at first you need to do smaller inventories where you bring charged orbs with you to make the staves in the shop to get started, and alch the staves on the spot.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.1",
+   "match": "Repeat this a few times",
+   "text": "Repeat this a few times until you have enough of a cash stack to buy 1-2 inventories of battlestaves at once, then transition to a method where you make the staves during artefacts instead.",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "2.1.2",
    "match": "Run artefacts in Piscarillius while",
    "text": "Run artefacts in Piscarillius while attaching the staves to the orbs and alching them while running, using your Kharedst's memoirs for transportation and dueling rings to Ferox Enclave to bank and/or restore run energy as needed.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.2",
+   "match": "Repeat this process of buying",
+   "text": "Repeat this process of buying staves in Yanille, attaching and alching orbs while running artefacts until all 1590 have been processed.",
    "verified": false,
    "generated": true
   },
@@ -19588,6 +20686,13 @@
   },
   {
    "step": "2.1.5",
+   "match": "Keep running and enter the",
+   "text": "Keep running and enter the Fight Cave, then leave immediately.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.5",
    "match": "Head to Oziach in Edgeville",
    "text": "Start Dragon Slayer I: talk to Guildmaster.",
    "targets": [
@@ -19684,6 +20789,13 @@
   },
   {
    "step": "2.1.6",
+   "match": "Accept the cups of tea",
+   "text": "Accept the cups of tea after contracts to restore run energy as necessary.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.6",
    "match": "Buy the plank sack.",
    "text": "Buy Plank sack.",
    "items": [
@@ -19697,6 +20809,13 @@
      "type": "HAS_ITEMS"
     }
    ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.6",
+   "match": "If you have excess logs",
+   "text": "If you have excess logs (from wintertodt) cut them into arrow shafts as you run and make headless arrows (purchase feathers as necessary, you should have some from bird runs, buy more as needed).",
    "verified": false,
    "generated": true
   },
@@ -20027,6 +21146,13 @@
   },
   {
    "step": "2.1.11",
+   "match": "If you haven’t, do that",
+   "text": "If you haven't, do that first, hunting T4 or lower shooting stars using https://osrsportal.com/shooting-stars-tracker.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.11",
    "match": "Go to Burthorpe and start",
    "text": "Start Heroes' Quest: talk to Achietties.",
    "targets": [
@@ -20090,6 +21216,25 @@
   {
    "step": "2.1.12",
    "match": "Teleport to Falador, bring the",
+   "text": "Bring Sprout spy from the bank.",
+   "items": [
+    {
+     "id": 34823,
+     "name": "Sprout spy"
+    }
+   ],
+   "bank": "WITHDRAW",
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.12",
+   "match": "Teleport to Falador, bring the",
    "text": "Start Black Knights' Fortress: talk to Sir Amik Varze.",
    "targets": [
     {
@@ -20135,19 +21280,6 @@
   },
   {
    "step": "2.1.12",
-   "match": "Teleport to Falador, bring the",
-   "text": "Teleport to Falador, bring the Sprout Spy on the range in the White Knights' Castle, complete Black Knights' Fortress (only cashing the reward left), putting the xp on prayer.",
-   "area": {
-    "x": 2965,
-    "y": 3381,
-    "plane": 0,
-    "radius": 10
-   },
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "2.1.12",
    "match": "Do all of Recruitment Drive,",
    "text": "Do all of Recruitment Drive, set your spawn point to Falador, rebank, buy initiate body and legs.",
    "verified": false,
@@ -20184,6 +21316,13 @@
      "quest": "WANTED"
     }
    ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.12",
+   "match": "and continue it until you",
+   "text": "and continue it until you have to go to Taverley dungeon.",
    "verified": false,
    "generated": true
   },
@@ -20252,6 +21391,13 @@
     "plane": 0,
     "radius": 5
    },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.13",
+   "match": "Do not buy the machete",
+   "text": "Do not buy the machete yet.",
    "verified": false,
    "generated": true
   },
@@ -20921,6 +22067,13 @@
   },
   {
    "step": "2.1.18",
+   "match": "From now on visit the",
+   "text": "From now on visit the minigame weekly, the XP isn't too important but it's efficient to grab it for slayer or herblore (either is fine).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.18",
    "match": "Make sure to get at",
    "text": "Make sure to get at least 100 tears in one go at a certain point for the diary.",
    "verified": false,
@@ -21067,6 +22220,20 @@
    "generated": true
   },
   {
+   "step": "2.1.18",
+   "match": "Keep in mind you now",
+   "text": "Keep in mind you now have to go to 3k xp from level 60 with mining sandstone.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.18",
+   "match": "Optional and recommended (but not",
+   "text": "Optional and recommended (but not assumed in the detailed XP sheet): mine 25k sand total for good low level mining xp, leaving the sand in the grinder.",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "2.1.19",
    "match": "Run into Nardah, kill a",
    "text": "Buy Rune platelegs.",
@@ -21184,6 +22351,19 @@
   },
   {
    "step": "2.1.19",
+   "match": "On the run back south",
+   "text": "On the run back south to Nardah catch an orange salamander, make a combat potion and cut open a cactus to fill a waterskin.",
+   "area": {
+    "x": 3425,
+    "y": 2928,
+    "plane": 0,
+    "radius": 10
+   },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.19",
    "match": "Visit the genie and pray",
    "text": "Visit the genie and pray at the statue after the quest for the diary.",
    "verified": false,
@@ -21244,6 +22424,13 @@
   },
   {
    "step": "2.1.20",
+   "match": "After completing the quest enter",
+   "text": "After completing the quest enter Pyramid Plunder for the diary and collect at least one artefact (any will do, e.g. stone scarab), then open a sarcophagus.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.20",
    "match": "Do Contact!",
    "text": "Start Contact!: talk to High Priest.",
    "targets": [
@@ -21284,6 +22471,13 @@
      "name": "Osman"
     }
    ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.20",
+   "match": "Make sure to carry some",
+   "text": "Make sure to carry some teleport jewellery.",
    "verified": false,
    "generated": true
   },
@@ -21361,6 +22555,19 @@
    "step": "2.1.21",
    "match": "Rebank in Rogues’ Den, then",
    "text": "Rebank in Rogues' Den, then pray at the Altar of Guthix (Taverley) while wearing full initiate, then multiquest Taverley Dungeon (lava eel for Heroes' Quest, grab a scorpion for Scorpion Catcher, progress Wanted!, grab a dusty key and the damaged soulbearer, kill baby blue dragons for Rag and Bone Man II while inside, bank at least one set of bones, run on to Cerberus' Lair to complete the Bear Your Soul miniquest).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.21",
+   "match": "Kharedst’s teleport out to Lovakengj,",
+   "text": "Kharedst's teleport out to Lovakengj, make the strength potion in the pub for the diary if you haven't already, then run to the Castle and collect the Kourend Easy diary reward (lamp on herblore).",
+   "area": {
+    "x": 1483,
+    "y": 3748,
+    "plane": 0,
+    "radius": 10
+   },
    "verified": false,
    "generated": true
   },
@@ -21926,6 +23133,13 @@
   },
   {
    "step": "2.1.26",
+   "match": "Note: bank your cat/kitten before",
+   "text": "Note: bank your cat/kitten before doing the rest of this step as you can't have one on you during Temple Trekking.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.26",
    "match": "Do In Search of the",
    "text": "Start In Search of the Myreque: talk to Vanstrom Klause.",
    "targets": [
@@ -22057,6 +23271,13 @@
      "level": 420
     }
    ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.26",
+   "match": "You need to rebank in",
+   "text": "You need to rebank in Canifis before starting In Aid of the Myreque and do the entire section until you unlock the Burgh de Rott bank in one go.",
    "verified": false,
    "generated": true
   },
@@ -22416,6 +23637,12 @@
    "step": "2.1.30",
    "match": "Buy an inventory of premade",
    "text": "Buy an inventory of premade choc bombs/tangled toad's legs and one premade t'd crunch from Gianne.",
+   "items": [
+    {
+     "id": 2243,
+     "name": "Premade t'd crunch"
+    }
+   ],
    "verified": false,
    "generated": true
   },
@@ -22450,6 +23677,13 @@
    "step": "2.1.30",
    "match": "Fletch an oak shortbow in",
    "text": "Fletch an oak shortbow in the Gnome Stronghold (rebank if needed) for the diary - bank it if you want to woo/befriend the princess during Throne of Miscellania later.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.30",
+   "match": "Score a goal in Gnome",
+   "text": "Score a goal in Gnome Ball, collect 50+ (two inventories) of toad's legs northwest of the Grand Tree, complete a lap of the Gnome Agility Course, kill terrorbirds for Rag and Bone Man II.",
    "verified": false,
    "generated": true
   },
@@ -22615,13 +23849,31 @@
   {
    "step": "2.1.32",
    "match": "Chronicle teleport to Varrock and",
-   "text": "Chronicle teleport to Varrock and get the Thieves' armband.",
+   "text": "Get Thieves' armband.",
+   "items": [
+    {
+     "id": 1579,
+     "name": "Thieves' armband"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Thieves' armband",
+     "id": 1579
+    }
+   ],
    "area": {
     "x": 3213,
     "y": 3424,
     "plane": 0,
-    "radius": 10
+    "radius": 15
    },
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
    "verified": false,
    "generated": true
   },
@@ -22706,6 +23958,13 @@
      "qty": 1100
     }
    ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.33",
+   "match": "If you do not have",
+   "text": "If you do not have a Rune Pouch yet, use the minigames teleport to Clan Wars and do Last Man Standing to obtain both a rune pouch and a magic shortbow scroll.",
    "verified": false,
    "generated": true
   },
@@ -22864,6 +24123,13 @@
   },
   {
    "step": "2.1.34",
+   "match": "Keep wearing your ring of",
+   "text": "Keep wearing your ring of charos (a).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.34",
    "match": "Minigame teleport to Pest Control",
    "text": "Minigame teleport to Pest Control and take the boath to Port Sarim.",
    "verified": false,
@@ -22949,6 +24215,26 @@
    "generated": true
   },
   {
+   "step": "2.1.34",
+   "match": "Superheat 10 of them into",
+   "text": "Superheat 10 of them into 5 bars.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.35",
+   "match": "If you were at Port",
+   "text": "If you were at Port Sarim, charter to the Pandemonium.",
+   "area": {
+    "x": 3060,
+    "y": 2974,
+    "plane": 0,
+    "radius": 10
+   },
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "2.1.35",
    "match": "Start Prying Times (bank to",
    "text": "Start Prying Times.",
@@ -23027,12 +24313,48 @@
   {
    "step": "2.1.35",
    "match": "Charter to Port Sarim, run",
+   "text": "Get Crowbar.",
+   "items": [
+    {
+     "id": 31807,
+     "name": "Crowbar"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Crowbar",
+     "id": 31807
+    }
+   ],
+   "area": {
+    "x": 3051,
+    "y": 3253,
+    "plane": 0,
+    "radius": 15
+   },
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.35",
+   "match": "Charter to Port Sarim, run",
    "text": "Charter to Port Sarim, run to Thurgo, get the crowbar, return to the Pandemonium.",
    "targets": [
     {
      "type": "NPC",
      "name": "Thurgo",
      "id": 4733
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Crowbar",
+     "id": 31807
     }
    ],
    "area": {
@@ -23041,6 +24363,12 @@
     "plane": 0,
     "radius": 5
    },
+   "items": [
+    {
+     "id": 31807,
+     "name": "Crowbar"
+    }
+   ],
    "verified": false,
    "generated": true
   },
@@ -23055,6 +24383,51 @@
    "step": "2.1.35",
    "match": "Open the crate, sail to",
    "text": "Open the crate, sail to the Pandemonium docks and drink the drink.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.35",
+   "match": "You can either kill the",
+   "text": "Start Prying Times.",
+   "area": {
+    "x": 3050,
+    "y": 2966,
+    "plane": 0,
+    "radius": 5
+   },
+   "dialogOptions": [
+    "Any word from Old Grog?",
+    "Yes."
+   ],
+   "guide": "PRYING_TIMES",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "PRYING_TIMES"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.35",
+   "match": "You can either kill the",
+   "text": "Complete Prying Times.",
+   "guide": "PRYING_TIMES",
+   "conditions": [
+    {
+     "type": "QUEST_COMPLETE",
+     "quest": "PRYING_TIMES"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.35",
+   "match": "You can either kill the",
+   "text": "You can either kill the troll or just disembark your ship, complete Prying Times.",
    "verified": false,
    "generated": true
   },
@@ -23083,6 +24456,20 @@
    "step": "2.1.36",
    "match": "Chart around the area using",
    "text": "Chart around the area using the route described in this image, getting you to level 22 sailing as you arrive at Catherby 20260215OSRS14-22ChartingRoute.png.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.36",
+   "match": "Do not forget the spyglass",
+   "text": "Do not forget the spyglass for Keep le Faye just north of the image.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.36",
+   "match": "The start point is deep",
+   "text": "The start point is deep in the Lumbridge Basin, so make your way there first.",
    "verified": false,
    "generated": true
   },
@@ -23148,33 +24535,14 @@
   {
    "step": "2.1.38",
    "match": "Buy 25 repair kits and",
-   "text": "Buy 25 x Repair kit.",
-   "items": [
-    {
-     "id": 32300,
-     "name": "Repair kit",
-     "qty": 25
-    }
-   ],
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
+   "text": "Buy 25 repair kits and put them in your cargo hold, using them whenever appropriate (keep in mind you can also repair your ship every time you are at a shipwright, which is recommended).",
    "verified": false,
    "generated": true
   },
   {
    "step": "2.1.38",
-   "match": "Buy 25 repair kits and",
-   "text": "Buy 25 repair kits and put them in your cargo hold, using them whenever appropriate (keep in mind you can also repair your ship every time you are at a shipwright, which is recommended).",
-   "items": [
-    {
-     "id": 32300,
-     "name": "Repair kit",
-     "qty": 25
-    }
-   ],
+   "match": "Chart most of the Ardent",
+   "text": "Chart most of the Ardent Ocean using the route in red in 20260215OSRS24-30ChartingRoute.png.",
    "verified": false,
    "generated": true
   },
@@ -23192,6 +24560,34 @@
    "generated": true
   },
   {
+   "step": "2.1.38",
+   "match": "Then sail the orange route,",
+   "text": "Then sail the orange route, visiting current duck spots.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.38",
+   "match": "Dock at the Pandemonium.",
+   "text": "Dock at the Pandemonium.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.39",
+   "match": "If you are already level",
+   "text": "If you are already level 31 sailing, upgrade your skiff with a teak hull.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.39",
+   "match": "If not, sail south and",
+   "text": "If not, sail south and complete the swordfish rank of the Tempor Tantrum to get the level, then return and upgrade the hull.",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "2.1.39",
    "match": "Continue doing laps of Tempor",
    "text": "Continue doing laps of Tempor Tantrum (unlock all difficulties, then do Marlin rank for xp) until at least 35,000 xp (level 39).",
@@ -23201,23 +24597,7 @@
   {
    "step": "2.1.39",
    "match": "Make sure to collect the",
-   "text": "Make sure to collect the stormy key, barrel stand and the Whirlpool surprises.",
-   "targets": [
-    {
-     "type": "GROUND_ITEM",
-     "name": "Stormy key",
-     "id": 31732
-    },
-    {
-     "type": "GROUND_ITEM",
-     "name": "Barrel stand",
-     "id": 31733
-    },
-    {
-     "type": "NPC",
-     "name": "Whirlpool"
-    }
-   ],
+   "text": "Collect Stormy key, Barrel stand, Whirlpool surprise.",
    "items": [
     {
      "id": 31732,
@@ -23226,8 +24606,30 @@
     {
      "id": 31733,
      "name": "Barrel stand"
+    },
+    {
+     "id": 31811,
+     "name": "Whirlpool surprise"
     }
    ],
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Whirlpool"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.40",
+   "match": "Using the route in 20260215OSRS39-45ChartingRoute.png(starting",
+   "text": "Using the route in 20260215OSRS39-45ChartingRoute.png(starting at the Tempor Tantrum), chart a good portion of the Unquiet Ocean.",
    "verified": false,
    "generated": true
   },
@@ -23250,8 +24652,38 @@
    "text": "Grab your captain's log, teleport to your POH and charter a ship to the Pandemonium, then collect the Ardent Ocean xp reward and the kraken ink stout (buy 25 of them) from Chartin' Charles McAtless.",
    "targets": [
     {
+     "type": "GROUND_ITEM",
+     "name": "Kraken ink stout",
+     "id": 31814
+    },
+    {
      "type": "NPC",
      "name": "Charles"
+    }
+   ],
+   "items": [
+    {
+     "id": 31814,
+     "name": "Kraken ink stout"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.40",
+   "match": "Buy 48 whirlpool surprises from",
+   "text": "Buy 48 x Whirlpool surprise.",
+   "items": [
+    {
+     "id": 31811,
+     "name": "Whirlpool surprise",
+     "qty": 48
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
     }
    ],
    "verified": false,
@@ -23261,6 +24693,13 @@
    "step": "2.1.40",
    "match": "Buy 48 whirlpool surprises from",
    "text": "Buy 48 whirlpool surprises from the Pandemonium pub.",
+   "items": [
+    {
+     "id": 31811,
+     "name": "Whirlpool surprise",
+     "qty": 48
+    }
+   ],
    "verified": false,
    "generated": true
   },
@@ -23268,6 +24707,13 @@
    "step": "2.1.40",
    "match": "Build a keg on your",
    "text": "Build a keg on your skiff and fill it with whirlpool surprise.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.40",
+   "match": "When at Dognose Island, dock",
+   "text": "When at Dognose Island, dock there.",
    "verified": false,
    "generated": true
   },
@@ -23437,6 +24883,13 @@
    "generated": true
   },
   {
+   "step": "2.1.42",
+   "match": "Recommended: continue Barbarian Assault to",
+   "text": "Recommended: continue Barbarian Assault to obtain a Fighter Torso.",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "2.1.43",
    "match": "Continue Scorpion Catcher (catch the",
    "text": "Continue Scorpion Catcher: continue Scorpion Catcher (catch the scorpion inside the Barbarian Outpost agility course), do a lap of the agility course for the diary.",
@@ -23557,6 +25010,20 @@
   },
   {
    "step": "2.1.43",
+   "match": "If Prime is on you,",
+   "text": "If Prime is on you, go back up.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.43",
+   "match": "If Prime is not on",
+   "text": "If Prime is not on you, regardless of whether Supreme is on you, run south immediately and swap to pray range.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.43",
    "match": "Run along the south edge",
    "text": "Run along the south edge with protect range up until you're all the way east Then, once east (pray range still up), trap Rex in the safespot, sip a prayer potion so you're at least 40 prayer points or so, and click x to close the client.",
    "verified": false,
@@ -23564,8 +25031,22 @@
   },
   {
    "step": "2.1.43",
+   "match": "Wait up to a minute",
+   "text": "Wait up to a minute for Supreme to walk away, log back on (or try a different world but there's a risk you're crashing someone).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.43",
    "match": "Use steel gloves over mystic",
    "text": "Use steel gloves over mystic gloves.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.44",
+   "match": "Optional and recommended: go to",
+   "text": "Optional and recommended: go to the PVP Arena and imbue your berserker ring.",
    "verified": false,
    "generated": true
   },
@@ -23630,6 +25111,13 @@
    "step": "2.1.44",
    "match": "Make sure to complete your",
    "text": "Make sure to complete your final task at the end.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.44",
+   "match": "Do not worry if you",
+   "text": "Do not worry if you are several levels off in either direction.",
    "verified": false,
    "generated": true
   },
@@ -23967,6 +25455,20 @@
    "step": "2.1.45",
    "match": "Do Throne of Miscellania and",
    "text": "Do Throne of Miscellania and Royal Trouble (fairy ring CIP to get there), kill Rabbits for Rag and Bone Man II.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.45",
+   "match": "Do not put money in",
+   "text": "Do not put money in Miscellania.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.1.46",
+   "match": "Shades of Mort’ton minigame teleport,",
+   "text": "Shades of Mort'ton minigame teleport, go to the Haunted Mine.",
    "verified": false,
    "generated": true
   },
@@ -24544,6 +26046,13 @@
   },
   {
    "step": "2.2.5",
+   "match": "Note: never bank your seal",
+   "text": "Note: never bank your seal of passage.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.5",
    "match": "Wear it to prevent this!",
    "text": "Wear it to prevent this!",
    "verified": false,
@@ -24717,6 +26226,19 @@
   },
   {
    "step": "2.2.7",
+   "match": "Have Barnaby take you to",
+   "text": "Have Barnaby take you to Rimmington, light your bullseye lantern (swap out the emerald for a lantern lens) at the chemist for the diary, return to Ardougne.",
+   "area": {
+    "x": 2664,
+    "y": 3306,
+    "plane": 0,
+    "radius": 10
+   },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.7",
    "match": "Go to Jimmy Dazzler and",
    "text": "Continue Ratcatchers: go to Jimmy Dazzler and continue Ratcatchers, complete that segment entirely.",
    "guide": "RATCATCHERS",
@@ -24832,6 +26354,13 @@
   },
   {
    "step": "2.2.8",
+   "match": "If you did not previously",
+   "text": "If you did not previously make a karamjan rum with sliced banana in it, purchase both components and make it now (requires a knife, use the knife on the banana before adding it to the rum).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.8",
    "match": "Speak with Lubufu to continue",
    "text": "Continue Tai Bwo Wannai Trio: speak with Lubufu to continue Tai Bwo Wannai Trio (droptrick to get two karambwan vessels), kill snakes for Rag and Bone Man II, enter the Brimhaven dungeon.",
    "guide": "TAI_BWO_WANNAI_TRIO",
@@ -24848,6 +26377,13 @@
     "plane": 0,
     "radius": 10
    },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.8",
+   "match": "In there chop the vines,",
+   "text": "In there chop the vines, use the stepping stones, climb the stairs, kill fire giants for Rag and Bone Man II and mage a bronze dragon for diary steps.",
    "verified": false,
    "generated": true
   },
@@ -24909,6 +26445,37 @@
     "plane": 0,
     "radius": 5
    },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.9",
+   "match": "Don’t forget to claim the",
+   "text": "Buy Bronze spear.",
+   "items": [
+    {
+     "id": 1237,
+     "name": "Bronze spear"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.9",
+   "match": "Don’t forget to claim the",
+   "text": "Don't forget to claim the rewards from the three brothers, and buy a bronze spear (and cloth, clean it, for a scarecrow for Morytania easy diary and Falador medium diary, plant it on your next herb run.",
+   "items": [
+    {
+     "id": 1237,
+     "name": "Bronze spear"
+    }
+   ],
    "verified": false,
    "generated": true
   },
@@ -25055,6 +26622,13 @@
     "plane": 0,
     "radius": 10
    },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.11",
+   "match": "(pick up the Keris and",
+   "text": "(pick up the Keris and kill a locust rider for the diary near the end), putting the lamp on Attack (unless you've already hit level 60, in which case you should put it on Defence).",
    "verified": false,
    "generated": true
   },
@@ -25673,6 +27247,13 @@
    "generated": true
   },
   {
+   "step": "2.2.18",
+   "match": "Note: do NOT let Larry",
+   "text": "Note: do NOT let Larry teleport you to the iceberg!",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "2.2.19",
    "match": "Continue OSF (Misthalin steps), when",
    "text": "Talk to Wise Old Man.",
@@ -25948,6 +27529,13 @@
    "generated": true
   },
   {
+   "step": "2.2.20",
+   "match": "If you don’t have a",
+   "text": "If you don't have a spare purple dye, pick one up while in Ardougne for Making History.",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "2.2.21",
    "match": "Go to fairy ring BIQ,",
    "text": "Talk to Shantay.",
@@ -26069,6 +27657,13 @@
    "step": "2.2.22",
    "match": "After this step, continue and",
    "text": "After this step, continue and complete Between a Rock…, smithing the gold helmet in the Wilderness resource arena.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.22",
+   "match": "While in the wilderness for",
+   "text": "While in the wilderness for that step run to the Demonic Ruins and restore a prayer point for the diary, then run to the Fountain of Rune to cast low alchemy on any junk (explorer's ring alch works on any spellbook).",
    "verified": false,
    "generated": true
   },
@@ -26428,6 +28023,13 @@
    "generated": true
   },
   {
+   "step": "2.2.24",
+   "match": "Optional and recommended: also mine",
+   "text": "Optional and recommended: also mine salts for the Fire of Eternal Light (all three), the Fire of Dehumidification, and the Fire of Unseasonal Warmth.",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "2.2.25",
    "match": "Do barbarian fishing to 99",
    "text": "Do barbarian fishing to 99 fishing at CoX (buy as many feathers as needed), make sure to do Barblore as much as possible.",
@@ -26513,6 +28115,19 @@
    "match": "Speak with Rantz to progress",
    "text": "Continue Recipe for Disaster - Skrach Uglogwee: speak with Rantz to progress RFD/Skrach until you are asked to meet him in Karamja.",
    "guide": "RECIPE_FOR_DISASTER__SKRACH_UGLOGWEE",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.26",
+   "match": "Ardy teleport, boat to to",
+   "text": "Ardy teleport, boat to to Brimhaven, take the travel cart to Shilo village.",
+   "area": {
+    "x": 2835,
+    "y": 2985,
+    "plane": 0,
+    "radius": 10
+   },
    "verified": false,
    "generated": true
   },
@@ -26714,6 +28329,19 @@
   },
   {
    "step": "2.2.27",
+   "match": "If you cannot yet enter",
+   "text": "If you cannot yet enter the Warriors' Guild (130 combined attack and strength), train your attack/strength with slayer tasks until you can (your goal is 60 atk 70 str).",
+   "area": {
+    "x": 2883,
+    "y": 3549,
+    "plane": 0,
+    "radius": 10
+   },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.27",
    "match": "Enter the Warriors’ Guild, kill",
    "text": "Get Dragon defender.",
    "items": [
@@ -26786,6 +28414,34 @@
   },
   {
    "step": "2.2.27",
+   "match": "If you haven’t already, go",
+   "text": "If you haven't already, go to either the PVP Arena or to NMZ and imbue your berserker ring and salve amulet.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.27",
+   "match": "Afk easy rumble: pick 5",
+   "text": "Afk easy rumble: pick 5 high xp bosses, afk in easy rumble with absorption potions.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.27",
+   "match": "Afk hard rumble: pick 5",
+   "text": "Afk hard rumble: pick 5 high xp bosses, rock cake down to 1hp, absorption potions.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.27",
+   "match": "Hybrid hard rumble: following the",
+   "text": "Hybrid hard rumble: following the reddit link, pick a mixture of bosses that give good points and are afk, then copy the method for afk hard rumble.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.27",
    "match": "fight them actively.",
    "text": "fight them actively.",
    "verified": false,
@@ -26795,6 +28451,20 @@
    "step": "2.2.27",
    "match": "Go to NMZ and collect",
    "text": "Go to NMZ and collect 200k extra points, using all to buy redirection scrolls.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.27",
+   "match": "If you need other imbues,",
+   "text": "If you need other imbues, stay for longer to get those as well.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.27",
+   "match": "When you run out, come",
+   "text": "When you run out, come back and get more.",
    "verified": false,
    "generated": true
   },
@@ -27014,6 +28684,13 @@
    "generated": true
   },
   {
+   "step": "2.2.28",
+   "match": "What Defence?, Can't Touch Me,",
+   "text": "What Defence?, Can't Touch Me, Pray for Success and optionally also Just Like That tasks on this run, dds speccing Karil (and hoping for good hits or resetting on a failure), maging the four melee brothers and meleeing Ahrim.",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "2.2.29",
    "match": "Kill green dragons with defensive",
    "text": "Kill green dragons with defensive melee and thralls until you reach level 65 defence.",
@@ -27128,9 +28805,30 @@
    "generated": true
   },
   {
+   "step": "2.2.29",
+   "match": "If they run out, buy",
+   "text": "If they run out, buy more runes, but do not let your gp stack fall below 70k - you can buy some runes for the second tier thralls to keep using them with excess gp.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.30",
+   "match": "Cash in the prayer xp",
+   "text": "Cash in the prayer xp at the Chaos Altar when convenient (use the suicide method at off-peak hours in random worlds recommended).",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "2.2.30",
    "match": "After one of your inventories,",
    "text": "After one of your inventories, run into the King Black Dragon Lair for the diary.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.30",
+   "match": "Tele out to Ferox using",
+   "text": "Tele out to Ferox using a dueling ring or suicide.",
    "verified": false,
    "generated": true
   },
@@ -27184,6 +28882,13 @@
    "step": "2.2.30",
    "match": "Collect the Varrock hard diary",
    "text": "Collect the Varrock hard diary reward, putting the lamp on herblore.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.31",
+   "match": "Tan your green dragonhides into",
+   "text": "Tan your green dragonhides into green dragon leather in Canifis.",
    "verified": false,
    "generated": true
   },
@@ -27407,6 +29112,13 @@
      "qty": 2
     }
    ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.32",
+   "match": "After this start and complete",
+   "text": "After this start and complete Perilous Moons (for the fights your dragon scimitar is fine, even for ice.",
    "verified": false,
    "generated": true
   },
@@ -27730,8 +29442,28 @@
   },
   {
    "step": "2.2.32",
+   "match": "You can now complete the",
+   "text": "You can now complete the Varrock hard diary, if you haven't before already., Teleport to Varrock and speak with the information clerk for xp, historian Minas for the Curse of the Empty Lord xp lamp and Orlando Smith for the diary.",
+   "area": {
+    "x": 3213,
+    "y": 3424,
+    "plane": 0,
+    "radius": 10
+   },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.32",
    "match": "Put the lamps on slayer",
    "text": "Put the lamps on slayer or herblore as mentioned previously.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.33",
+   "match": "Pest control minigame teleport, take",
+   "text": "Pest control minigame teleport, take the boat to Port Sarim to recruit Jobless Jim.",
    "verified": false,
    "generated": true
   },
@@ -27801,6 +29533,26 @@
   },
   {
    "step": "2.2.33",
+   "match": "While on the Great Conch",
+   "text": "While on the Great Conch collect the spyglass and strange apple tree charter on the isle.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Spyglass",
+     "id": 31803
+    }
+   ],
+   "items": [
+    {
+     "id": 31803,
+     "name": "Spyglass"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.33",
    "match": "Next do port courier tasks",
    "text": "Next do port courier tasks to Summer Shore until level 50 sailing (Sailing training - OSRS Wiki), completing the charting of the Unquiet Ocean in the process (the Sea of Shells after level 47).",
    "conditions": [
@@ -27837,6 +29589,13 @@
     "plane": 1,
     "radius": 5
    },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.33",
+   "match": "Next, book of the dead",
+   "text": "Next, book of the dead teleport to Piscarillius (or charter if you were at Pandemonium for the xp bonus), recover your skiff here and sail south to Chinchompa Island.",
    "verified": false,
    "generated": true
   },
@@ -27887,8 +29646,27 @@
   },
   {
    "step": "2.2.33",
+   "match": "Sail to Port Roberts and",
+   "text": "Sail to Port Roberts and dock there.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.33",
    "match": "Buy 80 lead ore.",
-   "text": "Buy 80 lead ore.",
+   "text": "Buy 80 x Lead ore.",
+   "items": [
+    {
+     "id": 31716,
+     "name": "Lead ore",
+     "qty": 80
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
    "verified": false,
    "generated": true
   },
@@ -27972,6 +29750,37 @@
    "generated": true
   },
   {
+   "step": "2.2.33",
+   "match": "If you did not have",
+   "text": "Buy Sardine.",
+   "items": [
+    {
+     "id": 325,
+     "name": "Sardine"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.33",
+   "match": "If you did not have",
+   "text": "If you did not have enough banked fish offcuts, you can buy sardines in Rellekka (banking by speaking with Peer the Seer) and cut them bankstanding with a knife.",
+   "items": [
+    {
+     "id": 325,
+     "name": "Sardine"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "2.2.34",
    "match": "Catch ~1.5k grey chins for",
    "text": "Catch ~1.5k grey chins for level 55 ranging (at Soul Wars - you can take an axe to chop the nearby teaks in case you mess up your knife-log).",
@@ -27989,6 +29798,13 @@
    "step": "2.2.34",
    "match": "Use any boosts you have",
    "text": "Use any boosts you have remaining to increase your catch rate.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.34",
+   "match": "Follow this guide for catching",
+   "text": "Follow this guide for catching chins: OSRS Easy 1t Hunter Guide (In-Depth) for the methods (regardless of location and chin type).",
    "verified": false,
    "generated": true
   },
@@ -28154,6 +29970,20 @@
   },
   {
    "step": "2.2.36",
+   "match": "Assign Ex-Captain Siad to your",
+   "text": "Assign Ex-Captain Siad to your boat.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.36",
+   "match": "Sail your sloop to the",
+   "text": "Sail your sloop to the large shipwrecks far south - do not go out of your way for charting with your slow sloop - north of the Isle of Serpents.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.36",
    "match": "Bring four empty beer glasses,",
    "text": "Bring four empty beer glasses, high alchemy runes (and be on the standard spellbook), a log basket and seed box (if you have them), and optionally methods to 1.5t the salvaging.",
    "items": [
@@ -28193,8 +30023,35 @@
   },
   {
    "step": "2.2.36",
+   "match": "Your goal is to collect",
+   "text": "Your goal is to collect several hemp and cotton seeds for farming.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Cotton seed",
+     "id": 31545
+    }
+   ],
+   "items": [
+    {
+     "id": 31545,
+     "name": "Cotton seed"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.36",
    "match": "Plant the hemp at your",
    "text": "Plant the hemp at your earliest convenience, making sure to have Attas up and using ultracompost to harvest at least 40 hemp in total.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.36",
+   "match": "If you do not get",
+   "text": "If you do not get enough hemp seeds to meet your future needs (40 hemp, so ~6 seeds, the cotton is post-guide) either postpone the upgrades until after killing Albatrosses in Ch3 or go out of your way to kill them earlier for the seeds.",
    "verified": false,
    "generated": true
   },
@@ -28202,6 +30059,13 @@
    "step": "2.2.37",
    "match": "Read this step in its",
    "text": "Read this step in its entirety carefully.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.37",
+   "match": "On floor 3, loot the",
+   "text": "On floor 3, loot the enchantment obstacle (only on the ONE side, 20240224_F3_Enchant_West.png, so on 50% of all runs).",
    "verified": false,
    "generated": true
   },
@@ -28230,6 +30094,20 @@
   },
   {
    "step": "2.2.38",
+   "match": "Optional but recommended (for sepulchre",
+   "text": "Optional but recommended (for sepulchre preparation): do Blast Mining 22-Ore Blast Mine Method (~78k+ Mining XP & ~1.2M GP per hour!) OSRS to get to 380 addy ore total, buying the dynamite from the shop as needed.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.38",
+   "match": "Required: Use the UIM gold",
+   "text": "Required: Use the UIM gold method (Lazy UIM Gold) to train your smithing to level 70, getting permission from the foreman to use the blast furnace for free at level 60.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.38",
    "match": "Make a mithril 2h sword",
    "text": "Make a mithril 2h sword for Devious Minds and smith ~5 mithril bars into grapples.",
    "verified": false,
@@ -28239,6 +30117,13 @@
    "step": "2.2.38",
    "match": "Turn all but 18 of",
    "text": "Turn all but 18 of your mithril bars into mithril platebodies and alch them (similar to before).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.38",
+   "match": "Hybrid ore uim smelt your",
+   "text": "Hybrid ore uim smelt your addy (buy coal as needed) into bars.",
    "verified": false,
    "generated": true
   },
@@ -28274,6 +30159,13 @@
    "step": "2.2.38",
    "match": "Buying your previously mined sandstone",
    "text": "Buying your previously mined sandstone as needed, do arteglass to 84 thieving.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.38",
+   "match": "Required: Now that you have",
+   "text": "Required: Now that you have a mithril grapple you can do the quests The Curse of Arrav and The Path of Glouphrie.",
    "verified": false,
    "generated": true
   },
@@ -28341,6 +30233,20 @@
   },
   {
    "step": "2.2.39",
+   "match": "Keep in mind that changing",
+   "text": "Keep in mind that changing the Miscellania allocation works retroactively.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.39",
+   "match": "Keep misc running even if",
+   "text": "Keep misc running even if you have enough planks for Sepulchre.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.2.39",
    "match": "Once you have enough planks,",
    "text": "Once you have enough planks, swap to 10 mahogany 5 herb(/other) for future construction training.",
    "verified": false,
@@ -28348,8 +30254,35 @@
   },
   {
    "step": "2.3.1",
+   "match": "If you have reached level",
+   "text": "If you have reached level 70 fletching at Sepulchre (or are close enough you are willing to boost for it), teleport to Seers village and complete the Kandarin Hard diary, doing all remaining steps sequentially and putting the lamp on slayer.",
+   "area": {
+    "x": 2726,
+    "y": 3485,
+    "plane": 0,
+    "radius": 10
+   },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.3.1",
    "match": "Build the following in your",
    "text": "Build the following in your POH, boosting when necessary:",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.3.1",
+   "match": "If you have a fish",
+   "text": "If you have a fish barrel, move your POH to Brimhaven (move it back after), then buy a few thousand (between 2,000 and 10,000 recommended) raw karambwans using the barrel method in this video: https://www.youtube.com/watch?v=zDkz186YgME.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.3.1",
+   "match": "Karambwans are the best food",
+   "text": "Karambwans are the best food at all levels, and give incredible cooking xp (using a method called '1t bwan cooking').",
    "verified": false,
    "generated": true
   },
@@ -28410,6 +30343,13 @@
    "step": "2.3.2",
    "match": "Pick your favourite god (Zamorak",
    "text": "Pick your favourite god (Zamorak is slightly more useful than the others for protection in the God Wars Dungeon, but any choice is fine).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.3.2",
+   "match": "Along the way/after mine a",
+   "text": "Along the way/after mine a mithril ore at the Pirates' Hideout mine and complete a lap of the Wilderness Agility course.",
    "verified": false,
    "generated": true
   },
@@ -28705,6 +30645,13 @@
    "generated": true
   },
   {
+   "step": "2.3.5",
+   "match": "At your convenience, return to",
+   "text": "At your convenience, return to the Ardent Ocean meteorologists for those charting tasks.",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "2.3.6",
    "match": "Teleport to Varrock, take the",
    "text": "Teleport to Varrock, take the spirit tree to The Grand Tree.",
@@ -28721,6 +30668,19 @@
    "step": "2.3.6",
    "match": "Run south and meet the",
    "text": "Run south and meet the scout outside the gate for The General's Shadow.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.3.6",
+   "match": "POH tab to Brimhaven, run",
+   "text": "POH tab to Brimhaven, run to The General's Shadow scout north of Shilo village and progress the miniquest.",
+   "area": {
+    "x": 2758,
+    "y": 3178,
+    "plane": 0,
+    "radius": 10
+   },
    "verified": false,
    "generated": true
   },
@@ -28985,6 +30945,31 @@
    "step": "2.3.10",
    "match": "Complete ‘Skippy and the Mogres’,",
    "text": "Complete 'Skippy and the Mogres', kill a mogre for Rag and Bone Man 2.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "2.3.10",
+   "match": "Keep killing them to get",
+   "text": "Get Flippers.",
+   "items": [
+    {
+     "id": 6666,
+     "name": "Flippers"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Flippers",
+     "id": 6666
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
    "verified": false,
    "generated": true
   },
@@ -29464,6 +31449,20 @@
    "generated": true
   },
   {
+   "step": "2.3.14",
+   "match": "Also make sure to farm",
+   "text": "Also make sure to farm belladonna(/nightshade) in the Draynor patch to collect at least 8 nightshades for the Seren fight (optional: use explosive liquid from the digsite instead), and also buy blood+death runes and make 6-10 phoenix necklaces.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.1",
+   "match": "If you are running low",
+   "text": "If you are running low on/out of (redirected) POH tabs collect more soft clay using the gravestone method in the prifddinas mine Gravestone Double Soft Clay (2400/hr).",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "3.1.1",
    "match": "Go to NMZ (optionally as",
    "text": "Go to NMZ (optionally as an afk activity) to collect redirection scrolls as necessary.",
@@ -29570,6 +31569,13 @@
   },
   {
    "step": "3.1.4",
+   "match": "Now that you have daeyalt",
+   "text": "Now that you have daeyalt mining https://streamable.com/it7kry unlocked, mine 6250 daeyalt essence (you can also just afk mine this).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.4",
    "match": "Make 25 binding necklaces, 50",
    "text": "Buy 6250 x Earth rune.",
    "items": [
@@ -29654,6 +31660,13 @@
   },
   {
    "step": "3.1.5",
+   "match": "Camp Cave Horrors off-task for",
+   "text": "Camp Cave Horrors off-task for a black mask (protect melee allows an amulet of strength, so use your regular slayer gear, proselyte hauberk versus torso is fine either way, use thralls, take your herb sack).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.5",
    "match": "Start and complete the Morytania",
    "text": "Start and complete the Morytania Hard diary (lamp on herblore).",
    "verified": false,
@@ -29676,6 +31689,13 @@
     "plane": 0,
     "radius": 5
    },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.5",
+   "match": "Imbue your black mask at",
+   "text": "Imbue your black mask at the PVP Arena (imbue scroll via pvp arena - losing method) or nightmare zone.",
    "verified": false,
    "generated": true
   },
@@ -29746,6 +31766,58 @@
    "generated": true
   },
   {
+   "step": "3.1.5",
+   "match": "Optional but recommended: do Golem",
+   "text": "Get Jeweller's chisel.",
+   "items": [
+    {
+     "id": 34024,
+     "name": "Jeweller's chisel"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Jeweller's chisel",
+     "id": 34024
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.5",
+   "match": "Optional but recommended: do Golem",
+   "text": "Optional but recommended: do Golem Crafting until you get the Jeweller's chisel.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Jeweller's chisel",
+     "id": 34024
+    }
+   ],
+   "items": [
+    {
+     "id": 34024,
+     "name": "Jeweller's chisel"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.5",
+   "match": "For furs, do falconry (dashing",
+   "text": "For furs, do falconry (dashing or dark kebbit) and carry your fur pouch.",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "3.1.6",
    "match": "Recommended: train to 80 crafting.",
    "text": "Recommended: train to 80 crafting.",
@@ -29761,8 +31833,22 @@
   },
   {
    "step": "3.1.6",
+   "match": "Optional: stop at 75 instead",
+   "text": "Optional: stop at 75 instead and boost for making a glory.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.6",
    "match": "Buy enough sand to get",
    "text": "Buy enough sand to get to level 75 (or 80) crafting, each sand is approximately 88.1 xp from the grinder (buy bucket packs as needed, e.g. at Alice's farming shop near the ectofuntus).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.6",
+   "match": "Superglass Make them into glass",
+   "text": "Superglass Make them into glass (18:3 no pickup).",
    "verified": false,
    "generated": true
   },
@@ -29798,6 +31884,20 @@
    "step": "3.1.6",
    "match": "Collect gold artefacts along the",
    "text": "Collect gold artefacts along the way - just bank them when your inv fills up, you'll only need ~200 or so later.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.6",
+   "match": "On all but the last",
+   "text": "On all but the last room do chest and sarc first then check the doors, ignore the urns.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.6",
+   "match": "On the last room do",
+   "text": "On the last room do urns first, then chest, then sarc, then leave.",
    "verified": false,
    "generated": true
   },
@@ -29845,8 +31945,65 @@
   },
   {
    "step": "3.1.7",
+   "match": "If you happen to get",
+   "text": "If you happen to get to a good slayer point situation, purchase the slayer helmet and complete the Desert Hard diary.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.7",
    "match": "Make sure to cast the",
    "text": "Make sure to cast the spells on defensive.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.7",
+   "match": "If you (somehow) do not",
+   "text": "If you (somehow) do not have runes for thralls or barrage, buy them.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.7",
+   "match": "If you intend to do",
+   "text": "Buy 5000 x Water rune, 1000 x Law rune.",
+   "items": [
+    {
+     "id": 555,
+     "name": "Water rune",
+     "qty": 5000
+    },
+    {
+     "id": 563,
+     "name": "Law rune",
+     "qty": 1000
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.7",
+   "match": "If you intend to do",
+   "text": "If you intend to do ship combat (recommended), buy 5k water runes and 1k law runes (if you happen to already have these, just use those instead) as well.",
+   "items": [
+    {
+     "id": 555,
+     "name": "Water rune",
+     "qty": 5000
+    },
+    {
+     "id": 563,
+     "name": "Law rune",
+     "qty": 1000
+    }
+   ],
    "verified": false,
    "generated": true
   },
@@ -29917,6 +32074,20 @@
   },
   {
    "step": "3.1.7",
+   "match": "Alternatively, postpone the quest until",
+   "text": "Alternatively, postpone the quest until after the Corrupted Gauntlet.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.7",
+   "match": "However, keep in mind that",
+   "text": "However, keep in mind that for chinning a strength ammy is still better.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.7",
    "match": "See 0 HP XP Kalphite",
    "text": "See 0 HP XP Kalphite Queen (Thralls) OSRSor OSRS 'Prayer Smasher' Elite Combat Achievement - Without Verac's Flailfor example kills.",
    "targets": [
@@ -29932,6 +32103,27 @@
     "plane": 0,
     "radius": 5
    },
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.7",
+   "match": "Keep in mind you need",
+   "text": "Keep in mind you need to splash all the grasp attacks.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.7",
+   "match": "Along the way complete a",
+   "text": "Along the way complete a long list of Combat Achievement diary tasks, exported to a separate document for readability.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.7",
+   "match": "If you are missing any",
+   "text": "If you are missing any of these tasks by the time you reach 100cb, go do them (stew boosting slayer as necessary).",
    "verified": false,
    "generated": true
   },
@@ -30132,6 +32324,13 @@
   },
   {
    "step": "3.1.10",
+   "match": "Follow this guide for catching",
+   "text": "Follow this guide for catching chins: OSRS Easy 1t Hunter Guide (In-Depth).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.10",
    "match": "Throw the chins in the",
    "text": "Buy Crystal halberd.",
    "items": [
@@ -30184,6 +32383,13 @@
   },
   {
    "step": "3.1.10",
+   "match": "Rock cake(/DS2 orb) down to",
+   "text": "Rock cake(/DS2 orb) down to 1hp, use absorption potions, repeat this approximately every 6-9 minutes (it's fine to go to higher health in between and lose more absorption charges, the goal is to have it afk.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.10",
    "match": "Use hard custom rumble (not",
    "text": "Use hard custom rumble (not standard!).",
    "verified": false,
@@ -30214,6 +32420,13 @@
    "step": "3.1.11",
    "match": "When tornadoes spawn, run away",
    "text": "When tornadoes spawn, run away from the tornadoes.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.12",
+   "match": "Optional but recommended: mine 18k",
+   "text": "Optional but recommended: mine 18k daeyalt ore.",
    "verified": false,
    "generated": true
   },
@@ -30339,6 +32552,13 @@
   },
   {
    "step": "3.1.14",
+   "match": "Recruit Cabin Boy Jenkins (and",
+   "text": "Recruit Cabin Boy Jenkins (and Adventurer Ada while you're at it) so you can get most xp out of multiskilling while charting.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.14",
    "match": "Use your skiff to chart",
    "text": "Use your skiff to chart the Sunset Ocean and Western Ocean in full, the lower level seas in the Shrouded Ocean along with all Miscellaneous charts in the same areas.",
    "verified": false,
@@ -30347,7 +32567,19 @@
   {
    "step": "3.1.14",
    "match": "Buy 5k mithril cannonballs at",
-   "text": "Buy 5k mithril cannonballs at Port Roberts.",
+   "text": "Buy 5000 x Mithril cannonball.",
+   "items": [
+    {
+     "id": 31910,
+     "name": "Mithril cannonball",
+     "qty": 5000
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
    "verified": false,
    "generated": true
   },
@@ -30361,6 +32593,53 @@
      "name": "Charles"
     }
    ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.14",
+   "match": "Optional and recommended, if you",
+   "text": "Buy 25 x Perildance bitter.",
+   "items": [
+    {
+     "id": 31817,
+     "name": "Perildance bitter",
+     "qty": 25
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.14",
+   "match": "Optional and recommended, if you",
+   "text": "Optional and recommended, if you care for the rewards below from ship combat: also buy 25 Perildance bitters.",
+   "items": [
+    {
+     "id": 31817,
+     "name": "Perildance bitter",
+     "qty": 25
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.14",
+   "match": "Recruit Oarswoman Olga and Jittery",
+   "text": "Recruit Oarswoman Olga and Jittery Jim (boost to recruit him) and assign them to your crew.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.14",
+   "match": "First do part of the",
+   "text": "First do part of the Shrouded Ocean Shrouded Ocean, partial.png, starting at Corsair Cove (teleport there and recover your boat).",
    "verified": false,
    "generated": true
   },
@@ -30460,6 +32739,27 @@
    "generated": true
   },
   {
+   "step": "3.1.14",
+   "match": "Then chart the Sunset Ocean,",
+   "text": "Then chart the Sunset Ocean, starting from Aldarin twice: first with your raft (pink), then with your skiff (red).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.14",
+   "match": "Dock at the Laguna Aurorae",
+   "text": "Dock at the Laguna Aurorae to collect a small key and at the Shimmering Atoll to obtain the rosewood hull schematic and chop a teak tree to obtain a medallion fragment.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.1.14",
+   "match": "Drinking the bottle of delicate",
+   "text": "Drinking the bottle of delicate elven wine will knock you out and put you at Isafdar (with your boat at Port Tyras), so dock at Port Tyras before drinking it.",
+   "verified": false,
+   "generated": true
+  },
+  {
    "step": "3.1.15",
    "match": "Chop another 423 camphor logs",
    "text": "Chop another 423 camphor logs in the Sacred Grove (or only 219 if using sawmill vouchers - at your convenience).",
@@ -30536,12 +32836,43 @@
   {
    "step": "3.2.2",
    "match": "After completing the Karamja Hard",
+   "text": "Get 100000 x Trading sticks.",
+   "items": [
+    {
+     "id": 6306,
+     "name": "Trading sticks",
+     "qty": 100000
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Trading sticks",
+     "id": 6306
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.2.2",
+   "match": "After completing the Karamja Hard",
    "text": "After completing the Karamja Hard diary, mine gems in the underground gem mine, cut them in the bank, sell them for trading sticks at Gabooty (10 opal/10 jade/1 red topaz per world, wear your Karamja gloves) to get 100k trading sticks.",
    "targets": [
     {
      "type": "NPC",
      "name": "Gabooty",
      "id": 6557
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Trading sticks",
+     "id": 6306
     }
    ],
    "area": {
@@ -30550,6 +32881,13 @@
     "plane": 0,
     "radius": 5
    },
+   "items": [
+    {
+     "id": 6306,
+     "name": "Trading sticks",
+     "qty": 100000
+    }
+   ],
    "verified": false,
    "generated": true
   },
@@ -30581,6 +32919,13 @@
    "step": "3.2.2",
    "match": "Do the Kourend & Kebos",
    "text": "Do the Kourend & Kebos Hard diary (lamp on herblore), then cook the karambwans at your convenience (1t cooking at the Hosidius range is best, cooking gauntlets do not work on karambwans).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.2.2",
+   "match": "Only buy the difference (or",
+   "text": "Only buy the difference (or postpone it for later, if you wish).",
    "verified": false,
    "generated": true
   },
@@ -30904,6 +33249,13 @@
   },
   {
    "step": "3.2.5",
+   "match": "Optional but recommended: kill the",
+   "text": "Optional but recommended: kill the Phantom Muspah(/Grumbler) for an ancient icon to upgrade your ancient staff (make some mithril sapphire bolts (e) and a rune crossbow for the smite phase).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.2.5",
    "match": "Start and complete Desert Treasure",
    "text": "Start Desert Treasure II - The Fallen Empire: try the vault door.",
    "area": {
@@ -31049,8 +33401,22 @@
   },
   {
    "step": "3.2.6",
+   "match": "Convert your cut diamonds and",
+   "text": "Convert your cut diamonds and rubies into bracelets (optionally also enchant them, this is technically only worth it if you find a way to '0time' it though) - though you may wish to preserve your diamonds for The Fractured Archive's Ascencion Crossbows, as previously mentioned - and charge enough unpowered orbs to match your battlestaves, then alch those/cash those in (e.g. at artefacts).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.2.6",
    "match": "Optional: complete the Ardougne Elite",
    "text": "Optional: complete the Ardougne Elite Diary 'make a rune crossbow from scratch' step.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.2.6",
+   "match": "If you have the rest",
+   "text": "If you have the rest of the stats, complete the Ardougne Elite diary, this requires doing NMZ for imbuing a salve amulet.",
    "verified": false,
    "generated": true
   },
@@ -31065,6 +33431,13 @@
    "step": "3.2.7",
    "match": "Collect port bounty tasks for",
    "text": "Collect port bounty tasks for the following activities.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.2.7",
+   "match": "Once you have completed the",
+   "text": "Once you have completed the bounty tasks, or gotten enough xp for level 72 through other means, take your skiff to the Gwenith Glide and complete at least up to the shark rank, unlocking the Heart of ithell, and to 1,225,000 xp (level 75) - whichever comes later, you need both.",
    "verified": false,
    "generated": true
   },
@@ -31155,6 +33528,26 @@
   },
   {
    "step": "3.2.7",
+   "match": "Boosting where necessary, chart the",
+   "text": "Boosting where necessary, chart the Northern ocean in full.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.2.7",
+   "match": "This completes your charting, go",
+   "text": "This completes your charting, go to Chartin' Charles McAtless to collect your XP bonuses and the Horizon's lure - buy 50 of the drink and put it in a keg on both ships.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Charles"
+    }
+   ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.2.7",
    "match": "Travel (teleport/charter) around all places",
    "text": "Travel (teleport/charter) around all places the tasks for one creature might be offered.",
    "verified": false,
@@ -31192,6 +33585,20 @@
    "step": "3.2.7",
    "match": "Make sure to use rune",
    "text": "Make sure to use rune cannons for these, as well as some methods (incendiary cannonballs, manning the cannon) not covered in this guide.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.2.7",
+   "match": "Charting: follow this route in",
+   "text": "Charting: follow this route in the Northern Ocean (on your skiff).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.2.7",
+   "match": "First follow the pink route",
+   "text": "First follow the pink route with a raft, then follow the red route with your skiff, both starting from RellekkaNorthern Ocean.png.",
    "verified": false,
    "generated": true
   },
@@ -31251,6 +33658,13 @@
   },
   {
    "step": "3.2.7",
+   "match": "Optional but recommended: chop another",
+   "text": "Optional but recommended: chop another 100 or so ironwood logs for Shades of Mort'ton, use this and your magic logs from While Guthix Sleeps to collect the bloodbark outfit for future slayer.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.2.7",
    "match": "Collect these at your own",
    "text": "Collect these at your own convenience when you have the levels.",
    "verified": false,
@@ -31299,6 +33713,13 @@
      "type": "HAS_ITEMS"
     }
    ],
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.2.9",
+   "match": "Cash your banked herblore XP,",
+   "text": "Cash your banked herblore XP, using MOGs force spawning at Ardy.",
    "verified": false,
    "generated": true
   },
@@ -31360,6 +33781,13 @@
   },
   {
    "step": "3.2.12",
+   "match": "Blow glass while ZMI crafting,",
+   "text": "Blow glass while ZMI crafting, then when out of glass swap over to fletching instead (buy broad arrowhead packs and arrow shafts as needed).",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.2.12",
    "match": "Sell laws past the first",
    "text": "Sell laws past the first 10,000 and nature runes past the first 30,000 (note: you may wish to keep more runes for your own purposes) to Ali Morissane.",
    "verified": false,
@@ -31407,8 +33835,22 @@
   },
   {
    "step": "3.2.13",
+   "match": "If you only went for",
+   "text": "If you only went for one sceptre earlier, do Pyramid Plunder for a second sceptre.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.2.13",
    "match": "Use the teleport on your",
    "text": "Use the teleport on your sceptre instead of entering the pyramid.",
+   "verified": false,
+   "generated": true
+  },
+  {
+   "step": "3.2.13",
+   "match": "Room 7: loot the urns",
+   "text": "Room 7: loot the urns as you encounter them (south to north, then along the south wall around the chest).",
    "verified": false,
    "generated": true
   },
@@ -31421,26 +33863,8 @@
   },
   {
    "step": "3.2.13",
-   "match": "Grab the chest before or",
-   "text": "Grab Chest.",
-   "items": [
-    {
-     "id": 26955,
-     "name": "Chest"
-    }
-   ],
-   "targets": [
-    {
-     "type": "GROUND_ITEM",
-     "name": "Chest",
-     "id": 26955
-    }
-   ],
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
+   "match": "Room 8: grab the east",
+   "text": "Room 8: grab the east urns first, then trace back south and go clockwise.",
    "verified": false,
    "generated": true
   },
@@ -31448,19 +33872,6 @@
    "step": "3.2.13",
    "match": "Grab the chest before or",
    "text": "Grab the chest before or after the last urn and exit through the northeast open door.",
-   "targets": [
-    {
-     "type": "GROUND_ITEM",
-     "name": "Chest",
-     "id": 26955
-    }
-   ],
-   "items": [
-    {
-     "id": 26955,
-     "name": "Chest"
-    }
-   ],
    "verified": false,
    "generated": true
   },
@@ -31491,6 +33902,2528 @@
    "text": "Once done, build/upgrade the following:",
    "verified": false,
    "generated": true
+  }
+ ],
+ "notes": [
+  {
+   "step": "1.1.1",
+   "match": "Choose a swag look for"
+  },
+  {
+   "step": "1.1.1",
+   "match": "For most of the guide"
+  },
+  {
+   "step": "1.1.2",
+   "match": "Don’t throw away your bronze"
+  },
+  {
+   "step": "1.1.6",
+   "match": "TL;DR: do Clock Tower, Monk’s"
+  },
+  {
+   "step": "1.1.6",
+   "match": "Eat your food if you"
+  },
+  {
+   "step": "1.1.6",
+   "match": "You can optimise this even"
+  },
+  {
+   "step": "1.1.13",
+   "match": "Note: if you want to"
+  },
+  {
+   "step": "1.1.13",
+   "match": "From now on every time"
+  },
+  {
+   "step": "1.1.17",
+   "match": "When leaving Shayzien dig up"
+  },
+  {
+   "step": "1.1.18",
+   "match": "If you want to get"
+  },
+  {
+   "step": "1.1.18",
+   "match": "Your four warm items are"
+  },
+  {
+   "step": "1.1.18",
+   "match": "If you wish to leave"
+  },
+  {
+   "step": "1.1.18",
+   "match": "It is most efficient to"
+  },
+  {
+   "step": "1.1.18",
+   "match": "This is highest firemaking xp"
+  },
+  {
+   "step": "1.1.18",
+   "match": "You may prefer to leave"
+  },
+  {
+   "step": "1.1.18",
+   "match": "Each infernal axe used this"
+  },
+  {
+   "step": "1.1.18",
+   "match": "Levels 90-99 is 7.7m xp."
+  },
+  {
+   "step": "1.1.18",
+   "match": "Quests, random things, and 1.5"
+  },
+  {
+   "step": "1.1.18",
+   "match": "We strongly recommend getting as"
+  },
+  {
+   "step": "1.1.18",
+   "match": "60 woodcutting (higher is better,"
+  },
+  {
+   "step": "1.1.18",
+   "match": "You can get this elsewhere"
+  },
+  {
+   "step": "1.1.18",
+   "match": "They cost 1k gp each,"
+  },
+  {
+   "step": "1.1.18",
+   "match": "16 magic logs (for Desert"
+  },
+  {
+   "step": "1.1.18",
+   "match": "If you do not get enough you"
+  },
+  {
+   "step": "1.1.18",
+   "match": "Note that you can only"
+  },
+  {
+   "step": "1.1.18",
+   "match": "Furthermore, the chance of getting"
+  },
+  {
+   "step": "1.1.18",
+   "match": "It is therefore recommended to"
+  },
+  {
+   "step": "1.1.18",
+   "match": "There is one more break"
+  },
+  {
+   "step": "1.1.18",
+   "match": "Other skills and levels are"
+  },
+  {
+   "step": "1.1.18",
+   "match": "The following logs for bird"
+  },
+  {
+   "step": "1.1.18",
+   "match": "10 willow logs and 20"
+  },
+  {
+   "step": "1.1.18",
+   "match": "About 10 regular logs for"
+  },
+  {
+   "step": "1.1.18",
+   "match": "Extra mahoganies and teaks are"
+  },
+  {
+   "step": "1.1.18",
+   "match": "3 more oak logs for"
+  },
+  {
+   "step": "1.1.18",
+   "match": "Some silver and gold ore"
+  },
+  {
+   "step": "1.1.18",
+   "match": "If you don’t get enough"
+  },
+  {
+   "step": "1.1.18",
+   "match": "Quite a few people worry"
+  },
+  {
+   "step": "1.1.18",
+   "match": "It doesn’t matter that much,"
+  },
+  {
+   "step": "1.1.18",
+   "match": "The optimal way to open"
+  },
+  {
+   "step": "1.1.18",
+   "match": "If you are not staying"
+  },
+  {
+   "step": "1.1.18",
+   "match": "In particular, do not wait"
+  },
+  {
+   "step": "1.1.18",
+   "match": "You can optionally decide to"
+  },
+  {
+   "step": "1.1.18",
+   "match": "After opening all of the"
+  },
+  {
+   "step": "1.1.18",
+   "match": "In actuality you will likely"
+  },
+  {
+   "step": "1.1.18",
+   "match": "HCIM will need a bit"
+  },
+  {
+   "step": "1.2.2",
+   "match": "You will gain 6.33 fletching"
+  },
+  {
+   "step": "1.2.3",
+   "match": "1 item), all the strange"
+  },
+  {
+   "step": "1.2.3",
+   "match": "You can run between the"
+  },
+  {
+   "step": "1.2.3",
+   "match": "You can eat the papayas"
+  },
+  {
+   "step": "1.2.6",
+   "match": "Note: the following quests can"
+  },
+  {
+   "step": "1.2.6",
+   "match": "Both the Mercenary Captain and"
+  },
+  {
+   "step": "1.2.6",
+   "match": "The Tough Guy fight takes"
+  },
+  {
+   "step": "1.2.6",
+   "match": "If you have enough poor"
+  },
+  {
+   "step": "1.2.6",
+   "match": "Note: blackjacking has a high"
+  },
+  {
+   "step": "1.2.6",
+   "match": "It gets much better around"
+  },
+  {
+   "step": "1.2.6",
+   "match": "OSRS blackjacking (270k xp/h)this is"
+  },
+  {
+   "step": "1.2.6",
+   "match": "At lower thieving level the"
+  },
+  {
+   "step": "1.2.8",
+   "match": "We recommend buying 250 tips/world"
+  },
+  {
+   "step": "1.2.8",
+   "match": "It is most efficient to"
+  },
+  {
+   "step": "1.2.8",
+   "match": "Make sure to only cash"
+  },
+  {
+   "step": "1.2.8",
+   "match": "You can make a fire"
+  },
+  {
+   "step": "1.2.8",
+   "match": "Note that you need at"
+  },
+  {
+   "step": "1.2.8",
+   "match": "This has some uses both"
+  },
+  {
+   "step": "1.2.8",
+   "match": "Tempoross will also give random"
+  },
+  {
+   "step": "1.2.8",
+   "match": "None of these are required"
+  },
+  {
+   "step": "1.2.8",
+   "match": "There are several Combat Achievement"
+  },
+  {
+   "step": "1.2.8",
+   "match": "It is recommended (but fine"
+  },
+  {
+   "step": "1.2.8",
+   "match": "Optionally you can stay for"
+  },
+  {
+   "step": "1.2.8",
+   "match": "It is a good item"
+  },
+  {
+   "step": "1.2.8",
+   "match": "Staying for a fish barrel"
+  },
+  {
+   "step": "1.2.9",
+   "match": "Chopping at tentacles/repairing railings is"
+  },
+  {
+   "step": "1.2.9",
+   "match": "Note that once you hit"
+  },
+  {
+   "step": "1.2.12",
+   "match": "This food only delays your"
+  },
+  {
+   "step": "1.2.12",
+   "match": "OSRSRecklessLadHowDoesFoodWorkV2.png"
+  },
+  {
+   "step": "1.2.13",
+   "match": "Knife-log teak logs to tick"
+  },
+  {
+   "step": "1.2.13",
+   "match": "It is recommended to cut-eat"
+  },
+  {
+   "step": "1.2.13",
+   "match": "If you do not cut"
+  },
+  {
+   "step": "1.2.15",
+   "match": "OSRS blackjacking (270k xp/h)."
+  },
+  {
+   "step": "1.2.15",
+   "match": "At lower thieving level the"
+  },
+  {
+   "step": "1.2.15",
+   "match": "The progression is bearded bandits"
+  },
+  {
+   "step": "1.2.15",
+   "match": "Optional but not recommended: if"
+  },
+  {
+   "step": "1.2.15",
+   "match": "You will have to spend"
+  },
+  {
+   "step": "1.2.15",
+   "match": "The guide information uses 1.25m"
+  },
+  {
+   "step": "1.2.15",
+   "match": "Staying for an extra 100k"
+  },
+  {
+   "step": "1.3.2",
+   "match": "An easy way is to"
+  },
+  {
+   "step": "1.3.2",
+   "match": "Runes lost at MTA: 1140"
+  },
+  {
+   "step": "1.3.2",
+   "match": "Runes gained at MTA: 66"
+  },
+  {
+   "step": "1.3.8",
+   "match": "At least one cut jade"
+  },
+  {
+   "step": "1.3.8",
+   "match": "You may already have plenty"
+  },
+  {
+   "step": "1.3.9",
+   "match": "If you have extra gold/silver"
+  },
+  {
+   "step": "1.3.9",
+   "match": "From now on you are"
+  },
+  {
+   "step": "1.3.9",
+   "match": "If you run out of"
+  },
+  {
+   "step": "1.3.10",
+   "match": "Regrettably these are not the"
+  },
+  {
+   "step": "1.3.11",
+   "match": "You should have at least"
+  },
+  {
+   "step": "1.3.15",
+   "match": "You can join any consortium"
+  },
+  {
+   "step": "1.3.15",
+   "match": "It is probably best to"
+  },
+  {
+   "step": "1.3.15",
+   "match": "Find out what random item"
+  },
+  {
+   "step": "1.3.16",
+   "match": "You now have 103 kudos."
+  },
+  {
+   "step": "1.3.18",
+   "match": "You should have level 46"
+  },
+  {
+   "step": "1.3.18",
+   "match": "You need to carry some"
+  },
+  {
+   "step": "1.3.18",
+   "match": "Previously there was a gravestone"
+  },
+  {
+   "step": "1.3.18",
+   "match": "From here on, at your"
+  },
+  {
+   "step": "1.3.18",
+   "match": "You can spread this activity"
+  },
+  {
+   "step": "1.3.18",
+   "match": "If you want to tick"
+  },
+  {
+   "step": "1.3.18",
+   "match": "If you want to afk"
+  },
+  {
+   "step": "1.3.19",
+   "match": "Don’t worry if you can’t"
+  },
+  {
+   "step": "1.3.24",
+   "match": "As many as can fit"
+  },
+  {
+   "step": "1.3.28",
+   "match": "You can flinch with the"
+  },
+  {
+   "step": "1.3.31",
+   "match": "From here on out do"
+  },
+  {
+   "step": "1.3.31",
+   "match": "Bird runs have a cooldown"
+  },
+  {
+   "step": "1.3.31",
+   "match": "For an example of a"
+  },
+  {
+   "step": "1.3.31",
+   "match": "A lot of guides get"
+  },
+  {
+   "step": "1.3.31",
+   "match": "Your goal is level 42"
+  },
+  {
+   "step": "1.4.4",
+   "match": "Most items are not too"
+  },
+  {
+   "step": "1.4.4",
+   "match": "Probably the most difficult item."
+  },
+  {
+   "step": "1.4.4",
+   "match": "At least you can pick"
+  },
+  {
+   "step": "1.4.5",
+   "match": "Just don’t run away when"
+  },
+  {
+   "step": "1.4.9",
+   "match": "This has access to a"
+  },
+  {
+   "step": "1.4.9",
+   "match": "Getting Ahead items are around"
+  },
+  {
+   "step": "1.4.9",
+   "match": "If you have 35 hunter"
+  },
+  {
+   "step": "1.4.11",
+   "match": "If you want/need more rewards"
+  },
+  {
+   "step": "1.4.11",
+   "match": "You can also keep doing"
+  },
+  {
+   "step": "1.4.11",
+   "match": "If you did not get"
+  },
+  {
+   "step": "1.4.11",
+   "match": "You can also go to"
+  },
+  {
+   "step": "1.4.11",
+   "match": "Note: you may be able"
+  },
+  {
+   "step": "1.4.11",
+   "match": "2t Woodcutting Prif with moving"
+  },
+  {
+   "step": "1.4.11",
+   "match": "The same strategy works at"
+  },
+  {
+   "step": "1.4.18",
+   "match": "If you get a gout"
+  },
+  {
+   "step": "1.4.19",
+   "match": "Alternatively you can enchant a"
+  },
+  {
+   "step": "1.4.19",
+   "match": "Using your dwarven stouts make"
+  },
+  {
+   "step": "1.4.19",
+   "match": "Having bars in there speeds"
+  },
+  {
+   "step": "1.4.20",
+   "match": "If you went for the"
+  },
+  {
+   "step": "1.4.20",
+   "match": "You should have some spare"
+  },
+  {
+   "step": "1.4.20",
+   "match": "The potions will be useful"
+  },
+  {
+   "step": "1.4.20",
+   "match": "You will buy water-filled vials"
+  },
+  {
+   "step": "1.4.22",
+   "match": "If you collect(ed) one limpwurt"
+  },
+  {
+   "step": "1.4.24",
+   "match": "You can safespot them on"
+  },
+  {
+   "step": "1.4.24",
+   "match": "Prioritise using the steel knives"
+  },
+  {
+   "step": "1.4.25",
+   "match": "It’s probably smart to finish"
+  },
+  {
+   "step": "1.4.25",
+   "match": "After this step, the game"
+  },
+  {
+   "step": "1.4.25",
+   "match": ":)"
+  },
+  {
+   "step": "1.4.25",
+   "match": "There are no significant requirement"
+  },
+  {
+   "step": "1.4.25",
+   "match": "Instead of killing green dragons,"
+  },
+  {
+   "step": "1.4.25",
+   "match": "They are way tankier and"
+  },
+  {
+   "step": "1.4.25",
+   "match": "Taverley Dungeon is not viable"
+  },
+  {
+   "step": "1.4.25",
+   "match": "Varlamore mining: mining calcified rocks"
+  },
+  {
+   "step": "1.4.25",
+   "match": "The downside is that this"
+  },
+  {
+   "step": "1.4.27",
+   "match": "This also completes a diary"
+  },
+  {
+   "step": "1.4.27",
+   "match": "If you are not yet"
+  },
+  {
+   "step": "1.4.27",
+   "match": "The east guard lure method"
+  },
+  {
+   "step": "1.4.27",
+   "match": "The correct (new) method works"
+  },
+  {
+   "step": "1.4.28",
+   "match": "From here on out it"
+  },
+  {
+   "step": "1.4.29",
+   "match": "This should give you the"
+  },
+  {
+   "step": "1.4.29",
+   "match": "Level 62 is perfect for"
+  },
+  {
+   "step": "1.4.29",
+   "match": "This level may be enough"
+  },
+  {
+   "step": "1.4.29",
+   "match": "Maintain farming contracts as much"
+  },
+  {
+   "step": "1.4.29",
+   "match": "This step contains a lot"
+  },
+  {
+   "step": "1.4.29",
+   "match": "While your farming is level"
+  },
+  {
+   "step": "1.4.29",
+   "match": "Farming contracts begin here."
+  },
+  {
+   "step": "1.4.29",
+   "match": "The fastest and most efficient"
+  },
+  {
+   "step": "1.4.29",
+   "match": "Amateur herb runs begin here"
+  },
+  {
+   "step": "1.4.29",
+   "match": "Right now that is just"
+  },
+  {
+   "step": "1.4.29",
+   "match": "Make sure to farm as"
+  },
+  {
+   "step": "1.4.29",
+   "match": "22 limpwurt roots (one is"
+  },
+  {
+   "step": "1.4.29",
+   "match": "Another is for the Varrock"
+  },
+  {
+   "step": "1.4.29",
+   "match": "Grow at least 20 nightshade"
+  },
+  {
+   "step": "1.4.29",
+   "match": "You won’t need this for"
+  },
+  {
+   "step": "1.4.29",
+   "match": "Note: until you get to"
+  },
+  {
+   "step": "1.4.29",
+   "match": "It is recommended to postpone"
+  },
+  {
+   "step": "1.4.29",
+   "match": "This means, for example, only"
+  },
+  {
+   "step": "1.4.29",
+   "match": "Based on our estimates you"
+  },
+  {
+   "step": "1.4.29",
+   "match": "Even if you aren’t ready"
+  },
+  {
+   "step": "1.4.29",
+   "match": "If you are asked to"
+  },
+  {
+   "step": "1.4.29",
+   "match": "The loot scales with your"
+  },
+  {
+   "step": "1.4.29",
+   "match": "https://twitter.com/JagexAsh/status/1400868684474765314"
+  },
+  {
+   "step": "1.4.29",
+   "match": "If you want a bit"
+  },
+  {
+   "step": "1.4.29",
+   "match": "You should typically have a"
+  },
+  {
+   "step": "1.4.29",
+   "match": "It is best to teleport"
+  },
+  {
+   "step": "1.4.29",
+   "match": "Even if you just finished"
+  },
+  {
+   "step": "1.4.29",
+   "match": "The best method to do"
+  },
+  {
+   "step": "1.4.29",
+   "match": "Also you can left click"
+  },
+  {
+   "step": "1.4.29",
+   "match": "This may use energy potions"
+  },
+  {
+   "step": "1.4.29",
+   "match": "As an alternative there is"
+  },
+  {
+   "step": "1.4.29",
+   "match": "You can find a complete"
+  },
+  {
+   "step": "1.4.29",
+   "match": "It is more accurate and"
+  },
+  {
+   "step": "1.4.29",
+   "match": "Please use this to plan"
+  },
+  {
+   "step": "1.4.29",
+   "match": "This guide also has videos"
+  },
+  {
+   "step": "1.4.31",
+   "match": "You should be level 42"
+  },
+  {
+   "step": "1.4.31",
+   "match": "Note: there is a bug"
+  },
+  {
+   "step": "1.4.31",
+   "match": "If you can’t stand hunter"
+  },
+  {
+   "step": "1.4.31",
+   "match": "Dessous is harmless if you"
+  },
+  {
+   "step": "1.4.31",
+   "match": "Kamil is a tough fight"
+  },
+  {
+   "step": "1.4.32",
+   "match": "Low level earth orbs shows"
+  },
+  {
+   "step": "1.4.33",
+   "match": "From this point on you"
+  },
+  {
+   "step": "1.4.33",
+   "match": "This costs ~33 tabs, 7"
+  },
+  {
+   "step": "1.4.33",
+   "match": "If you (somehow?) aren’t 60"
+  },
+  {
+   "step": "1.4.33",
+   "match": "Throughout this method you will"
+  },
+  {
+   "step": "1.4.33",
+   "match": "Never collect the feather unless"
+  },
+  {
+   "step": "1.4.33",
+   "match": "Note: do NOT purchase an"
+  },
+  {
+   "step": "1.4.34",
+   "match": "Whiteberry from contracts should be"
+  },
+  {
+   "step": "2.1.1",
+   "match": "This brings the cash stack"
+  },
+  {
+   "step": "2.1.3",
+   "match": "Method: https://www.youtube.com/watch?v=GFH6-oJrJ0o should be ~1200"
+  },
+  {
+   "step": "2.1.3",
+   "match": "Don’t wait for the servant"
+  },
+  {
+   "step": "2.1.3",
+   "match": "If you started below level"
+  },
+  {
+   "step": "2.1.4",
+   "match": "Note that you have to"
+  },
+  {
+   "step": "2.1.4",
+   "match": "After this step it is"
+  },
+  {
+   "step": "2.1.4",
+   "match": "This is the best farming"
+  },
+  {
+   "step": "2.1.7",
+   "match": "At this point you only"
+  },
+  {
+   "step": "2.1.7",
+   "match": "If you want to finish"
+  },
+  {
+   "step": "2.1.7",
+   "match": "We smith grapples naturally later"
+  },
+  {
+   "step": "2.1.9",
+   "match": "Making the tablets by manually"
+  },
+  {
+   "step": "2.1.9",
+   "match": "From now on you have"
+  },
+  {
+   "step": "2.1.9",
+   "match": "If you ever run out"
+  },
+  {
+   "step": "2.1.11",
+   "match": "As per Ch1St51, you need"
+  },
+  {
+   "step": "2.1.13",
+   "match": "It’s worth considering getting a"
+  },
+  {
+   "step": "2.1.13",
+   "match": "This will double/triple the number"
+  },
+  {
+   "step": "2.1.13",
+   "match": "Buying tuna and lower tier"
+  },
+  {
+   "step": "2.1.16",
+   "match": "Note: this requires 78 thieving."
+  },
+  {
+   "step": "2.1.18",
+   "match": "Feel free to get the"
+  },
+  {
+   "step": "2.1.18",
+   "match": "You can do Enakhra’s Lament"
+  },
+  {
+   "step": "2.1.18",
+   "match": "This is faster and also"
+  },
+  {
+   "step": "2.1.18",
+   "match": "You need to carry some"
+  },
+  {
+   "step": "2.1.18",
+   "match": "Previously there was a gravestone"
+  },
+  {
+   "step": "2.1.18",
+   "match": "This gets you well past"
+  },
+  {
+   "step": "2.1.18",
+   "match": "Now that you are level"
+  },
+  {
+   "step": "2.1.18",
+   "match": "One option to find one"
+  },
+  {
+   "step": "2.1.18",
+   "match": "20220129_09-16-40CrandorTilesSeeingBothFallenStars.pngon Crandor is such a"
+  },
+  {
+   "step": "2.1.18",
+   "match": "Alternatively, use https://osrsportal.com/shooting-stars-tracker to find"
+  },
+  {
+   "step": "2.1.18",
+   "match": "The celestial ring is worth"
+  },
+  {
+   "step": "2.1.18",
+   "match": "You can 1.5t or 2t"
+  },
+  {
+   "step": "2.1.21",
+   "match": "If you have this level"
+  },
+  {
+   "step": "2.1.21",
+   "match": "Doing a few for fun/casual"
+  },
+  {
+   "step": "2.1.21",
+   "match": "You will only need up"
+  },
+  {
+   "step": "2.1.23",
+   "match": "in Varrock."
+  },
+  {
+   "step": "2.1.24",
+   "match": "(this involves random transportation, good"
+  },
+  {
+   "step": "2.1.33",
+   "match": "This uses a significant amount"
+  },
+  {
+   "step": "2.1.33",
+   "match": "If you decide to go"
+  },
+  {
+   "step": "2.1.33",
+   "match": "These mithril grapples are needed"
+  },
+  {
+   "step": "2.1.33",
+   "match": "Just keep in mind that"
+  },
+  {
+   "step": "2.1.33",
+   "match": "Alternatively you can make several"
+  },
+  {
+   "step": "2.1.33",
+   "match": "If you make these here"
+  },
+  {
+   "step": "2.1.34",
+   "match": "Whenever sailing you get some"
+  },
+  {
+   "step": "2.1.34",
+   "match": "You need the sail trimming"
+  },
+  {
+   "step": "2.1.34",
+   "match": "Best is to pick up"
+  },
+  {
+   "step": "2.1.34",
+   "match": "You can multiskill alch or"
+  },
+  {
+   "step": "2.1.37",
+   "match": "Note: for the current duck"
+  },
+  {
+   "step": "2.1.37",
+   "match": "You can therefore combine this"
+  },
+  {
+   "step": "2.1.38",
+   "match": "The starting point is near"
+  },
+  {
+   "step": "2.1.40",
+   "match": "This completes the charting for"
+  },
+  {
+   "step": "2.1.40",
+   "match": "This step technically unlocks coral"
+  },
+  {
+   "step": "2.1.40",
+   "match": "Once you have that farming"
+  },
+  {
+   "step": "2.1.41",
+   "match": "Your attack should be at"
+  },
+  {
+   "step": "2.1.42",
+   "match": "Using ranging is generally recommended"
+  },
+  {
+   "step": "2.1.42",
+   "match": "For all other roles wear"
+  },
+  {
+   "step": "2.1.43",
+   "match": "The easiest way to get"
+  },
+  {
+   "step": "2.1.43",
+   "match": "This works as follows:"
+  },
+  {
+   "step": "2.1.43",
+   "match": "You pray mage when entering"
+  },
+  {
+   "step": "2.1.43",
+   "match": "You're now on the east"
+  },
+  {
+   "step": "2.1.43",
+   "match": "The tome, cape and helm"
+  },
+  {
+   "step": "2.1.43",
+   "match": "If you run out of"
+  },
+  {
+   "step": "2.1.43",
+   "match": "If you go significantly dry"
+  },
+  {
+   "step": "2.1.43",
+   "match": "Alternatively you can start barbarian"
+  },
+  {
+   "step": "2.1.43",
+   "match": "After this step the guide"
+  },
+  {
+   "step": "2.1.43",
+   "match": "If you have less than"
+  },
+  {
+   "step": "2.1.44",
+   "match": "The PVP Arena method involves"
+  },
+  {
+   "step": "2.1.44",
+   "match": "You can use smoke burst"
+  },
+  {
+   "step": "2.1.44",
+   "match": "NOTE: it is difficult for"
+  },
+  {
+   "step": "2.2.1",
+   "match": "You can get to the"
+  },
+  {
+   "step": "2.2.1",
+   "match": "This is faster than the"
+  },
+  {
+   "step": "2.2.1",
+   "match": "Example setup here - the"
+  },
+  {
+   "step": "2.2.1",
+   "match": "If you decide not to,"
+  },
+  {
+   "step": "2.2.1",
+   "match": "For an explanation on the"
+  },
+  {
+   "step": "2.2.1",
+   "match": "Warning: this document is several"
+  },
+  {
+   "step": "2.2.1",
+   "match": "Maintain cats, contracts and (hardwood"
+  },
+  {
+   "step": "2.2.1",
+   "match": "If you run out of/low"
+  },
+  {
+   "step": "2.2.1",
+   "match": "If you prefer to do"
+  },
+  {
+   "step": "2.2.1",
+   "match": "The levels are not needed"
+  },
+  {
+   "step": "2.2.12",
+   "match": "At your convenience, make the"
+  },
+  {
+   "step": "2.2.18",
+   "match": "You will be stuck there"
+  },
+  {
+   "step": "2.2.23",
+   "match": "MLM for coal and gem"
+  },
+  {
+   "step": "2.2.23",
+   "match": "If you think the coal"
+  },
+  {
+   "step": "2.2.23",
+   "match": "This option will mean you"
+  },
+  {
+   "step": "2.2.23",
+   "match": "There is a tick manipulation"
+  },
+  {
+   "step": "2.2.23",
+   "match": "You can find a short"
+  },
+  {
+   "step": "2.2.23",
+   "match": "The method works as follows:"
+  },
+  {
+   "step": "2.2.23",
+   "match": "The method, explained below in"
+  },
+  {
+   "step": "2.2.23",
+   "match": "Note that ‘click’ here means"
+  },
+  {
+   "step": "2.2.23",
+   "match": "OSRSMLMMotherlodeMineSpot.pngshows a recommended location (in"
+  },
+  {
+   "step": "2.2.23",
+   "match": "Alternatively you can pick a"
+  },
+  {
+   "step": "2.2.24",
+   "match": "Good herb runs start here."
+  },
+  {
+   "step": "2.2.24",
+   "match": "The minimum amount is for"
+  },
+  {
+   "step": "2.2.24",
+   "match": "This requires 750 Te, 900"
+  },
+  {
+   "step": "2.2.24",
+   "match": "You can make the teleports"
+  },
+  {
+   "step": "2.2.24",
+   "match": "Including these, the total requirement"
+  },
+  {
+   "step": "2.2.24",
+   "match": "Optional: you can make more"
+  },
+  {
+   "step": "2.2.24",
+   "match": "Most likely you will need"
+  },
+  {
+   "step": "2.2.24",
+   "match": "It is up to you"
+  },
+  {
+   "step": "2.2.25",
+   "match": "You can get to the"
+  },
+  {
+   "step": "2.2.25",
+   "match": "This is faster than the"
+  },
+  {
+   "step": "2.2.25",
+   "match": "Example setup here - the"
+  },
+  {
+   "step": "2.2.25",
+   "match": "If you decide not to,"
+  },
+  {
+   "step": "2.2.25",
+   "match": "For an explanation on the"
+  },
+  {
+   "step": "2.2.25",
+   "match": "Warning: this document is several"
+  },
+  {
+   "step": "2.2.25",
+   "match": "Maintain hourlies (contracts, hardwood and"
+  },
+  {
+   "step": "2.2.25",
+   "match": "You can stop growing cats"
+  },
+  {
+   "step": "2.2.27",
+   "match": "Your attack and defence should"
+  },
+  {
+   "step": "2.2.27",
+   "match": "After this train defence as"
+  },
+  {
+   "step": "2.2.27",
+   "match": "Cheese potatoes are a reasonable"
+  },
+  {
+   "step": "2.2.27",
+   "match": "You may mix and match."
+  },
+  {
+   "step": "2.2.27",
+   "match": "Below are some general resources,"
+  },
+  {
+   "step": "2.2.27",
+   "match": "For a guide on NMZ,"
+  },
+  {
+   "step": "2.2.27",
+   "match": "New meta for AFKing with"
+  },
+  {
+   "step": "2.2.27",
+   "match": ": r/2007scape."
+  },
+  {
+   "step": "2.2.27",
+   "match": "Briefly, there are four main"
+  },
+  {
+   "step": "2.2.27",
+   "match": "20 minute afk, medium xp,"
+  },
+  {
+   "step": "2.2.27",
+   "match": "~8 minute afk (after that"
+  },
+  {
+   "step": "2.2.27",
+   "match": "~8 minute afk, medium xp,"
+  },
+  {
+   "step": "2.2.27",
+   "match": "Active (‘points’) nmz: only disable"
+  },
+  {
+   "step": "2.2.27",
+   "match": "When annoying bosses pop up,"
+  },
+  {
+   "step": "2.2.27",
+   "match": "Not afk, high xp, very"
+  },
+  {
+   "step": "2.2.27",
+   "match": "Disable Desert Treasure (and, if"
+  },
+  {
+   "step": "2.2.27",
+   "match": "From here on you have"
+  },
+  {
+   "step": "2.2.28",
+   "match": "It is recommended to complete"
+  },
+  {
+   "step": "2.2.29",
+   "match": "Along the way kill one"
+  },
+  {
+   "step": "2.2.29",
+   "match": "The standard setup (with or"
+  },
+  {
+   "step": "2.2.29",
+   "match": "If so, use that instead)"
+  },
+  {
+   "step": "2.2.29",
+   "match": "The best strategy for completing"
+  },
+  {
+   "step": "2.2.29",
+   "match": "This will let you continue"
+  },
+  {
+   "step": "2.2.29",
+   "match": "The minigame is safe so"
+  },
+  {
+   "step": "2.2.29",
+   "match": "The best way to cash"
+  },
+  {
+   "step": "2.2.29",
+   "match": "This way you do not"
+  },
+  {
+   "step": "2.2.29",
+   "match": "Gravestone Prayer Training (minimal risk)"
+  },
+  {
+   "step": "2.2.29",
+   "match": "HCIM: you can opt to"
+  },
+  {
+   "step": "2.2.29",
+   "match": "Note that this scales with"
+  },
+  {
+   "step": "2.2.30",
+   "match": "If you have spare red"
+  },
+  {
+   "step": "2.2.31",
+   "match": "Skills/quests met?:"
+  },
+  {
+   "step": "2.2.32",
+   "match": "You should be level 51"
+  },
+  {
+   "step": "2.2.32",
+   "match": "During At First Light kill"
+  },
+  {
+   "step": "2.2.32",
+   "match": "At the end of the"
+  },
+  {
+   "step": "2.2.32",
+   "match": "If you haven’t done Scrambled!"
+  },
+  {
+   "step": "2.2.32",
+   "match": "yet, do it now."
+  },
+  {
+   "step": "2.2.32",
+   "match": "We will continue lamping slayer"
+  },
+  {
+   "step": "2.2.32",
+   "match": "You may choose to lamp"
+  },
+  {
+   "step": "2.2.32",
+   "match": "There is more than enough"
+  },
+  {
+   "step": "2.2.33",
+   "match": "You can set Jim to"
+  },
+  {
+   "step": "2.2.33",
+   "match": "You can collect the ocean"
+  },
+  {
+   "step": "2.2.33",
+   "match": "This is a good opportunity"
+  },
+  {
+   "step": "2.2.33",
+   "match": "Important note: grow pilar coral"
+  },
+  {
+   "step": "2.2.33",
+   "match": "You CAN boost to unlock"
+  },
+  {
+   "step": "2.2.33",
+   "match": "Coral farming starts here."
+  },
+  {
+   "step": "2.2.33",
+   "match": "This is a worthwhile activity,"
+  },
+  {
+   "step": "2.2.33",
+   "match": "From here on include coral"
+  },
+  {
+   "step": "2.2.33",
+   "match": "Paying for protection is not"
+  },
+  {
+   "step": "2.2.33",
+   "match": "You can visit the location"
+  },
+  {
+   "step": "2.2.33",
+   "match": "The first time you are"
+  },
+  {
+   "step": "2.2.33",
+   "match": "The yield is much better"
+  },
+  {
+   "step": "2.2.33",
+   "match": "At higher sailing level it"
+  },
+  {
+   "step": "2.2.34",
+   "match": "You will probably need someone"
+  },
+  {
+   "step": "2.2.34",
+   "match": "Osrs 1 Def Pure Chinning"
+  },
+  {
+   "step": "2.2.34",
+   "match": "The best location is shown"
+  },
+  {
+   "step": "2.2.34",
+   "match": "It will take quite a"
+  },
+  {
+   "step": "2.2.34",
+   "match": "But if you feel confident"
+  },
+  {
+   "step": "2.2.35",
+   "match": "Hybrid ore uim smelt (Hybrid"
+  },
+  {
+   "step": "2.2.35",
+   "match": "If you did less barbarian"
+  },
+  {
+   "step": "2.2.37",
+   "match": "This step contains the Hallowed"
+  },
+  {
+   "step": "2.2.37",
+   "match": "Four paths for sepulchre explains"
+  },
+  {
+   "step": "2.2.37",
+   "match": "Below ‘option 1’ is assumed,"
+  },
+  {
+   "step": "2.2.37",
+   "match": "You will be doing floor"
+  },
+  {
+   "step": "2.2.37",
+   "match": "You can boost for floor"
+  },
+  {
+   "step": "2.2.37",
+   "match": "By default the guide assumes"
+  },
+  {
+   "step": "2.2.37",
+   "match": "Along the way you want"
+  },
+  {
+   "step": "2.2.37",
+   "match": "The following coffins are recommended:"
+  },
+  {
+   "step": "2.2.37",
+   "match": "Floor 4 has a bridge"
+  },
+  {
+   "step": "2.2.37",
+   "match": "With a Hallowed hammer you"
+  },
+  {
+   "step": "2.2.37",
+   "match": "You will be using oak"
+  },
+  {
+   "step": "2.2.37",
+   "match": "Floor 4 has an enchantment"
+  },
+  {
+   "step": "2.2.37",
+   "match": "This is efficient to loot"
+  },
+  {
+   "step": "2.2.37",
+   "match": "With a Hallowed focus (costs"
+  },
+  {
+   "step": "2.2.37",
+   "match": "Without one the fail rate"
+  },
+  {
+   "step": "2.2.37",
+   "match": "It is recommended to use"
+  },
+  {
+   "step": "2.2.37",
+   "match": "The XP gained for each"
+  },
+  {
+   "step": "2.2.37",
+   "match": "The enchant works identically to"
+  },
+  {
+   "step": "2.2.37",
+   "match": "On floor 3 each side"
+  },
+  {
+   "step": "2.2.37",
+   "match": "You may choose to loot"
+  },
+  {
+   "step": "2.2.37",
+   "match": "If you collect the Hallowed"
+  },
+  {
+   "step": "2.2.37",
+   "match": "Floors 1-2 are not worth"
+  },
+  {
+   "step": "2.2.37",
+   "match": "20240224_F2_Grapple_West.pngfor floor 2 and see"
+  },
+  {
+   "step": "2.2.37",
+   "match": "If you are using mahogany"
+  },
+  {
+   "step": "2.2.37",
+   "match": "Alternatively this is required if"
+  },
+  {
+   "step": "2.2.37",
+   "match": "Based on the above, the"
+  },
+  {
+   "step": "2.2.37",
+   "match": "If you have banked vampyre"
+  },
+  {
+   "step": "2.2.37",
+   "match": "It is not efficient to"
+  },
+  {
+   "step": "2.2.37",
+   "match": "You may always buy a"
+  },
+  {
+   "step": "2.2.37",
+   "match": "You will be doing Fletchpalchre"
+  },
+  {
+   "step": "2.2.37",
+   "match": "Maintain hourlies."
+  },
+  {
+   "step": "2.2.37",
+   "match": "It is also possible to"
+  },
+  {
+   "step": "2.2.37",
+   "match": "Most of the time is"
+  },
+  {
+   "step": "2.2.37",
+   "match": "If you want a change"
+  },
+  {
+   "step": "2.2.37",
+   "match": "There is also a high"
+  },
+  {
+   "step": "2.2.37",
+   "match": "You can do this grind"
+  },
+  {
+   "step": "2.2.37",
+   "match": "Example setup here."
+  },
+  {
+   "step": "2.2.37",
+   "match": "You can use crab’s updated"
+  },
+  {
+   "step": "2.2.37",
+   "match": "A few notes:"
+  },
+  {
+   "step": "2.2.37",
+   "match": "This calculator only works for"
+  },
+  {
+   "step": "2.2.37",
+   "match": "If you wish to build"
+  },
+  {
+   "step": "2.2.37",
+   "match": "The sheet is default set"
+  },
+  {
+   "step": "2.2.37",
+   "match": "To fix this go into"
+  },
+  {
+   "step": "2.2.37",
+   "match": "There is no way to"
+  },
+  {
+   "step": "2.2.37",
+   "match": "You have to manually toy"
+  },
+  {
+   "step": "2.2.38",
+   "match": "This step is split in"
+  },
+  {
+   "step": "2.2.38",
+   "match": "It is recommended to do both,"
+  },
+  {
+   "step": "2.2.38",
+   "match": "The rates in the video"
+  },
+  {
+   "step": "2.2.38",
+   "match": "Optional but recommended: Make 5700"
+  },
+  {
+   "step": "2.2.38",
+   "match": "It is recommended to do them"
+  },
+  {
+   "step": "2.2.39",
+   "match": "Note: if you are not"
+  },
+  {
+   "step": "2.2.39",
+   "match": "That being said, 98 agility"
+  },
+  {
+   "step": "2.2.39",
+   "match": "This step contains a huge"
+  },
+  {
+   "step": "2.2.39",
+   "match": "After level 84 agility you"
+  },
+  {
+   "step": "2.2.39",
+   "match": "It is optional but recommended"
+  },
+  {
+   "step": "2.2.39",
+   "match": "As before, you can boost"
+  },
+  {
+   "step": "2.2.39",
+   "match": "The following coffins are recommended:"
+  },
+  {
+   "step": "2.2.39",
+   "match": "Floor 5 always has an"
+  },
+  {
+   "step": "2.2.39",
+   "match": "Every single one of these"
+  },
+  {
+   "step": "2.2.39",
+   "match": "Floors 3-4 do not change"
+  },
+  {
+   "step": "2.2.39",
+   "match": "The enchant on f3 is"
+  },
+  {
+   "step": "2.2.39",
+   "match": "If you are using mahogany"
+  },
+  {
+   "step": "2.2.39",
+   "match": "You will be doing Fletchpalchre"
+  },
+  {
+   "step": "2.2.39",
+   "match": "Maintain hourlies."
+  },
+  {
+   "step": "2.2.39",
+   "match": "It is also possible to"
+  },
+  {
+   "step": "2.2.39",
+   "match": "Most of the time is"
+  },
+  {
+   "step": "2.2.39",
+   "match": "Once you have a little"
+  },
+  {
+   "step": "2.2.39",
+   "match": "From here on visit at"
+  },
+  {
+   "step": "2.2.39",
+   "match": "As your cash stack grows"
+  },
+  {
+   "step": "2.2.39",
+   "match": "The recommended way to make"
+  },
+  {
+   "step": "2.2.39",
+   "match": "This consumes (super) energy potions"
+  },
+  {
+   "step": "2.2.39",
+   "match": "Alternatively, you can use the"
+  },
+  {
+   "step": "2.2.39",
+   "match": "We recommend buying the initial"
+  },
+  {
+   "step": "2.2.39",
+   "match": "Doing this for levels 84-98"
+  },
+  {
+   "step": "2.2.39",
+   "match": "If you want a change"
+  },
+  {
+   "step": "2.2.39",
+   "match": "There is also a high"
+  },
+  {
+   "step": "2.2.39",
+   "match": "You can do this grind"
+  },
+  {
+   "step": "2.2.39",
+   "match": "Example setup here."
+  },
+  {
+   "step": "2.2.39",
+   "match": "You can use crab’s updated"
+  },
+  {
+   "step": "2.2.39",
+   "match": "A few notes:"
+  },
+  {
+   "step": "2.2.39",
+   "match": "This calculator only works for"
+  },
+  {
+   "step": "2.2.39",
+   "match": "If you wish to build"
+  },
+  {
+   "step": "2.2.39",
+   "match": "The sheet is default set"
+  },
+  {
+   "step": "2.2.39",
+   "match": "To fix this go into"
+  },
+  {
+   "step": "2.2.39",
+   "match": "There is no way to"
+  },
+  {
+   "step": "2.2.39",
+   "match": "You have to manually toy"
+  },
+  {
+   "step": "2.2.39",
+   "match": "The floor 4 brazier, 20240224_F4_Ash_Coffin.png,"
+  },
+  {
+   "step": "2.2.39",
+   "match": "If you already have some"
+  },
+  {
+   "step": "2.3.1",
+   "match": "At your own convenience make"
+  },
+  {
+   "step": "2.3.1",
+   "match": "Remember that the goal is"
+  },
+  {
+   "step": "2.3.1",
+   "match": "The total item requirements for"
+  },
+  {
+   "step": "2.3.1",
+   "match": "You may need to convert"
+  },
+  {
+   "step": "2.3.1",
+   "match": "See OSRSRecklessLadHowDoesFoodWorkV2.pngfor information on how"
+  },
+  {
+   "step": "2.3.1",
+   "match": "Without the barrel, feel free"
+  },
+  {
+   "step": "2.3.2",
+   "match": "The staff is necessary for"
+  },
+  {
+   "step": "2.3.2",
+   "match": "After this you can high"
+  },
+  {
+   "step": "2.3.5",
+   "match": "Optional but not recommended: if"
+  },
+  {
+   "step": "2.3.9",
+   "match": "There is a crate with"
+  },
+  {
+   "step": "2.3.13",
+   "match": "Items needed:"
+  },
+  {
+   "step": "2.3.14",
+   "match": "This third method is recommended)."
+  },
+  {
+   "step": "2.3.14",
+   "match": "You have all but one"
+  },
+  {
+   "step": "2.3.14",
+   "match": "Furthermore you need the randomly"
+  },
+  {
+   "step": "2.3.14",
+   "match": "You may also want a"
+  },
+  {
+   "step": "2.3.14",
+   "match": "Rock cake and ds2 orb"
+  },
+  {
+   "step": "2.3.14",
+   "match": "However, activating them is negated"
+  },
+  {
+   "step": "2.3.14",
+   "match": "This means you can use"
+  },
+  {
+   "step": "3.1.1",
+   "match": "You will have to make"
+  },
+  {
+   "step": "3.1.1",
+   "match": "It is recommended to collect"
+  },
+  {
+   "step": "3.1.4",
+   "match": "Using magic imbue, your binding"
+  },
+  {
+   "step": "3.1.4",
+   "match": "The Arkan blade is now"
+  },
+  {
+   "step": "3.1.4",
+   "match": "It is stronger than the"
+  },
+  {
+   "step": "3.1.4",
+   "match": "The Arkan blade is also"
+  },
+  {
+   "step": "3.1.5",
+   "match": "An example setup (except for"
+  },
+  {
+   "step": "3.1.5",
+   "match": "The recommended spot is cave-horrors.png(northwest"
+  },
+  {
+   "step": "3.1.6",
+   "match": "You are likely already level"
+  },
+  {
+   "step": "3.1.6",
+   "match": "World hop to find a"
+  },
+  {
+   "step": "3.1.6",
+   "match": "The mummy resets every now"
+  },
+  {
+   "step": "3.1.6",
+   "match": "If you haven’t already, it"
+  },
+  {
+   "step": "3.1.6",
+   "match": "You can use a gravestone"
+  },
+  {
+   "step": "3.1.6",
+   "match": "If you want to get"
+  },
+  {
+   "step": "3.1.7",
+   "match": "Your target stats are 78"
+  },
+  {
+   "step": "3.1.7",
+   "match": "The goal is to get"
+  },
+  {
+   "step": "3.1.7",
+   "match": "From that point on focus"
+  },
+  {
+   "step": "3.1.7",
+   "match": "At level 75 Attack make"
+  },
+  {
+   "step": "3.1.7",
+   "match": "Generally you only use accurate/aggressive/shared"
+  },
+  {
+   "step": "3.1.7",
+   "match": "At level 90 magic you"
+  },
+  {
+   "step": "3.1.7",
+   "match": "When your sceptre is at"
+  },
+  {
+   "step": "3.1.7",
+   "match": "Turoths drop the Necklace of"
+  },
+  {
+   "step": "3.1.7",
+   "match": "If you get this necklace,"
+  },
+  {
+   "step": "3.1.7",
+   "match": "This also requires killing the"
+  },
+  {
+   "step": "3.1.7",
+   "match": "One of the more efficient"
+  },
+  {
+   "step": "3.1.7",
+   "match": "20240131CombatAchievementPointReworkCA shows a list of"
+  },
+  {
+   "step": "3.1.7",
+   "match": "CA's during Chapter 3 step"
+  },
+  {
+   "step": "3.1.8",
+   "match": "You can optionally get the"
+  },
+  {
+   "step": "3.1.10",
+   "match": "You should be at 80+"
+  },
+  {
+   "step": "3.1.10",
+   "match": "If you want to catch"
+  },
+  {
+   "step": "3.1.10",
+   "match": "Example setup for throwing chins:"
+  },
+  {
+   "step": "3.1.10",
+   "match": "The rune pouch has runes"
+  },
+  {
+   "step": "3.1.10",
+   "match": "You may want to take"
+  },
+  {
+   "step": "3.1.10",
+   "match": "Example setup for Zulrah diary"
+  },
+  {
+   "step": "3.1.10",
+   "match": "https://streamable.com/l64fsw example kill."
+  },
+  {
+   "step": "3.1.10",
+   "match": "If you want to go"
+  },
+  {
+   "step": "3.1.10",
+   "match": "This will make CG more"
+  },
+  {
+   "step": "3.1.10",
+   "match": "If you do not want"
+  },
+  {
+   "step": "3.1.10",
+   "match": "The nightmare zone has super"
+  },
+  {
+   "step": "3.1.10",
+   "match": "The recommended afk range NMZ"
+  },
+  {
+   "step": "3.1.10",
+   "match": "Some other guides will recommend"
+  },
+  {
+   "step": "3.1.10",
+   "match": "Bitterkoekje’s DPS Calculator has a"
+  },
+  {
+   "step": "3.1.10",
+   "match": "Generally the recommended list of"
+  },
+  {
+   "step": "3.1.10",
+   "match": "Optional and not recommended: you"
+  },
+  {
+   "step": "3.1.10",
+   "match": "This allows you to reduce"
+  },
+  {
+   "step": "3.1.10",
+   "match": "Alternatively, you can knock out"
+  },
+  {
+   "step": "3.1.11",
+   "match": "The following steps 11-15 are"
+  },
+  {
+   "step": "3.1.11",
+   "match": "Maintain hourlies as usual."
+  },
+  {
+   "step": "3.1.11",
+   "match": "You should be level 93"
+  },
+  {
+   "step": "3.1.11",
+   "match": "On average, this will also"
+  },
+  {
+   "step": "3.1.11",
+   "match": "4,540 crystal shards (it costs"
+  },
+  {
+   "step": "3.1.11",
+   "match": "If you get 6 armour"
+  },
+  {
+   "step": "3.1.11",
+   "match": "The Corrupted Gauntlet is only"
+  },
+  {
+   "step": "3.1.11",
+   "match": "During the Hunllef fight focus"
+  },
+  {
+   "step": "3.1.11",
+   "match": "In general you want to"
+  },
+  {
+   "step": "3.1.11",
+   "match": "This gives you maximum flexibility"
+  },
+  {
+   "step": "3.1.11",
+   "match": "Not through them."
+  },
+  {
+   "step": "3.1.11",
+   "match": "Not a cute zigzag."
+  },
+  {
+   "step": "3.1.11",
+   "match": "Away from them."
+  },
+  {
+   "step": "3.1.11",
+   "match": "If you position well you"
+  },
+  {
+   "step": "3.1.11",
+   "match": "Side Demiboss CG Prep shows"
+  },
+  {
+   "step": "3.1.11",
+   "match": "More advanced strategies are explained"
+  },
+  {
+   "step": "3.1.11",
+   "match": "There are also older (pre-update)"
+  },
+  {
+   "step": "3.1.11",
+   "match": "How to Farm the Corrupted"
+  },
+  {
+   "step": "3.1.11",
+   "match": "It is recommended to immediately"
+  },
+  {
+   "step": "3.1.11",
+   "match": "Important note: the food advice"
+  },
+  {
+   "step": "3.1.11",
+   "match": "It is highly recommended to safe"
+  },
+  {
+   "step": "3.1.11",
+   "match": "See also OSRSRecklessLadHowDoesFoodWorkV2.png."
+  },
+  {
+   "step": "3.1.13",
+   "match": "The fastest method is using"
+  },
+  {
+   "step": "3.1.13",
+   "match": "If you have (or plan"
+  },
+  {
+   "step": "3.1.13",
+   "match": "Optional but recommended (see next"
+  },
+  {
+   "step": "3.1.13",
+   "match": "Note that your salvaging hooks"
+  },
+  {
+   "step": "3.1.14",
+   "match": "Then the Western Ocean, continuing"
+  },
+  {
+   "step": "3.1.14",
+   "match": "Western Ocean, part 1.png."
+  },
+  {
+   "step": "3.1.14",
+   "match": "Warning: the crates in the"
+  },
+  {
+   "step": "3.1.14",
+   "match": "The bottle of portal nexus"
+  },
+  {
+   "step": "3.1.14",
+   "match": "Sunset Ocean.png It is possible"
+  },
+  {
+   "step": "3.1.14",
+   "match": "Then more Western Ocean, starting"
+  },
+  {
+   "step": "3.1.14",
+   "match": "The bottle of sea shandy"
+  },
+  {
+   "step": "3.1.14",
+   "match": "Western Ocean, part 3.png."
+  },
+  {
+   "step": "3.1.14",
+   "match": "Watch out, the bottle of"
+  },
+  {
+   "step": "3.1.14",
+   "match": "Western Ocean, part 4.png."
+  },
+  {
+   "step": "3.2.1",
+   "match": "Note: there are many strategies"
+  },
+  {
+   "step": "3.2.1",
+   "match": "Some suggestions include:"
+  },
+  {
+   "step": "3.2.1",
+   "match": "You can find an example"
+  },
+  {
+   "step": "3.2.1",
+   "match": "If you have divine ranged"
+  },
+  {
+   "step": "3.2.2",
+   "match": "This requires a charged amulet of glory."
+  },
+  {
+   "step": "3.2.2",
+   "match": "With multiskill cutting the gems"
+  },
+  {
+   "step": "3.2.2",
+   "match": "This requires a charged amulet of glory!"
+  },
+  {
+   "step": "3.2.2",
+   "match": "If you make one here"
+  },
+  {
+   "step": "3.2.2",
+   "match": "You may skip this step"
+  },
+  {
+   "step": "3.2.2",
+   "match": "In total this takes 520"
+  },
+  {
+   "step": "3.2.2",
+   "match": "If you previously bought bwans"
+  },
+  {
+   "step": "3.2.3",
+   "match": "Guardians of the Rift - multiskilling"
+  },
+  {
+   "step": "3.2.3",
+   "match": "The best way to multiskill"
+  },
+  {
+   "step": "3.2.3",
+   "match": "The point and xp rate"
+  },
+  {
+   "step": "3.2.3",
+   "match": "If you are out of/low"
+  },
+  {
+   "step": "3.2.3",
+   "match": "An important strategy to increase"
+  },
+  {
+   "step": "3.2.3",
+   "match": "You can combine this with"
+  },
+  {
+   "step": "3.2.5",
+   "match": "The best use for the"
+  },
+  {
+   "step": "3.2.6",
+   "match": "This is a challenging quest,"
+  },
+  {
+   "step": "3.2.6",
+   "match": "Optional: also include ruby bracelets."
+  },
+  {
+   "step": "3.2.6",
+   "match": "Optional: you can also train"
+  },
+  {
+   "step": "3.2.6",
+   "match": "This takes approximately 29.9k gold"
+  },
+  {
+   "step": "3.2.6",
+   "match": "You can boost for the"
+  },
+  {
+   "step": "3.2.6",
+   "match": "Optional but recommended: force spawn"
+  },
+  {
+   "step": "3.2.6",
+   "match": "Using super energy potions is"
+  },
+  {
+   "step": "3.2.7",
+   "match": "Note that bounty tasks are"
+  },
+  {
+   "step": "3.2.7",
+   "match": "Also all creatures drop two"
+  },
+  {
+   "step": "3.2.7",
+   "match": "This does not impact xp/hr."
+  },
+  {
+   "step": "3.2.7",
+   "match": "See Bounty tasks - OSRS"
+  },
+  {
+   "step": "3.2.7",
+   "match": "If you did ship combat"
+  },
+  {
+   "step": "3.2.7",
+   "match": "Bounty tasks."
+  },
+  {
+   "step": "3.2.7",
+   "match": "Currently the main method of"
+  },
+  {
+   "step": "3.2.7",
+   "match": "If you have access to"
+  },
+  {
+   "step": "3.2.7",
+   "match": "You want two tasks (two"
+  },
+  {
+   "step": "3.2.7",
+   "match": "One of the two is"
+  },
+  {
+   "step": "3.2.7",
+   "match": "Stingray - 16 ray barbs"
+  },
+  {
+   "step": "3.2.7",
+   "match": "Fin tasks are guaranteed at"
+  },
+  {
+   "step": "3.2.7",
+   "match": "Albatross - 5 (or 10)"
+  },
+  {
+   "step": "3.2.7",
+   "match": "Watch out, these require repair"
+  },
+  {
+   "step": "3.2.7",
+   "match": "Beak tasks are guaranteed at"
+  },
+  {
+   "step": "3.2.7",
+   "match": "Narwhal - 1 narwhal horn"
+  },
+  {
+   "step": "3.2.7",
+   "match": "The bottled storm and some"
+  },
+  {
+   "step": "3.2.7",
+   "match": "These are currently extremely promising"
+  },
+  {
+   "step": "3.2.7",
+   "match": "You can get the bottle"
+  },
+  {
+   "step": "3.2.7",
+   "match": "This bottle will teleport you"
+  },
+  {
+   "step": "3.2.7",
+   "match": "The crystal extractor(s) will give"
+  },
+  {
+   "step": "3.2.7",
+   "match": "They are always worth using"
+  },
+  {
+   "step": "3.2.7",
+   "match": "With 78 slayer you gain"
+  },
+  {
+   "step": "3.2.7",
+   "match": "Both have interesting sailing locations"
+  },
+  {
+   "step": "3.2.7",
+   "match": "At this point you are"
+  },
+  {
+   "step": "3.2.7",
+   "match": "If you want the Sailor’s"
+  },
+  {
+   "step": "3.2.7",
+   "match": "You can store the hooks"
+  },
+  {
+   "step": "3.2.7",
+   "match": "This island is notable for"
+  },
+  {
+   "step": "3.2.7",
+   "match": "You can take the NPC"
+  },
+  {
+   "step": "3.2.7",
+   "match": "This lets you smelt up"
+  },
+  {
+   "step": "3.2.7",
+   "match": "It is currently unclear whether"
+  },
+  {
+   "step": "3.2.8",
+   "match": "If you plan on getting"
+  },
+  {
+   "step": "3.2.8",
+   "match": "Alternatively you may wish to"
+  },
+  {
+   "step": "3.2.9",
+   "match": "Older sources: Force spawning marks"
+  },
+  {
+   "step": "3.2.9",
+   "match": "However, we have since learned"
+  },
+  {
+   "step": "3.2.9",
+   "match": "The method is stunningly simple:"
+  },
+  {
+   "step": "3.2.9",
+   "match": "Every 3 to 9.5 minutes"
+  },
+  {
+   "step": "3.2.9",
+   "match": "A mark of grace will"
+  },
+  {
+   "step": "3.2.9",
+   "match": "If no mark spawned on"
+  },
+  {
+   "step": "3.2.9",
+   "match": "Using this strategy you get"
+  },
+  {
+   "step": "3.2.11",
+   "match": "Super glassmake all the sand"
+  },
+  {
+   "step": "3.2.11",
+   "match": "If you aren’t 91 thieving"
+  },
+  {
+   "step": "3.2.12",
+   "match": "Optional but recommended: now that"
+  },
+  {
+   "step": "3.2.12",
+   "match": "It is macroefficient to complete"
+  },
+  {
+   "step": "3.2.12",
+   "match": "It is meta to sell"
+  },
+  {
+   "step": "3.2.12",
+   "match": "You can multiskill barbarian mixes"
+  },
+  {
+   "step": "3.2.13",
+   "match": "Compared to last time the"
+  },
+  {
+   "step": "3.2.13",
+   "match": "You no longer need to"
+  },
+  {
+   "step": "3.2.13",
+   "match": "There is/was a bug where"
+  },
+  {
+   "step": "3.2.13",
+   "match": "If you're level 91 or"
+  },
+  {
+   "step": "3.2.13",
+   "match": "The most important trick to"
+  },
+  {
+   "step": "3.2.13",
+   "match": "This also means you'll run"
+  },
+  {
+   "step": "3.2.14",
+   "match": "This takes approximately 10.5k mahogany"
   }
  ]
 }

@@ -67,6 +67,15 @@ public class QuestGuidesTest
         assertTrue(step(env).contains("put the skull back"));
     }
 
+    /** Guards against extracting the noted or bank-placeholder id instead of the real item. */
+    @Test
+    public void itemsUseTheirRealIds()
+    {
+        FakeEnv env = new FakeEnv();
+        env.varps.put(RESTLESS_GHOST_VARP, 2);
+        assertEquals(552, guides.current("THE_RESTLESS_GHOST", env).items.get(0).id);
+    }
+
     @Test
     public void unknownQuestHasNoStep()
     {

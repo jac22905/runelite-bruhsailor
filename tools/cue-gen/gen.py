@@ -137,7 +137,7 @@ def item_of(phrase,step):
         if s in cur: return cur[s]+(q,expl)
     for s in singular(p):
         if s in allcur: return allcur[s]+(q,expl)
-    if re.fullmatch(r"(?:the )?(?:bedroom|dining room|study|menagerie|workshop|kitchen|chapel|garden|parlour|costume room|portal chamber|throne room|dungeon|quest hall|skill hall|run|rune|runes|scroll|book|note|letter|page|cog|bar|gem|ring|map|quest|items?|food|boat|portal|egg|staff|lamp|xp|seeds?|herbs?|report|message|cart|carpet|potion|kitten|cat|rock|diary|clue|cape|bones?|teleports?)",norm(p)) and s not in cur: return None
+    if re.fullmatch(r"(?:the )?(?:legs|body|chest|bedroom|dining room|study|menagerie|workshop|kitchen|chapel|garden|parlour|costume room|portal chamber|throne room|dungeon|quest hall|skill hall|run|rune|runes|scroll|book|note|letter|page|cog|bar|gem|ring|map|quest|items?|food|boat|portal|egg|staff|lamp|xp|seeds?|herbs?|report|message|cart|carpet|potion|kitten|cat|rock|diary|clue|cape|bones?|teleports?)",norm(p)) and s not in cur: return None
     for s in singular(p):
         if s in item_ids and len({i for i,_ in item_ids[s]})==1: i=item_ids[s][0][0]; return (i,cap(s)[:1].upper()+s[1:],q,expl)
     return None
@@ -253,7 +253,26 @@ def dlg(s):
         if d.strip() and d not in out: out.append(d)
     return out
 qsteps=defaultdict(list)
-begun=set()
+begun=set(); notes=[]
+ACT|=set("recruit sail dock chart superglass imbue identify have score assign cash tan accept sip repeat follow superheat carry wait log tele camp eat hang knife-log slap required recommended stop postpone kharedst's keep".split())
+SUBJ=re.compile(r"^(?:\(?note|tl;dr|eat your food|you |you'|this |it |it's |there |these |those |that |the |we |they |he |some |most |none |all of |each |every |in actuality|for example|for reference|remember that|just |a |an |https?:|:|\(|levels? |warning|maintain |as (?:per|an|many)|about |on average|at (?:this|least|level)|in (?:general|particular|my)|previously|generally|from (?:now|here|this)|if you want|see )",re.I)
+CL=re.compile(r"(?:^|[,;:.] |\bthen |\band |\bor )(?:then |and |also |to )?([A-Za-z']+)")
+def is_note(t):
+    """True only when the line clearly gives no instruction."""
+    if re.match(r'[a-z]|\d[\d,.k]* |\d{6,}',t) or len(re.findall(r'[A-Za-z]{3,}',t))<1 or re.match(r'\S+\.(?:png|txt)',t): return not re.search(r'\band (?:continue|do|start|complete|run|kill)\b',t)
+    w=IMP.match(t)
+    if w and w.group(1).lower() in ACT and not SUBJ.match(t): return False
+    did=any(m.group(1).lower() in ACT and m.group(1).lower() not in('have','use','required','recommended','light','show','home','house','games','fishing','ring','castle','draynor','salve','search','make','fight','boost') for m in CL.finditer(t))
+    if re.match(r"(?:if|when|whenever|once|after|before|while|along|during|on|with|using|as you|for the next|next|now|optional\w*|alternatively|required|recommended)\b",t,re.I): return not did
+    if SUBJ.match(t): return not re.search(r"\b(?:make sure|now (?:go|do|run|bank|grab|buy)|do it now|don't forget)\b",t,re.I) or bool(re.match(r"(?:note|tl;dr)",t,re.I))
+    return not did
+# read by hand: these look like notes but tell the player to do something
+FORCE={('1.3.5',1),('1.3.21',6),('1.4.2',3),('1.4.2',5),('1.4.25',3),('1.4.29',13),('2.1.1',6),('2.1.6',5),('2.1.18',5),('2.1.26',1),('2.1.26',7),('2.1.35',7),('2.1.36',2),('2.2.5',6),('2.2.11',2),('2.2.18',2),('2.2.27',21),('2.2.32',23),('2.2.33',4),('2.2.38',7),('2.3.14',7),('3.1.1',0),('3.1.7',27),('3.1.14',6),('3.2.2',11),('3.2.7',13),('3.2.12',4)}
+def note_at(k,i,t): return (k,sent[k][i]['i']) not in FORCE and is_note(t)
+def skip(k,i,ss,why):
+    m=uniq(k,i,ss)
+    if m: notes.append({'step':k,'match':m})
+    stats[why]+=1
 for k,ss in sent.items():
     multi=len(ss)>1; nbul=[x for x in ss if x['i']>=0]
     ctx=[]                                       # quests mentioned so far in the step, newest first
@@ -267,7 +286,7 @@ for k,ss in sent.items():
             ctx.insert(0,q)
         if x['i']<0 and multi: stats['nobox']+=1; continue
         if any(m in norm(x['t']) for m in handm[k]): stats['hand']+=1; begun|={q for _,_,q in qs}; continue
-        if re.match(r"TL;DR|Eat your food|From now",t): stats['note']+=1; continue
+        if re.match(r"TL;DR|Eat your food",t): skip(k,i,ss,'note'); continue
         opt=bool(OPT.match(full)); w=IMP.match(t)
         act=w and w.group(1).lower() in ACT
         ev=[]
@@ -331,9 +350,9 @@ for k,ss in sent.items():
         for z1,z2 in zip(ev,ev[1:]):
             if z1[1]=='npc' and z1[2]=='talk' and z2[1]=='quest' and z2[2] in('start','complete') and re.search(r"^[^,;.]{0,40}?\bto (?:re)?(?:start|begin|complete|finish)\b[^,;.]{0,12}$",t[z1[0]+len(z1[3])-2:z2[0]],re.I): merged[z2[0]]=z1[3]; merged[z1[0]]=None
         drop={k_ for k_,v_ in merged.items() if v_ is None}
-        if not act and not (ev and not NOTE.match(t)): stats['note']+=1; continue
-        if NOTE.match(t) and not act and not ev: stats['note']+=1; continue
-        if re.match(r"^(?:note|you |if |this |it |there |the |these |do not|don't )",t,re.I) and not any(e[1] in('quest','npc') for e in ev): stats['note']+=1; continue
+        if note_at(k,i,t) and not (ev and not NOTE.match(t)): skip(k,i,ss,'note'); continue
+        if note_at(k,i,t) and not ev: skip(k,i,ss,'note'); continue
+        if note_at(k,i,t) and re.match(r"^(?:note|you |if |this |it |there |the |these |do not|don't )",t,re.I) and not any(e[1] in('quest','npc') for e in ev): skip(k,i,ss,'note'); continue
         m=uniq(k,i,ss)
         if not m: stats['nomatch']+=1; missing.append((k,i,t)); continue
         stages=[]; soft_t=[];soft_a=None;soft_i=[]
@@ -486,7 +505,7 @@ for q,L in prog.items():
         else: hi=v
 print('stop points kept',sum(1 for L in prog.values() for c,_ in L if c.get('conditions')),'dropped',dropped)
 cues=sorted(hand+out,key=lambda c:([int(z) for z in c['step'].split('.')]))
-json.dump({'cues':cues},open(W+'cues_out.json','w'),ensure_ascii=False,indent=1)
+json.dump({'cues':cues,'notes':notes},open(W+'cues_out.json','w'),ensure_ascii=False,indent=1)
 print(dict(stats),len(cues)); print('nomatch',missing[:10])
 print('steps with cues',len({c['step'] for c in cues}),'missing',[k for k in sent if k not in {c['step'] for c in cues}])
 

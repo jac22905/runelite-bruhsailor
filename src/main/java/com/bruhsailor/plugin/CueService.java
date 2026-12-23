@@ -139,6 +139,7 @@ public class CueService
     private final Set<String> talkedTo = ConcurrentHashMap.newKeySet();
     /** Stages the player marked done with the hotkey since the step started. */
     private final Set<Cue> stagesMarkedDone = ConcurrentHashMap.newKeySet();
+    private final Map<String, Cue> plainCues = new ConcurrentHashMap<>();
 
     // Marker bookkeeping (client thread only).
     private String mapKey;
@@ -240,7 +241,7 @@ public class CueService
         {
             List<Cue> list = cues.cuesFor(cur);
             Step step = repo.findById(cur).orElse(null);
-            if (step != null && !list.isEmpty())
+            if (step != null)
             {
                 for (SentenceIndex.Sentence s : SentenceIndex.of(step))
                 {
@@ -249,6 +250,11 @@ public class CueService
                     for (Cue c : list)
                     {
                         if (SentenceIndex.matches(s, c.match)) stages.add(c);
+                    }
+                    // Never pass over a line just because it has no cue: show its text until it is ticked.
+                    if (stages.isEmpty() && s.bulletIdx >= 0 && !cues.isNote(cur, s))
+                    {
+                        stages.add(plainCue(cur + "#" + s.bulletIdx, s.text));
                     }
                     if (!stages.isEmpty())
                     {
@@ -271,6 +277,17 @@ public class CueService
                 }
             });
         }
+    }
+
+    /** Text-only cue for a line without one; the same object each time, as stages are tracked by identity. */
+    private Cue plainCue(String key, String text)
+    {
+        return plainCues.computeIfAbsent(key, k ->
+        {
+            Cue c = new Cue();
+            c.text = text;
+            return c;
+        });
     }
 
     /** True when the last cued sentence of the step has just been ticked, so the step is finished. */

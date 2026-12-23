@@ -2,7 +2,8 @@ import re,json,os,glob
 from collections import defaultdict
 W=os.environ.get('CUEGEN_WORK','work')+'/'; QH=os.environ['QUEST_HELPER']+'/src/main/java/com/questhelper/'
 def ids(f):
-    t=open(W+f,encoding='utf-8').read(); out={}
+    # stop before the nested Cert/Placeholder classes: they reuse the same names for noted/placeholder ids
+    t=re.split(r'\n\s+public static final class (?:Cert|Placeholder)\b',open(W+f,encoding='utf-8').read())[0]; out={}
     for m in re.finditer(r'/\*\*\n\s*\* (.*?)\n\s*\*/\s*\n\s*public static final int (\w+) = (\d+);|public static final int (\w+) = (\d+);',t):
         if m.group(2): out[m.group(2)]=(int(m.group(3)),m.group(1).strip())
         else: out[m.group(4)]=(int(m.group(5)),None)

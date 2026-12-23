@@ -92,3 +92,8 @@ show, and the player presses the hotkey when they reach the point the guide desc
 The hotkey marks the current *part* of a sentence as done; the sentence ticks when no part is left.
 
 Not carried over: puzzle solvers, and conditions based on dialogue text, chat messages or interfaces.
+
+## Nothing is skipped silently
+
+`"notes"` in cues.json lists the lines known to be tips. Any other unticked line without a cue is shown as plain text
+and waits for the hotkey, so a step is only finished once every instruction in it has been ticked.

@@ -25,6 +25,8 @@ public final class CueRepository
 
     private final List<Cue> all;
     private final Map<StepId, List<Cue>> byStep;
+    /** Sentences known to be tips rather than instructions; only "step" and "match" are set. */
+    private final Map<StepId, List<Cue>> notes = new HashMap<>();
 
     private CueRepository(List<Cue> all, Map<StepId, List<Cue>> byStep)
     {
@@ -60,7 +62,17 @@ public final class CueRepository
                     }
                 }
             }
-            return fromCues(cues);
+            CueRepository repo = fromCues(cues);
+            JsonArray notes = root.getAsJsonArray("notes");
+            if (notes != null)
+            {
+                for (JsonElement e : notes)
+                {
+                    Cue n = gson.fromJson(e, Cue.class);
+                    repo.notes.computeIfAbsent(StepId.parse(n.step), k -> new ArrayList<>()).add(n);
+                }
+            }
+            return repo;
         }
         catch (Exception e)
         {
@@ -97,6 +109,16 @@ public final class CueRepository
     public List<Cue> all()
     {
         return all;
+    }
+
+    /** True when the sentence is a known tip that asks nothing of the player. */
+    boolean isNote(StepId id, SentenceIndex.Sentence sentence)
+    {
+        for (Cue n : notes.getOrDefault(id, Collections.emptyList()))
+        {
+            if (SentenceIndex.matches(sentence, n.match)) return true;
+        }
+        return false;
     }
 
     public List<Cue> cuesFor(StepId id)

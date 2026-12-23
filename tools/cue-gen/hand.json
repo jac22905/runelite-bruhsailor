@@ -603,6 +603,48 @@
     }
    ],
    "verified": false
+  },
+  {
+   "step": "1.1.4",
+   "match": "head south and grab two nettles",
+   "text": "Pick two nettles (wear your leather gloves), fletching arrow shafts as you walk.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Nettles"
+    }
+   ],
+   "items": [
+    {
+     "id": 4241,
+     "name": "Nettles",
+     "qty": 2
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.4",
+   "match": "head south and grab two nettles",
+   "text": "Pull the lever in Edgeville. It leads to level 51 Wilderness, where players can attack you. Pull again for Ardougne, again for the diary, and again to end up back in Ardougne.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Lever"
+    }
+   ],
+   "area": {
+    "x": 3090,
+    "y": 3475,
+    "plane": 0,
+    "radius": 5
+   },
+   "verified": false
   }
  ]
 }

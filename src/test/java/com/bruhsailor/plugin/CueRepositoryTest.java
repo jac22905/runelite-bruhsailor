@@ -193,6 +193,23 @@ public class CueRepositoryTest
         }
     }
 
+    /** An instruction listed as a note would be skipped without the player ever seeing it. */
+    @Test
+    public void noSentenceIsBothCueAndNote()
+    {
+        for (Cue c : cues.all())
+        {
+            Step step = guide.findById(c.stepId).orElse(null);
+            for (SentenceIndex.Sentence s : SentenceIndex.of(step))
+            {
+                if (SentenceIndex.matches(s, c.match))
+                {
+                    assertFalse("cue is also a note in " + c.step + ": " + c.match, cues.isNote(c.stepId, s));
+                }
+            }
+        }
+    }
+
     @Test
     public void cuesForUnknownStepIsEmpty()
     {
