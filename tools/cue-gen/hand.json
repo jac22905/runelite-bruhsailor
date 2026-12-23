@@ -530,6 +530,79 @@
     }
    ],
    "verified": false
+  },
+  {
+   "step": "1.1.4",
+   "match": "Grab 7 iron bars northwest",
+   "text": "Grab 7 iron bars from the spawn northwest of Ferox Enclave, among the trees by the bears (level 18 Wilderness, players can attack you). One spawns at a time, so hop worlds.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Iron bar",
+     "id": 2351
+    }
+   ],
+   "items": [
+    {
+     "id": 2351,
+     "name": "Iron bar",
+     "qty": 7
+    }
+   ],
+   "area": {
+    "x": 3109,
+    "y": 3660,
+    "plane": 0,
+    "radius": 8
+   },
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.4",
+   "match": "Grab 7 iron bars northwest",
+   "text": "Take the portal to Soul Wars, in the northeast of Ferox Enclave.",
+   "area": {
+    "x": 2209,
+    "y": 2855,
+    "plane": 0,
+    "radius": 60
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.4",
+   "match": "Optional: only grab 2 iron",
+   "text": "Optional: only grab 2 iron bars here and get the rest on Aldarin later.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Iron bar",
+     "id": 2351
+    }
+   ],
+   "items": [
+    {
+     "id": 2351,
+     "name": "Iron bar",
+     "qty": 2
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
   }
  ]
 }

@@ -653,6 +653,79 @@
   },
   {
    "step": "1.1.4",
+   "match": "Grab 7 iron bars northwest",
+   "text": "Grab 7 iron bars from the spawn northwest of Ferox Enclave, among the trees by the bears (level 18 Wilderness, players can attack you). One spawns at a time, so hop worlds.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Iron bar",
+     "id": 2351
+    }
+   ],
+   "items": [
+    {
+     "id": 2351,
+     "name": "Iron bar",
+     "qty": 7
+    }
+   ],
+   "area": {
+    "x": 3109,
+    "y": 3660,
+    "plane": 0,
+    "radius": 8
+   },
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.4",
+   "match": "Grab 7 iron bars northwest",
+   "text": "Take the portal to Soul Wars, in the northeast of Ferox Enclave.",
+   "area": {
+    "x": 2209,
+    "y": 2855,
+    "plane": 0,
+    "radius": 60
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.4",
+   "match": "Optional: only grab 2 iron",
+   "text": "Optional: only grab 2 iron bars here and get the rest on Aldarin later.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Iron bar",
+     "id": 2351
+    }
+   ],
+   "items": [
+    {
+     "id": 2351,
+     "name": "Iron bar",
+     "qty": 2
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.4",
    "match": "Use the clan wars minigame",
    "text": "Use the clan wars minigame teleport to go to Ferox' enclave, restore your run energy if you wish (clan portal or northwest) and deposit all your items.",
    "area": {
@@ -661,33 +734,6 @@
     "plane": 0,
     "radius": 10
    },
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.4",
-   "match": "Grab 7 iron bars northwest",
-   "text": "Grab 7 iron bars northwest of the enclave (hop six times) and take the portal to Soul Wars (northeast inside Ferox cave).",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.4",
-   "match": "Optional: only grab 2 iron",
-   "text": "Optional: only grab 2 iron bars and get the rest on Aldarin later.",
-   "area": {
-    "x": 1422,
-    "y": 2966,
-    "plane": 0,
-    "radius": 10
-   },
-   "items": [
-    {
-     "id": 2351,
-     "name": "Iron bar",
-     "qty": 2
-    }
-   ],
    "verified": false,
    "generated": true
   },
@@ -830,6 +876,13 @@
      "id": 1773,
      "name": "Purple dye",
      "qty": 2
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Purple dye",
+     "id": 1773
     }
    ],
    "conditions": [
@@ -1843,6 +1896,13 @@
      "qty": 7
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Onion",
+     "id": 1957
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -2032,6 +2092,13 @@
      "qty": 3
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Garlic",
+     "id": 1550
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -2044,6 +2111,13 @@
    "step": "1.1.11",
    "match": "Read the notice board to",
    "text": "Read the notice board to start a Porcine of Interest, talk to Morgan to start Vampyre Slayer and take three garlic.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Garlic",
+     "id": 1550
+    }
+   ],
    "items": [
     {
      "id": 1550,
@@ -2316,6 +2390,18 @@
      "qty": 2
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Plank",
+     "id": 960
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Egg",
+     "id": 1944
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -2379,6 +2465,13 @@
      "name": "Bucket of milk"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Bucket of milk",
+     "id": 1927
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -2396,6 +2489,11 @@
      "type": "NPC",
      "name": "Sarah",
      "id": 501
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Bucket of milk",
+     "id": 1927
     }
    ],
    "area": {
@@ -2659,6 +2757,13 @@
      "name": "Doogle leaves"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Doogle leaves",
+     "id": 1573
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -2671,12 +2776,13 @@
    "step": "1.1.12",
    "match": "Start Gertrude's cat, pick up",
    "text": "Start Gertrude's cat, pick up some doogle leaves, go to Varrock square.",
-   "area": {
-    "x": 3213,
-    "y": 3424,
-    "plane": 0,
-    "radius": 10
-   },
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Doogle leaves",
+     "id": 1573
+    }
+   ],
    "items": [
     {
      "id": 1573,
@@ -2889,6 +2995,13 @@
      "name": "Pie dish"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Pie dish",
+     "id": 2313
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -2937,6 +3050,13 @@
      "name": "Key"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Key",
+     "id": 275
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -2953,6 +3073,13 @@
     {
      "id": 8794,
      "name": "Saw"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Saw",
+     "id": 8794
     }
    ],
    "conditions": [
@@ -3000,6 +3127,23 @@
    "step": "1.1.12",
    "match": "Talk to Aris Maye (formerly",
    "text": "Talk to Aris Maye (formerly Gypsy Aris) to start Demon Slayer, Romeo to start Romeo and Juliet, Shilop and Wilough to progress Gertrude's Cat, Noah to start and complete Children of the Sun, Sir Prysin downstairs to progress Demon Slayer (and again), Captain Rovin to progress Demon Slayer, Reldo to progress The Knight's Sword and start Shield of Arrav (then check the book and speak with Reldo again), grab the pie dish in the kitchen, fill your bucket with water and use the bucket of water on the drain outside the kitchen to flush the Demon Slayer key, speak with King Roald to start Priest in Peril, head east down the manhole and collect the key, go back out and north to the estate agent and collect a saw, start Daddy's Home.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Pie dish",
+     "id": 2313
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Key",
+     "id": 275
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Saw",
+     "id": 8794
+    }
+   ],
    "items": [
     {
      "id": 2313,
@@ -3155,6 +3299,13 @@
      "name": "Waxwood log"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Waxwood log",
+     "id": 24938
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -3263,6 +3414,13 @@
     {
      "id": 759,
      "name": "Weapon store key"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Weapon store key",
+     "id": 759
     }
    ],
    "conditions": [
@@ -4326,6 +4484,13 @@
    "step": "1.1.17",
    "match": "While visiting Jennifer, buy shears",
    "text": "While visiting Jennifer, buy shears from her shop, then visit the Shayzien Styles directly west of her general store, buy a chef's hat, grab an orange dye and a black wizard's hat (spawn in the building), and do a lap of the Shayzien agility course for the diary.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Orange dye",
+     "id": 1769
+    }
+   ],
    "items": [
     {
      "id": 1735,
@@ -4773,12 +4938,13 @@
    "step": "1.2.3",
    "match": "Run to Piscarilius, grab wind",
    "text": "Run to Piscarilius, grab wind strike runes and your stew, start The Queen of Thieves and continue the quest until you are asked to search Councillor Hughes' home (browse the Warrens General Store in between for the diary).",
-   "area": {
-    "x": 1802,
-    "y": 3748,
-    "plane": 0,
-    "radius": 10
-   },
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Stew",
+     "id": 2003
+    }
+   ],
    "items": [
     {
      "id": 2003,
@@ -4974,9 +5140,19 @@
    "text": "Collect the weapon store key from your Shield of Arrav partner and kill the Weaponsmaster to grab two Phoenix crossbows for Shield of Arrav (this fight may be tough, use magic and bread or cakes), take them to Katrine and collect the half of the Shield of Arrav.",
    "targets": [
     {
+     "type": "GROUND_ITEM",
+     "name": "Weapon store key",
+     "id": 759
+    },
+    {
      "type": "NPC",
      "name": "Weaponsmaster",
      "id": 14137
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Phoenix crossbow",
+     "id": 767
     },
     {
      "type": "NPC",
@@ -5192,6 +5368,13 @@
      "name": "Portrait"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Portrait",
+     "id": 666
+    }
+   ],
    "area": {
     "x": 2965,
     "y": 3381,
@@ -5243,6 +5426,13 @@
    "step": "1.2.4",
    "match": "Break your Falador tab, collect",
    "text": "Break your Falador tab, collect the portrait for The Knight's Sword, speak with Sir Renitee for the diary, turn the soda ash and sand into molten glass.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Portrait",
+     "id": 666
+    }
+   ],
    "items": [
     {
      "id": 666,
@@ -6523,6 +6713,18 @@
      "qty": 10
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Bucket of wax",
+     "id": 30
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Flax",
+     "id": 1779
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -6561,6 +6763,18 @@
    "step": "1.2.8",
    "match": "Grab insect repellant, collect two",
    "text": "Grab insect repellant, collect two buckets of wax and ten flax (five for the diary, but we need ten) and speak with Sherlock (diary).",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Bucket of wax",
+     "id": 30
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Flax",
+     "id": 1779
+    }
+   ],
    "items": [
     {
      "id": 30,
@@ -6586,6 +6800,13 @@
      "name": "Boots of lightness"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Boots of lightness",
+     "id": 88
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -6598,6 +6819,13 @@
    "step": "1.2.8",
    "match": "Enter the Temple of Ikov",
    "text": "Enter the Temple of Ikov and grab some Boots of Lightness, then leave again.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Boots of lightness",
+     "id": 88
+    }
+   ],
    "items": [
     {
      "id": 88,
@@ -6657,12 +6885,13 @@
    "step": "1.2.8",
    "match": "Run to Seers, grab the",
    "text": "Run to Seers, grab the fishing pass and other items for Fishing Contest from the bank.",
-   "area": {
-    "x": 2726,
-    "y": 3485,
-    "plane": 0,
-    "radius": 10
-   },
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Fishing pass",
+     "id": 27
+    }
+   ],
    "items": [
     {
      "id": 27,
@@ -7244,6 +7473,13 @@
      "name": "Glarial's pebble"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Glarial's pebble",
+     "id": 294
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -7388,6 +7624,13 @@
    "step": "1.2.12",
    "match": "Collect two swamp toads and",
    "text": "Collect two swamp toads and take off their legs.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Swamp toad",
+     "id": 2150
+    }
+   ],
    "items": [
     {
      "id": 2150,
@@ -7562,6 +7805,11 @@
    "match": "Collect the costume needle and",
    "text": "Collect the costume needle and pickpocket Constantinius for a key, open the fancy chest in the Villa Lucens wine cellar, and search the south-west fountain outside the villa to acquire an icon.",
    "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Costume needle",
+     "id": 29920
+    },
     {
      "type": "NPC",
      "name": "Constantinius",
@@ -7848,6 +8096,13 @@
      "name": "Knife"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Knife",
+     "id": 946
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -7860,6 +8115,13 @@
    "step": "1.3.1",
    "match": "Grab a knife and go",
    "text": "Grab a knife and go to the Mage Arena.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Knife",
+     "id": 946
+    }
+   ],
    "items": [
     {
      "id": 946,
@@ -8043,6 +8305,18 @@
    "step": "1.3.3",
    "match": "Grab desert clothes, Varrock teleport",
    "text": "Grab desert clothes, Varrock teleport runes, a small fishing net, coins, some (3-5 cakes, drop excess later) food and the barcrawl card from the bank.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Small fishing net",
+     "id": 303
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Barcrawl card",
+     "id": 455
+    }
+   ],
    "items": [
     {
      "id": 303,
@@ -8070,6 +8344,13 @@
      "name": "Seaweed"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Seaweed",
+     "id": 401
+    }
+   ],
    "area": {
     "x": 2758,
     "y": 3178,
@@ -8088,12 +8369,13 @@
    "step": "1.3.3",
    "match": "Charter a ship to Brimhaven,",
    "text": "Charter a ship to Brimhaven, visit Dead Man's Chest for the barcrawl, run south and pick up a seaweed and drop it 5 times (west of Jiminua's shop) for the diary, keep it for later.",
-   "area": {
-    "x": 2758,
-    "y": 3178,
-    "plane": 0,
-    "radius": 10
-   },
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Seaweed",
+     "id": 401
+    }
+   ],
    "items": [
     {
      "id": 401,
@@ -8167,6 +8449,28 @@
      "name": "Rogue's purse"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Snake weed",
+     "id": 1526
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Ardrigal",
+     "id": 1528
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Volencia moss",
+     "id": 1532
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Rogue's purse",
+     "id": 1534
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -8223,6 +8527,13 @@
      "id": 4620,
      "name": "Black mushroom",
      "qty": 2
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Black mushroom",
+     "id": 4620
     }
    ],
    "conditions": [
@@ -8878,6 +9189,18 @@
      "name": "Earth rune"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Chisel",
+     "id": 1755
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Earth rune",
+     "id": 557
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -9387,6 +9710,16 @@
      "id": 9263
     },
     {
+     "type": "GROUND_ITEM",
+     "name": "Golden fleece",
+     "id": 3693
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Half a rock",
+     "id": 4487
+    },
+    {
      "type": "NPC",
      "name": "Thurgo",
      "id": 4733
@@ -9586,6 +9919,13 @@
      "name": "Phoenix feather"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Phoenix feather",
+     "id": 4621
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -9647,6 +9987,11 @@
     {
      "type": "NPC",
      "name": "Eagle"
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Phoenix feather",
+     "id": 4621
     }
    ],
    "items": [
@@ -9676,6 +10021,13 @@
      "qty": 2
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Rock cake",
+     "id": 2379
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -9688,6 +10040,13 @@
    "step": "1.3.13",
    "match": "Teleport to your POH (bank",
    "text": "Teleport to your POH (bank in between, for example with Ferox minigame teleport or games necklace, if you don't have enough inv space/don't have all the items on you), collect the white pear for Mountain Daughter, teleport again, enter the dwarven tunnel under White Wolf Mountain, collect two rock cakes from An old dwarf (Rohak, make sure you complete the dialogue or you'll have to get new asgoldian ales).",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Rock cake",
+     "id": 2379
+    }
+   ],
    "items": [
     {
      "id": 2379,
@@ -9716,6 +10075,13 @@
      "name": "Slop of compromise"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Slop of compromise",
+     "id": 7511
+    }
+   ],
    "area": {
     "x": 1862,
     "y": 5351,
@@ -9739,6 +10105,11 @@
      "type": "NPC",
      "name": "Doric",
      "id": 3893
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Slop of compromise",
+     "id": 7511
     }
    ],
    "area": {
@@ -10096,6 +10467,13 @@
      "name": "Kelda seed"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Kelda seed",
+     "id": 6112
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -10109,6 +10487,11 @@
    "match": "Take the train cart to",
    "text": "Take the train cart to the pub under the White Wolf Mountain and get (the second) kelda seed from Khorvak.",
    "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Kelda seed",
+     "id": 6112
+    },
     {
      "type": "NPC",
      "name": "White wolf"
@@ -11297,6 +11680,13 @@
      "qty": 20
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Mahogany logs",
+     "id": 6332
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -11378,6 +11768,13 @@
      "name": "Knife"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Knife",
+     "id": 946
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -11390,12 +11787,13 @@
    "step": "1.3.24",
    "match": "Grab a knife, charter a",
    "text": "Grab a knife, charter a ship to Musa Point, visit the Karamja Spirits Bar for the barcrawl.",
-   "area": {
-    "x": 2939,
-    "y": 3154,
-    "plane": 0,
-    "radius": 10
-   },
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Knife",
+     "id": 946
+    }
+   ],
    "items": [
     {
      "id": 946,
@@ -11479,6 +11877,13 @@
      "name": "Banana"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Banana",
+     "id": 1963
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -11491,6 +11896,13 @@
    "step": "1.3.24",
    "match": "Optional: grab a banana from",
    "text": "Optional: grab a banana from the bank before going to Musa Point, buy a karamjan rum, slice the banana and use the slices on the rum.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Banana",
+     "id": 1963
+    }
+   ],
    "items": [
     {
      "id": 1963,
@@ -11700,6 +12112,13 @@
      "name": "Pet rock"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Pet rock",
+     "id": 3695
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -11717,6 +12136,13 @@
      "id": 231,
      "name": "Snape grass",
      "qty": 5
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Snape grass",
+     "id": 231
     }
    ],
    "area": {
@@ -11737,6 +12163,18 @@
    "step": "1.3.25",
    "match": "Browse Yrsa’s Shoe Store for",
    "text": "Browse Yrsa's Shoe Store for the diary, steal from the fish stall, collect a pet rock, take the boat to Waterbirth Island and collect 5 snape grass for the diary (can pick up and re-drop one, but collect at least 2).",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Pet rock",
+     "id": 3695
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Snape grass",
+     "id": 231
+    }
+   ],
    "items": [
     {
      "id": 3695,
@@ -12015,6 +12453,13 @@
      "qty": 25
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Swamp tar",
+     "id": 1939
+    }
+   ],
    "area": {
     "x": 3222,
     "y": 3218,
@@ -12033,12 +12478,13 @@
    "step": "1.3.27",
    "match": "Enter the Lumbridge Swamp, collect",
    "text": "Enter the Lumbridge Swamp, collect 25 swamp tar for quests.",
-   "area": {
-    "x": 3222,
-    "y": 3218,
-    "plane": 0,
-    "radius": 10
-   },
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Swamp tar",
+     "id": 1939
+    }
+   ],
    "items": [
     {
      "id": 1939,
@@ -12288,6 +12734,13 @@
      "name": "Feather"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Feather",
+     "id": 314
+    }
+   ],
    "area": {
     "x": 2757,
     "y": 3477,
@@ -12361,6 +12814,13 @@
      "qty": 2
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Cadava berries",
+     "id": 753
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -12373,6 +12833,13 @@
    "step": "1.3.30",
    "match": "Grab two cadava berries and",
    "text": "Grab two cadava berries and mine an iron ore in the southeast Varrock mine for the diary.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Cadava berries",
+     "id": 753
+    }
+   ],
    "items": [
     {
      "id": 753,
@@ -12861,6 +13328,13 @@
      "name": "Botanical pie"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Botanical pie",
+     "id": 19662
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -12873,6 +13347,13 @@
    "step": "1.4.2",
    "match": "Grab a botanical pie and",
    "text": "Grab a botanical pie and run north.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Botanical pie",
+     "id": 19662
+    }
+   ],
    "items": [
     {
      "id": 19662,
@@ -13455,6 +13936,13 @@
      "qty": 10
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Grain",
+     "id": 1947
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -13467,6 +13955,13 @@
    "step": "1.4.6",
    "match": "Free Prince Ali with your",
    "text": "Free Prince Ali with your key, do A Porcine of Interest, buy a mirror shield, rock hammer, two facemasks, earmuffs, nose peg, spiny helmet, unlit bug lantern, insulated boots, boots of stone, bag of salt, slayer gloves, 30 ice coolers and as many enchanted gems as you can carry, grab 10 grain.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Grain",
+     "id": 1947
+    }
+   ],
    "items": [
     {
      "id": 4156,
@@ -14864,6 +15359,13 @@
    "step": "1.4.11",
    "match": "Take food, a rake and",
    "text": "Take food, a rake and antipoison.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Rake",
+     "id": 5341
+    }
+   ],
    "items": [
     {
      "id": 5341,
@@ -15314,6 +15816,13 @@
      "qty": 15
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Bucket",
+     "id": 1925
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -15326,6 +15835,13 @@
    "step": "1.4.14",
    "match": "Leave one bin as supercompost",
    "text": "Leave one bin as supercompost (instead of upgrading to ultra) and collect 15 buckets for My Arm's Big Adventure later, store them with the leprechaun when they're ready.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Bucket",
+     "id": 1925
+    }
+   ],
    "items": [
     {
      "id": 1925,
@@ -15539,6 +16055,13 @@
    "step": "1.4.14",
    "match": "Have captain Barnaby take you to Rimmington,",
    "text": "Have captain Barnaby take you to Rimmington, get the touch paper and give the right vials to the right people, speak with Captain Tock and continue and complete The Corsair Curse.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Touch paper",
+     "id": 419
+    }
+   ],
    "items": [
     {
      "id": 419,
@@ -16090,6 +16613,13 @@
      "name": "Climbing boots"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Climbing boots",
+     "id": 3105
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -16116,6 +16646,13 @@
      "name": "Vine seed"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Vine seed",
+     "id": 6456
+    }
+   ],
    "area": {
     "x": 2898,
     "y": 3554,
@@ -16134,12 +16671,13 @@
    "step": "1.4.16",
    "match": "Use a games necklace teleport",
    "text": "Use a games necklace teleport to Burthorpe and continue Garden of Tranquillity to get the vine seeds.",
-   "area": {
-    "x": 2898,
-    "y": 3554,
-    "plane": 0,
-    "radius": 10
-   },
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Vine seed",
+     "id": 6456
+    }
+   ],
    "items": [
     {
      "id": 6456,
@@ -16271,6 +16809,13 @@
      "name": "Gout tuber"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Gout tuber",
+     "id": 6311
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -16309,6 +16854,13 @@
    "step": "1.4.18",
    "match": "Using the snake boxing method",
    "text": "Using the snake boxing method (https://oldschool.runescape.wiki/w/Gout_tuber/Strategies), chop dense (not light) jungle to get a gout tuber for the medium diary, when you get your first sticks repair the fence and speak to Murcaily then resume chopping.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Gout tuber",
+     "id": 6311
+    }
+   ],
    "items": [
     {
      "id": 6311,
@@ -16404,6 +16956,13 @@
     {
      "id": 3267,
      "name": "Dirty robe"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Dirty robe",
+     "id": 3267
     }
    ],
    "area": {
@@ -16731,6 +17290,13 @@
     {
      "id": 4687,
      "name": "Bucket of sap"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Bucket of sap",
+     "id": 4687
     }
    ],
    "conditions": [
@@ -17193,6 +17759,13 @@
      "qty": 12
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Willow branch",
+     "id": 5933
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -17375,6 +17948,13 @@
     {
      "id": 19636,
      "name": "Damaged soul bearer"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Damaged soul bearer",
+     "id": 19636
     }
    ],
    "area": {
@@ -17686,6 +18266,13 @@
      "name": "Cave nightshade"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Cave nightshade",
+     "id": 2398
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -17883,6 +18470,11 @@
    "text": "Get the jailed goblin map piece, collect the security book from the Security Guard (upstairs) for the diary.",
    "targets": [
     {
+     "type": "GROUND_ITEM",
+     "name": "Security book",
+     "id": 9003
+    },
+    {
      "type": "NPC",
      "name": "Security Guard",
      "id": 5442
@@ -17985,6 +18577,13 @@
     {
      "id": 1523,
      "name": "Lockpick"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Lockpick",
+     "id": 1523
     }
    ],
    "conditions": [
@@ -18193,6 +18792,13 @@
      "name": "Eye amulet"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Eye amulet",
+     "id": 26903
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -18205,6 +18811,13 @@
    "step": "1.4.32",
    "match": "Ring of dueling, complete Prince",
    "text": "Ring of dueling, complete Prince Ali Rescue and start Temple of the Eye to get the eye amulet (the quest item, not the similarly-named “Amulet of the eye” rare drop from Guardians of the Rift) and bank it.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Eye amulet",
+     "id": 26903
+    }
+   ],
    "items": [
     {
      "id": 26903,
@@ -19173,6 +19786,18 @@
      "name": "Ghostspeak amulet"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Ring of visibility",
+     "id": 4657
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Ghostspeak amulet",
+     "id": 552
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -19261,6 +19886,13 @@
    "step": "2.1.9",
    "match": "Mine 112 soft clay in",
    "text": "Mine 112 soft clay in the Varrock West mine, using the chronicle to get there, rings of dueling to bank and bracelets of clay.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Bracelet of clay",
+     "id": 11074
+    }
+   ],
    "items": [
     {
      "id": 11074,
@@ -19767,6 +20399,13 @@
      "name": "Fire feather"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Fire feather",
+     "id": 1583
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -19779,12 +20418,13 @@
    "step": "2.1.14",
    "match": "Go to Entrana, grab the",
    "text": "Go to Entrana, grab the fire feather, return to Port Sarim and collect the snail oil for Heroes' Quest.",
-   "area": {
-    "x": 3051,
-    "y": 3253,
-    "plane": 0,
-    "radius": 10
-   },
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Fire feather",
+     "id": 1583
+    }
+   ],
    "items": [
     {
      "id": 1583,
@@ -19802,6 +20442,13 @@
     {
      "id": 255,
      "name": "Harralander"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Harralander",
+     "id": 255
     }
    ],
    "area": {
@@ -19822,12 +20469,13 @@
    "step": "2.1.15",
    "match": "Go to Draynor to rebank,",
    "text": "Go to Draynor to rebank, grab a harralander and turn the blamish snail slime into blamish snail oil, add it to a fishing rod to make an oily rod.",
-   "area": {
-    "x": 3105,
-    "y": 3251,
-    "plane": 0,
-    "radius": 10
-   },
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Harralander",
+     "id": 255
+    }
+   ],
    "items": [
     {
      "id": 255,
@@ -20039,6 +20687,13 @@
    "step": "2.1.16",
    "match": "Get a bullseye lantern (Dorgesh-kaan",
    "text": "Get a bullseye lantern (Dorgesh-kaan average chest), pickpocket a Dorgesh-kaan rich chest for the diary.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Bullseye lantern",
+     "id": 4548
+    }
+   ],
    "items": [
     {
      "id": 4548,
@@ -20771,6 +21426,13 @@
    "step": "2.1.21",
    "match": "As mentioned in the 20260816FarmingGuide,",
    "text": "As mentioned in the 20260816FarmingGuide, at some point fletch underwater to get seaweed spores, and it is highly recommended to have an Attas anima plant (boostable 76 farming requirement) up before starting seaweed runs.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Seaweed spore",
+     "id": 21490
+    }
+   ],
    "items": [
     {
      "id": 21490,
@@ -22327,6 +22989,13 @@
      "name": "Crate of looty"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Crate of looty",
+     "id": 32808
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -22339,12 +23008,13 @@
    "step": "2.1.35",
    "match": "Pick up the crate of",
    "text": "Pick up the crate of looty and return to the Pandemonium, grabbing and completing a second courier task as well along the way.",
-   "area": {
-    "x": 3060,
-    "y": 2974,
-    "plane": 0,
-    "radius": 10
-   },
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Crate of looty",
+     "id": 32808
+    }
+   ],
    "items": [
     {
      "id": 32808,
@@ -22533,6 +23203,16 @@
    "match": "Make sure to collect the",
    "text": "Make sure to collect the stormy key, barrel stand and the Whirlpool surprises.",
    "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Stormy key",
+     "id": 31732
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Barrel stand",
+     "id": 31733
+    },
     {
      "type": "NPC",
      "name": "Whirlpool"
@@ -23106,6 +23786,13 @@
      "qty": 2
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Dashing kebbit fur",
+     "id": 10127
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -23132,6 +23819,13 @@
      "name": "Feather"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Feather",
+     "id": 314
+    }
+   ],
    "area": {
     "x": 3213,
     "y": 3424,
@@ -23150,6 +23844,18 @@
    "step": "2.1.44",
    "match": "Run to Eagles’ Peak, collect",
    "text": "Run to Eagles' Peak, collect two dashing kebbit fur for Varrock Hard diary (if you have the hunter level, it's fine if you do not), catch a copper longtail for the diary, mine some iron ore, and continue Eagles' Peak until you have to make the disguise, make sure to collect the feathers.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Dashing kebbit fur",
+     "id": 10127
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Feather",
+     "id": 314
+    }
+   ],
    "items": [
     {
      "id": 10127,
@@ -23992,6 +24698,13 @@
      "id": 424,
      "name": "Pigeon cage",
      "qty": 5
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Pigeon cage",
+     "id": 424
     }
    ],
    "conditions": [
@@ -25817,6 +26530,11 @@
    "text": "While in the jungle chop a teak and mahogany log, collect a palm leaf (chop a palm tree) five times (drop and pick up), make and eat an oomlie wrap (kill an oomlie for food, use palm leaf, cook and eat), collect a vanilla pod along the way for RFD/Sir Amik Varze and kill a deathwing inside the Viyeldi caves for the diary.",
    "targets": [
     {
+     "type": "GROUND_ITEM",
+     "name": "Vanilla pod",
+     "id": 7465
+    },
+    {
      "type": "NPC",
      "name": "Viyeldi",
      "id": 3963
@@ -26004,6 +26722,13 @@
      "name": "Dragon defender"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Dragon defender",
+     "id": 12954
+    }
+   ],
    "area": {
     "x": 2883,
     "y": 3549,
@@ -26022,12 +26747,13 @@
    "step": "2.2.27",
    "match": "Enter the Warriors’ Guild, kill",
    "text": "Enter the Warriors' Guild, kill cyclopes to get a dragon defender (bank some black knives along the way).",
-   "area": {
-    "x": 2883,
-    "y": 3549,
-    "plane": 0,
-    "radius": 10
-   },
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Dragon defender",
+     "id": 12954
+    }
+   ],
    "items": [
     {
      "id": 12954,
@@ -26207,6 +26933,11 @@
    "match": "Grab the skull near the",
    "text": "Grab the skull near the Shayzien graveyard dungeon entrance and buy redberries in Kenelme's Wares (Piscarilius) along the way.",
    "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Skull",
+     "id": 964
+    },
     {
      "type": "NPC",
      "name": "Kenelme",
@@ -26508,6 +27239,13 @@
      "name": "Seaweed spore"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Seaweed spore",
+     "id": 21490
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -26520,6 +27258,13 @@
    "step": "2.2.31",
    "match": "Buy feathers (if you don’t",
    "text": "Buy feathers (if you don't have plenty of those) to get to level 60 and make all into headless arrows, ideally while afking underwater to get more seaweed spores.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Seaweed spore",
+     "id": 21490
+    }
+   ],
    "items": [
     {
      "id": 21490,
@@ -26624,6 +27369,13 @@
      "qty": 27
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Trapper's tipple",
+     "id": 29277
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -26636,6 +27388,13 @@
    "step": "2.2.32",
    "match": "At the hunter’s guild collect",
    "text": "At the hunter's guild collect (or buy from Huntmaster Gilman, but it's from dialogue only) 27 Trapper's tipple in The Burrow, buy two mixed hide bases, and either pay Pellem to have the furs made into mixed hide boots (your best ranged boots for now) and a mixed hide cape (your best melee cape for now) or boost your crafting level if you have a spare mushroom pie to do it yourself.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Trapper's tipple",
+     "id": 29277
+    }
+   ],
    "items": [
     {
      "id": 29277,
@@ -26769,6 +27528,13 @@
    "step": "2.2.32",
    "match": "Grab a rope and your",
    "text": "Grab a rope and your enchanted silvthrill rod, take the fairy ring CKS and head to Paterdomus to dip your enchanted silvthrill rod in the well to make the Rod of Ivandis.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Rope",
+     "id": 954
+    }
+   ],
    "items": [
     {
      "id": 954,
@@ -27084,6 +27850,13 @@
      "name": "Salvaging station schematic"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Salvaging station schematic",
+     "id": 32401
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -27096,6 +27869,13 @@
    "step": "2.2.33",
    "match": "Chart the charred remains of",
    "text": "Chart the charred remains of a table and open the lockbox to get (and read) the salvaging station schematic.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Salvaging station schematic",
+     "id": 32401
+    }
+   ],
    "items": [
     {
      "id": 32401,
@@ -27129,6 +27909,13 @@
      "name": "Lockpick"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Lockpick",
+     "id": 1523
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -27141,12 +27928,13 @@
    "step": "2.2.33",
    "match": "Grab a lockpick, charter a",
    "text": "Grab a lockpick, charter a ship to Aldarin, sail to the Shimmering Atoll and pickpocket the tarnished chest for 50 pilar fragments.",
-   "area": {
-    "x": 1422,
-    "y": 2966,
-    "plane": 0,
-    "radius": 10
-   },
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Lockpick",
+     "id": 1523
+    }
+   ],
    "items": [
     {
      "id": 1523,
@@ -27309,6 +28097,13 @@
    "step": "2.2.35",
    "match": "Collect 300 oak planks, either",
    "text": "Collect 300 oak planks, either at Seers on a forestry world (banking the logs) with butler plankmaking after or directly at Rimmington as before, but now having the planks go into your bank.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Oak plank",
+     "id": 8778
+    }
+   ],
    "items": [
     {
      "id": 8778,
@@ -27520,6 +28315,13 @@
     {
      "id": 6333,
      "name": "Teak logs"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Teak logs",
+     "id": 6333
     }
    ],
    "conditions": [
@@ -27845,6 +28647,13 @@
     "plane": 0,
     "radius": 5
    },
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Chompy bird hat",
+     "id": 2978
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -28004,6 +28813,13 @@
     {
      "id": 10857,
      "name": "Severed leg"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Severed leg",
+     "id": 10857
     }
    ],
    "area": {
@@ -28675,6 +29491,18 @@
      "name": "Infinity boots"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Mage's book",
+     "id": 6889
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Infinity boots",
+     "id": 6920
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -28687,6 +29515,18 @@
    "step": "3.1.2",
    "match": "Optional but recommended: go to",
    "text": "Optional but recommended: go to the Mage Training Arena and collect the Mage's book and the infinity boots.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Mage's book",
+     "id": 6889
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Infinity boots",
+     "id": 6920
+    }
+   ],
    "items": [
     {
      "id": 6889,
@@ -29580,6 +30420,13 @@
      "name": "Rosewood cargo hold schematic"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Rosewood cargo hold schematic",
+     "id": 32405
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -29596,6 +30443,11 @@
     {
      "type": "NPC",
      "name": "Raccoon"
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Rosewood cargo hold schematic",
+     "id": 32405
     }
    ],
    "items": [
@@ -29636,6 +30488,13 @@
     {
      "id": 6570,
      "name": "Fire cape"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Fire cape",
+     "id": 6570
     }
    ],
    "conditions": [
@@ -30219,6 +31078,13 @@
      "name": "Dragon salvaging hook schematic"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Dragon salvaging hook schematic",
+     "id": 32404
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -30231,6 +31097,13 @@
    "step": "3.2.7",
    "match": "While in the area, dock",
    "text": "While in the area, dock at Ynysdail to collect the small key, then dock at Lledrith to collect the dragon salvaging hook schematic.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Dragon salvaging hook schematic",
+     "id": 32404
+    }
+   ],
    "items": [
     {
      "id": 32404,
@@ -30333,6 +31206,13 @@
    "step": "3.2.7",
    "match": "At Buccanneer’s Haven collect the",
    "text": "At Buccanneer's Haven collect the eternal brazier schematic and the small key for the dragon cannon schematic, to be collected at your leisure.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Eternal brazier schematic",
+     "id": 32403
+    }
+   ],
    "items": [
     {
      "id": 32403,
@@ -30346,6 +31226,13 @@
    "step": "3.2.7",
    "match": "Train your woodcutting to level",
    "text": "Train your woodcutting to level 80 (e.g. at bloodwoods, teaks or sulliusceps), then travel (back) to Sunbleak Island, collect the dragon helm schematic and build the bank chest there if you want to (if you intend to afk woodcut, ironwood trees are a very good option - take lunar Plank Make to produce 4 planks on the island).",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Dragon helm schematic",
+     "id": 32409
+    }
+   ],
    "items": [
     {
      "id": 32409,
@@ -30398,6 +31285,13 @@
     {
      "id": 11920,
      "name": "Dragon pickaxe"
+    }
+   ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Dragon pickaxe",
+     "id": 11920
     }
    ],
    "conditions": [
@@ -30535,6 +31429,13 @@
      "name": "Chest"
     }
    ],
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Chest",
+     "id": 26955
+    }
+   ],
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -30547,6 +31448,13 @@
    "step": "3.2.13",
    "match": "Grab the chest before or",
    "text": "Grab the chest before or after the last urn and exit through the northeast open door.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Chest",
+     "id": 26955
+    }
+   ],
    "items": [
     {
      "id": 26955,

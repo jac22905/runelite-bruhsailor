@@ -318,7 +318,7 @@ for k,ss in sent.items():
         # item lists
         for m in re.finditer(r"\b(grab|buy|take|withdraw|collect|bring|pick up|get)\b(?! (?:the \w+ to|to|a haircut|from|out|sent|back|teleported))(.*?)(?=(?:\.\s|\.$|;|:|$)|\b(?:then|before|and (?:run|go|head|talk|speak|teleport|take the|return|start|continue|complete|use|make|enter|exit|leave|walk|climb|get told|do|give|kill|fill|put|progress|bank|wear|cook|spin|speak|light|return|open|burn|turn|equip|break|mine|charter|deposit|place|drop)|, (?:run|go|head|talk|speak|teleport|return|start|continue|complete|use|make|enter|exit|leave|walk|climb|do|give|kill|fill|put|progress|bank|wear|check|buy|grab|collect|take|visit|spin|steal|cook|cross|browse|pay|steal|turn|break|mine|then|build|move|as |if |from |along|equip|charter|deposit|sell|fish|cut|chop|burn)\b))",t,re.I):
             body=m.group(2)
-            body=re.sub(r"\b(?:from|at|in|while|if|as|for|near|off|out of|by|on|when|until|so|which|that|since|because|north|south|east|west|along the way|per world|with)\b.*$",'',re.sub(r'\([^)]*\)?','',body),flags=re.I)
+            body=re.sub(r"\b(?:from|at|in|while|if|as|for|near|off|out of|by|on|when|until|so|which|that|since|because|north\w*|south\w*|east|west|along the way|per world|with)\b.*$",'',re.sub(r'\([^)]*\)?','',body),flags=re.I)
             parts=[p for p in re.split(r",|\band\b|\bplus\b|\+|\balong\b",body) if p.strip(' .')]
             res=[item_of(p,k) for p in parts]
             got=[r for r in res if r]
@@ -402,6 +402,7 @@ for k,ss in sent.items():
                 soft_i+=[z for z in its if not any(y['id']==z['id'] for y in soft_i)]
                 c=dict(items=its)
                 if p['bank']: c['bank']='WITHDRAW'
+                if not p['bank'] and p['verb'] in('grab','take','pick up','collect','get'): soft_t+=[{'type':'GROUND_ITEM','name':z['name'],'id':z['id']} for z in its[:8] if z['id']!=995]
                 if p['full'] :
                     lbl={'withdraw':'Withdraw','bring':'Bring','grab':'Grab','take':'Take','buy':'Buy','collect':'Collect','pick up':'Pick up','get':'Get'}[p['verb']]
                     near=[e for e in ev if e[1]=='npc' and e[2]=='at' and 0<e[0]-a<160]
@@ -410,6 +411,10 @@ for k,ss in sent.items():
                         if dn: c['targets']=[dict({'type':'NPC','name':dn},**({'id':nid} if nid else {}))]
                         if pt: c['area']=area(pt)
                     h_=hint(t,a)
+                    # things picked up off the ground: outline them wherever they are in view
+                    if not p['bank'] and p['verb'] in('grab','take','pick up','collect','get') and 'targets' not in c:
+                        c['targets']=[{'type':'GROUND_ITEM','name':z['name'],'id':z['id']} for z in its[:8] if z['id']!=995]
+                        if not c['targets']: c.pop('targets')
                     if 'area' not in c and h_ and not p['bank']: c['area']=area(h_,15)
                     add(dict(text=lbl+' '+', '.join((f"{z['qty']} x " if z.get('qty',1)>1 else '')+z['name'] for z in its)+(' from the bank.' if p['bank'] else '.'),**c,conditions=[{'type':'HAS_ITEMS'}]))
         # coverage: every clause must hold a checkable event
