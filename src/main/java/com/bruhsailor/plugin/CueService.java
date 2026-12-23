@@ -21,6 +21,8 @@ import net.runelite.api.events.ClientTick;
 import net.runelite.api.events.GameObjectDespawned;
 import net.runelite.api.events.GameObjectSpawned;
 import net.runelite.api.events.GameStateChanged;
+import net.runelite.api.events.ActorDeath;
+import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.GameTick;
 import net.runelite.api.events.MenuOptionClicked;
 import net.runelite.api.events.ItemDespawned;
@@ -139,6 +141,12 @@ public class CueService
     private final Set<String> talkedTo = ConcurrentHashMap.newKeySet();
     /** Stages the player marked done with the hotkey since the step started. */
     private final Set<Cue> stagesMarkedDone = ConcurrentHashMap.newKeySet();
+    // What happened while the current sentence was showing (client thread only, except clear()).
+    private volatile String watchedSentence;
+    private volatile boolean bankOpened;
+    private volatile int diaryTasks;
+    private final Map<String, Integer> kills = new ConcurrentHashMap<>();
+    private final Map<Skill, Integer> xpAtStart = new ConcurrentHashMap<>();
     private final Map<String, Cue> plainCues = new ConcurrentHashMap<>();
 
     // Marker bookkeeping (client thread only).
@@ -330,6 +338,7 @@ public class CueService
                 {
                     autoDone.remove(key);
                     suppressed.add(key);
+                    stagesMarkedDone.clear();
                 }
             }
             catch (RuntimeException ex)
@@ -508,6 +517,8 @@ public class CueService
     private static final int DIALOG_NPC_GROUP = 231;
     private static final int DIALOG_PLAYER_GROUP = 217;
     private static final int DIALOG_NPC_NAME_CHILD = 4;
+    private static final int BANK_GROUP = 12;
+    private static final int DEPOSIT_BOX_GROUP = 192;
 
     /** Turns the correct dialogue option's text a different color, as Quest Helper does. */
     @Subscribe
@@ -561,6 +572,7 @@ public class CueService
             return;
         }
 
+        watchSentence(a);
         noteNpcDialogue();
         a = pickStage(a);
         locateTarget(a);
@@ -568,6 +580,56 @@ public class CueService
         if (config.autoAdvance() && !suppressed.contains(a.key()) && allStagesDone(a))
         {
             advance(a);
+        }
+    }
+
+    /** Starts counting afresh whenever a different sentence comes up. */
+    private void watchSentence(Active a)
+    {
+        if (!a.key().equals(watchedSentence))
+        {
+            watchedSentence = a.key();
+            bankOpened = false;
+            diaryTasks = 0;
+            kills.clear();
+            xpAtStart.clear();
+            talkedTo.clear();
+            usedOn.clear();
+        }
+        // Everyone has Hitpoints XP, so 0 there means the stats have not loaded yet.
+        if (xpAtStart.getOrDefault(Skill.HITPOINTS, 0) == 0)
+        {
+            for (Skill skill : Skill.values())
+            {
+                xpAtStart.put(skill, client.getSkillExperience(skill));
+            }
+        }
+        if (bankIsOpen()) bankOpened = true;
+    }
+
+    private boolean bankIsOpen()
+    {
+        return isOpen(BANK_GROUP, 1) || isOpen(DEPOSIT_BOX_GROUP, 1);
+    }
+
+    @Subscribe
+    public void onActorDeath(ActorDeath e)
+    {
+        Player me = client.getLocalPlayer();
+        if (me == null || !(e.getActor() instanceof NPC)) return;
+        NPC npc = (NPC) e.getActor();
+        if (npc.getName() == null || (me.getInteracting() != npc && npc.getInteracting() != me)) return;
+        kills.merge(SentenceIndex.normalize(Text.removeTags(npc.getName())), 1, Integer::sum);
+    }
+
+    @Subscribe
+    public void onChatMessage(ChatMessage e)
+    {
+        if (e.getType() != ChatMessageType.GAMEMESSAGE || e.getMessage() == null) return;
+        String text = Text.removeTags(e.getMessage()).toLowerCase();
+        if (text.contains("achievement diary") && (text.contains("completed") || text.contains("updated")))
+        {
+            diaryTasks++;
         }
     }
 
@@ -648,6 +710,8 @@ public class CueService
                 chosen = stage;
                 break;
             }
+            // Parts are done in order, so a finished one stays finished (items get used, places are left).
+            if (a.stages.size() > 1 && config.autoAdvance()) stagesMarkedDone.add(stage);
         }
         Cue shown = chosen.guide == null ? null : guides.current(chosen.guide, new LiveEnv());
         if (shown == null) shown = chosen;
@@ -888,6 +952,22 @@ public class CueService
             {
                 case Cue.COND_HAS_ITEMS:
                     return hasRequiredItems(cue, INVENTORY_CONTAINER_ID);
+                case Cue.COND_OWNS_ITEMS:
+                    return ownsRequiredItems(cue);
+                case Cue.COND_BANK_OPENED:
+                    return bankOpened && !bankIsOpen();
+                case Cue.COND_DIARY_TASK:
+                    return diaryTasks >= Math.max(1, c.level);
+                case Cue.COND_KILLED:
+                    return c.npc != null
+                        && kills.getOrDefault(SentenceIndex.normalize(c.npc), 0) >= Math.max(1, c.level);
+                case Cue.COND_XP_GAINED:
+                {
+                    Skill skill = Skill.valueOf(c.skill);
+                    Integer before = xpAtStart.get(skill);
+                    return before != null && xpAtStart.getOrDefault(Skill.HITPOINTS, 0) > 0
+                        && client.getSkillExperience(skill) > before;
+                }
                 case Cue.COND_BANK_HAS_ITEMS:
                     return hasRequiredItems(cue, BANK_CONTAINER_ID);
                 case Cue.COND_USED_ON:
@@ -902,7 +982,8 @@ public class CueService
                     Player p = client.getLocalPlayer();
                     if (cue.area == null || p == null) return false;
                     WorldPoint w = p.getWorldLocation();
-                    return w.getPlane() == cue.area.plane
+                    // Towns span several floors; only small spots care which one.
+                    return (cue.area.radius > 15 || w.getPlane() == cue.area.plane)
                         && Math.max(Math.abs(w.getX() - cue.area.x), Math.abs(w.getY() - cue.area.y)) <= cue.area.radius;
                 }
                 case Cue.COND_SKILL_LEVEL:
@@ -943,6 +1024,22 @@ public class CueService
             if (counts.getOrDefault(ci.id, 0) < ci.qty) return false;
         }
         return anyRequired;
+    }
+
+    private boolean ownsRequiredItems(Cue cue)
+    {
+        if (cue.items == null) return false;
+        Map<Integer, Integer> owned = new HashMap<>();
+        for (int container : new int[]{INVENTORY_CONTAINER_ID, EQUIPMENT_CONTAINER_ID, BANK_CONTAINER_ID})
+        {
+            Map<Integer, Integer> c = countItems(container);
+            if (c != null) c.forEach((id, n) -> owned.merge(id, n, Integer::sum));
+        }
+        for (Cue.CueItem ci : cue.items)
+        {
+            if (ci.required && owned.getOrDefault(ci.id, 0) < ci.qty) return false;
+        }
+        return !cue.items.isEmpty();
     }
 
     /** Item id to total quantity for a container, or null if the client has not loaded it. */

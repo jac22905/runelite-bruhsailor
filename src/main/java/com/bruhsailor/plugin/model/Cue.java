@@ -30,6 +30,17 @@ public class Cue
     /** The quest's progress value has reached {@link Condition#level}, or the quest is finished. */
     public static final String COND_QUEST_PROGRESS = "QUEST_PROGRESS";
 
+    /** Like HAS_ITEMS, but the bank (as last seen) counts too; for amounts that cannot be carried at once. */
+    public static final String COND_OWNS_ITEMS = "OWNS_ITEMS";
+    /** The player has used a bank or deposit box, and closed it again, while the sentence was showing. */
+    public static final String COND_BANK_OPENED = "BANK_OPENED";
+    /** {@link Condition#level} achievement diary tasks were completed while the sentence was showing. */
+    public static final String COND_DIARY_TASK = "DIARY_TASK";
+    /** {@link Condition#level} NPCs named {@link Condition#npc} were killed while the sentence was showing. */
+    public static final String COND_KILLED = "KILLED";
+    /** XP was gained in {@link Condition#skill} while the sentence was showing (e.g. an XP lamp). */
+    public static final String COND_XP_GAINED = "XP_GAINED";
+
     public static final String BANK_WITHDRAW = "WITHDRAW";
     public static final String BANK_DEPOSIT = "DEPOSIT";
 
@@ -154,7 +165,7 @@ public class Cue
         public int level;
         /** QUEST_STARTED / QUEST_COMPLETE: net.runelite.api.Quest name, e.g. RUNE_MYSTERIES. */
         public String quest;
-        /** TALKED_TO: exact NPC name. */
+        /** TALKED_TO / KILLED: exact NPC name. */
         public String npc;
     }
 }

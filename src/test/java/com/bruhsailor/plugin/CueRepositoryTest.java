@@ -26,7 +26,8 @@ public class CueRepositoryTest
     private static final Set<String> CONDITION_TYPES = new HashSet<>(Arrays.asList(
         Cue.COND_HAS_ITEMS, Cue.COND_AT_AREA, Cue.COND_SKILL_LEVEL,
         Cue.COND_QUEST_STARTED, Cue.COND_QUEST_COMPLETE,
-        Cue.COND_BANK_HAS_ITEMS, Cue.COND_USED_ON, Cue.COND_TALKED_TO, Cue.COND_QUEST_PROGRESS));
+        Cue.COND_BANK_HAS_ITEMS, Cue.COND_USED_ON, Cue.COND_TALKED_TO, Cue.COND_QUEST_PROGRESS,
+        Cue.COND_OWNS_ITEMS, Cue.COND_BANK_OPENED, Cue.COND_DIARY_TASK, Cue.COND_KILLED, Cue.COND_XP_GAINED));
 
     private GuideRepository guide;
     private CueRepository cues;
@@ -123,6 +124,21 @@ public class CueRepositoryTest
                     case Cue.COND_USED_ON:
                         assertNotNull("USED_ON needs a use block in " + c.step, c.use);
                         assertNotNull("USED_ON needs named items/target in " + c.step, c.use.menuTarget());
+                        break;
+                    case Cue.COND_OWNS_ITEMS:
+                        assertNotNull("OWNS_ITEMS needs items in " + c.step, c.items);
+                        assertTrue("OWNS_ITEMS needs a required item in " + c.step,
+                            c.items.stream().anyMatch(i -> i.required));
+                        break;
+                    case Cue.COND_DIARY_TASK:
+                        assertTrue("DIARY_TASK needs a count in " + c.step, cond.level > 0);
+                        break;
+                    case Cue.COND_KILLED:
+                        assertNotNull("KILLED needs npc in " + c.step, cond.npc);
+                        assertTrue("KILLED needs a count in " + c.step, cond.level > 0);
+                        break;
+                    case Cue.COND_XP_GAINED:
+                        Skill.valueOf(cond.skill);
                         break;
                     case Cue.COND_TALKED_TO:
                         assertNotNull("TALKED_TO needs npc in " + c.step, cond.npc);

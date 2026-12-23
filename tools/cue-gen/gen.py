@@ -96,7 +96,7 @@ for const,(i,n) in ID['item'].items():
     if not n: continue
     if const.startswith('Cert') or const.startswith('CERT_') or const.startswith('PLACEHOLDER'): continue
     n=norm(re.sub('<.*?>','',n)); item_ids.setdefault(n,[]).append((i,const))
-IT={"wine":(1993,'Jug of wine'),"jug of wine":(1993,'Jug of wine'),"gp":(995,'Coins'),"coins":(995,'Coins'),"pot tab":None,"poh tab":(8013,'Teleport to house'),"falador tab":(8009,'Falador teleport'),"varrock tab":(8007,'Varrock teleport'),"chronicle":None}
+IT={"tribal totem":(1857,"Totem"),"water-filled vial pack":(11879,"Water-filled vial pack"),"wine":(1993,'Jug of wine'),"jug of wine":(1993,'Jug of wine'),"gp":(995,'Coins'),"coins":(995,'Coins'),"pot tab":None,"poh tab":(8013,'Teleport to house'),"falador tab":(8009,'Falador teleport'),"varrock tab":(8007,'Varrock teleport'),"chronicle":None}
 def curated(step):
     out={}
     for x in maps[step].get('items',[]): out[norm(x['name'])]=(x['id'],x['name'])
@@ -130,14 +130,14 @@ def item_of(phrase,step):
         m=re.match(r"("+'|'.join(NUM)+r")\s+(.+)$",p,re.I)
         if m: q=NUM[m.group(1).lower()];p=m.group(2);expl=True
     p=re.sub(r"^(?:extra|noted|more|unnoted|spare|regular|empty|single|raw(?= raw)|full)\s+",lambda m:'' ,p,flags=re.I)
-    if re.search(r'\b(pack|packs|set|sets|inventory|inventories|or)\b',p): return None
+    if re.search(r'\b(set|sets|inventory|inventories|or)\b',p): return None
     cur=curated(step)
     for s in singular(p):
         if s in IT and IT[s]: return IT[s]+(q,expl)
         if s in cur: return cur[s]+(q,expl)
     for s in singular(p):
         if s in allcur: return allcur[s]+(q,expl)
-    if re.fullmatch(r"(?:the )?(?:legs|body|chest|bedroom|dining room|study|menagerie|workshop|kitchen|chapel|garden|parlour|costume room|portal chamber|throne room|dungeon|quest hall|skill hall|run|rune|runes|scroll|book|note|letter|page|cog|bar|gem|ring|map|quest|items?|food|boat|portal|egg|staff|lamp|xp|seeds?|herbs?|report|message|cart|carpet|potion|kitten|cat|rock|diary|clue|cape|bones?|teleports?)",norm(p)) and s not in cur: return None
+    if re.fullmatch(r"(?:the )?(?:sword|legs|body|chest|bedroom|dining room|study|menagerie|workshop|kitchen|chapel|garden|parlour|costume room|portal chamber|throne room|dungeon|quest hall|skill hall|run|rune|runes|scroll|book|note|letter|page|cog|bar|gem|ring|map|quest|items?|food|boat|portal|egg|staff|lamp|xp|seeds?|herbs?|report|message|cart|carpet|potion|kitten|cat|rock|diary|clue|cape|bones?|teleports?)",norm(p)) and s not in cur: return None
     for s in singular(p):
         if s in item_ids and len({i for i,_ in item_ids[s]})==1: i=item_ids[s][0][0]; return (i,cap(s)[:1].upper()+s[1:],q,expl)
     return None
@@ -254,8 +254,29 @@ def dlg(s):
     return out
 qsteps=defaultdict(list)
 begun=set(); notes=[]
+ALLNPC={}
+for n_ in set(spawns)|{norm(v[1]) for v in ID['npc'].values() if v[1]}:
+    if len(n_)>2: ALLNPC[n_]=n_
+def npc_kind(w):
+    w=norm(w).strip(' .')
+    for z in singular(w)+[re.sub(r'men$','man',w)]:
+        if z in ALLNPC: return z
+SIDE=re.compile(r"\W*(?:and |then |also )*(?:(?:adding|open|opening|fletch|fletching|cut|cutting|make|making|turn|turning)\b.*\b(?:as|while) you (?:move|run|walk|go)\b|(?:fletching|adding) |restore your (?:run|prayer)|restoring your|hop(?:ping)?\b|make sure (?:to (?:keep|save|leave|have|bring|wear|not)|you)|be careful|don't|do not|keep\b|save\b|eat\b|depositing\b|leave \w+ (?:\w+ ){0,4}in the bank|swap(?:ping)? (?:back )?to the \w+ spellbook|wear(?:ing)?\b|equip(?:ping)?\b|destroy|rebank|drop\b|preferably|optionally|unless|which\b|this\b|at some point|note\b)",re.I)
+GAIN=re.compile(r"\b(?:put(?:ting)?|use|using) (?:the|your|its|all)? ?(?:\w+ )?(?:xp ?|lamps?|lamp\(s\)|reward )+(?:\w+ )?on (?:your )?("+SKRX+r")\b|\blamp(?:s|ing)? (?:on )?("+SKRX+r")\b|\bxp on ("+SKRX+r")\b",re.I)
+MAKE=r"make|craft|smith|catch|mine|chop|steal|obtain|fish"
+STACK=re.compile(r"(?:rune|arrow|bolts?|nails?|feather|coins|seed|dart|knife|card|bait|shaft|spore|tar|dust|essence|ticket|token|ash|cannonball|tips?|heads?|chinchompa|scale|shard)s?$",re.I)
+def have(its):
+    """HAS_ITEMS, or OWNS_ITEMS (bank counts too) when the amount cannot be carried"""
+    big=[z for z in its if z.get('qty',1)>27 and not STACK.search(z['name'])]
+    return [{'type':'OWNS_ITEMS' if big or sum(z.get('qty',1) for z in its if not STACK.search(z['name']))>28 else 'HAS_ITEMS'}]
+CLAUSE=re.compile(r",|;|\bthen\b|\band (?=(?:"+'|'.join(sorted(ACT-{'x','ring','home','house','fishing','games'}))+r"|have)\b)",re.I)
+def side(c): return bool(SIDE.match(c)) or bool(re.match(r"\W*(?:and |then )?(?:using|bringing|taking|if|when|while|after|once)\b",c,re.I)) and not re.search(r"\b(?:buy|grab|talk|speak|use|run|take|go|get|collect|make|kill|do|fill|finish|return|bank|smith|mine|chop|pick)\b",c,re.I)
+def clauses(t):
+    p=0; o=[]
+    for m in CLAUSE.finditer(t): o.append((p,m.start())); p=m.end()
+    o.append((p,len(t))); return [(a,b) for a,b in o if t[a:b].strip(' .')]
 ACT|=set("recruit sail dock chart superglass imbue identify have score assign cash tan accept sip repeat follow superheat carry wait log tele camp eat hang knife-log slap required recommended stop postpone kharedst's keep".split())
-SUBJ=re.compile(r"^(?:\(?note|tl;dr|eat your food|you |you'|this |it |it's |there |these |those |that |the |we |they |he |some |most |none |all of |each |every |in actuality|for example|for reference|remember that|just |a |an |https?:|:|\(|levels? |warning|maintain |as (?:per|an|many)|about |on average|at (?:this|least|level)|in (?:general|particular|my)|previously|generally|from (?:now|here|this)|if you want|see )",re.I)
+SUBJ=re.compile(r"^(?:\(?note|tl;dr|eat your food|you |you'|this |it |it's |there |these |those |that |the |we |they |he |some |most |none |all of |each |every |in actuality|for example|for reference|remember that|just |a |an |https?:|:|\(|levels? |warning|maintain |as (?:per|an|many)|about |on average|at (?:this|least|level)|in (?:general|particular|my)|previously|generally|from (?:now|here|this)|if you want|see |another is |shortly after )",re.I)
 CL=re.compile(r"(?:^|[,;:.] |\bthen |\band |\bor )(?:then |and |also |to )?([A-Za-z']+)")
 def is_note(t):
     """True only when the line clearly gives no instruction."""
@@ -280,7 +301,7 @@ for k,ss in sent.items():
         t=N(x['t']).strip(); full=t
         t=re.sub(r'\([^()]*\)',lambda z:' '*len(z.group()),t)
         qs=[(m.start(),m.end(),alias[m.group(1).lower()]) for m in QA.finditer(t)]
-        qs=[(a,b,q) for a,b,q in qs if t[a].isupper() or t[a:a+3].lower()=='rfd']
+        qs=[(a,b,q) for a,b,q in qs if t[a].isupper() or t[a:a+3].lower()=='rfd' or re.match(r'(?:a|the) [A-Z]',t[a:])]
         for _,_,q in qs:
             if q in ctx: ctx.remove(q)
             ctx.insert(0,q)
@@ -328,6 +349,7 @@ for k,ss in sent.items():
             if nm in PL or m.group(1).lower() in PL or nm in item_ids and not re.search(r'(talk|speak) (to|with) $',pre): continue
             talk=re.search(r"\b(?:talk(?:ing)? (?:to|with)|speak(?:ing)? (?:to|with)|return to|back to)\b(?: (?:the|a|an|wizard|king|brother|sir|captain|father))* $",pre,re.I) or re.search(r"\b(?:talk(?:ing)? (?:to|with)|speak(?:ing)? (?:to|with))\b[^.;]*(?:,| and|, and|, then) (?:the )?$",t[:m.start()],re.I) and not re.search(r"\b(?:give|buy|take|enter|exit|run|go|head|side|kill|teleport|get)\b",t[:m.start()][-60:],re.I)
             if nm in seen: ev.append((m.start(),'again',nm,None)); continue
+            if talk and re.search(r"\b(?:until|till|except|before|up to|need to|have to|sent to|told to)\b[^,;]*$",t[:m.start()],re.I): continue
             seen.add(nm); ev.append((m.start(),'npc','talk' if talk else 'at',nm))
         # skills
         for rx,l,s in SKP:
@@ -335,15 +357,49 @@ for k,ss in sent.items():
                 if re.search(r"\b(?:if|need|require[sd]?|assum|should have|you have|haven't|past|above|below|unless)\b[^.]{0,40}$",t[:m.start()],re.I): continue
                 if not any(e[1]=='skill' and e[2]==skill(m.group(s)) for e in ev): ev.append((m.start(),'skill',skill(m.group(s)),int(m.group(l))))
         # item lists
-        for m in re.finditer(r"\b(grab|buy|take|withdraw|collect|bring|pick up|get)\b(?! (?:the \w+ to|to|a haircut|from|out|sent|back|teleported))(.*?)(?=(?:\.\s|\.$|;|:|$)|\b(?:then|before|and (?:run|go|head|talk|speak|teleport|take the|return|start|continue|complete|use|make|enter|exit|leave|walk|climb|get told|do|give|kill|fill|put|progress|bank|wear|cook|spin|speak|light|return|open|burn|turn|equip|break|mine|charter|deposit|place|drop)|, (?:run|go|head|talk|speak|teleport|return|start|continue|complete|use|make|enter|exit|leave|walk|climb|do|give|kill|fill|put|progress|bank|wear|check|buy|grab|collect|take|visit|spin|steal|cook|cross|browse|pay|steal|turn|break|mine|then|build|move|as |if |from |along|equip|charter|deposit|sell|fish|cut|chop|burn)\b))",t,re.I):
+        for m in re.finditer(r"\b(grab(?:bing)?|buy(?:ing)?|take|withdraw|collect(?:ing)?|bring|pick up|get)\b(?! (?:the \w+ to|to|a haircut|from|out|sent|back|teleported))(.*?)(?=(?:\.\s|\.$|;|:|$)|\b(?:then|before|and (?:run|go|head|talk|speak|teleport|take the|return|start|continue|complete|use|make|enter|exit|leave|walk|climb|get told|do|give|kill|fill|put|progress|bank|wear|cook|spin|speak|light|return|open|burn|turn|equip|break|mine|charter|deposit|place|drop)|, (?:run|go|head|talk|speak|teleport|return|start|continue|complete|use|make|enter|exit|leave|walk|climb|do|give|kill|fill|put|progress|bank|wear|check|buy|grab|collect|take|visit|spin|steal|cook|cross|browse|pay|steal|turn|break|mine|then|build|move|as |if |from |along|equip|charter|deposit|sell|fish|cut|chop|burn)\b))",t,re.I):
             body=m.group(2)
             body=re.sub(r"\b(?:from|at|in|while|if|as|for|near|off|out of|by|on|when|until|so|which|that|since|because|north\w*|south\w*|east|west|along the way|per world|with)\b.*$",'',re.sub(r'\([^)]*\)?','',body),flags=re.I)
             parts=[p for p in re.split(r",|\band\b|\bplus\b|\+|\balong\b",body) if p.strip(' .')]
             res=[item_of(p,k) for p in parts]
             got=[r for r in res if r]
             if not got: continue
-            verb=m.group(1).lower(); own=re.match(r"\s+(?:your|all your)\b",body,re.I) or verb in('withdraw','bring') or (verb=='grab' and (len(parts)>=3 or re.match(r'\s+(?:coins|gp)\b',body,re.I)) and not re.search(r'\b(?:from|spawn|along the way)\b',m.group(2))) or (verb in('grab','take') and re.search(r"\bbank\b",t[:m.start()],re.I))
+            verb={'grabbing':'grab','buying':'buy','collecting':'collect'}.get(m.group(1).lower(),m.group(1).lower()); own=re.match(r"\s+(?:your|all your)\b",body,re.I) or verb in('withdraw','bring') or (verb=='grab' and (len(parts)>=3 or re.match(r'\s+(?:coins|gp)\b',body,re.I)) and not re.search(r'\b(?:from|spawn|along the way)\b',m.group(2))) or (verb in('grab','take') and re.search(r"\bbank\b",t[:m.start()],re.I))
             ev.append((m.start(),'items',{'verb':verb,'bank':bool(own),'full':len(got)==len(parts)},got))
+        # ---- things the plugin can watch for: diary tasks, kills, banking, lamps, products, arriving somewhere
+        cls_=clauses(t); nd=0
+        for ca,cb in cls_:
+            ct=full[ca:cb] if len(full)==len(t) else t[ca:cb]; tt=t[ca:cb]; inside=[e for e in ev if ca<=e[0]<cb]
+            if side(tt) and len(cls_)>1: continue
+            dm=re.search(r"\bfor (?:the |a )?(?:\w+ ){0,3}diary\b|\bdiary step\b|\(diary\)",ct,re.I)
+            if dm and not re.search(r"\b(?:reward|claim|collect the|later|finish|complete the)\b",ct,re.I) and not any(e[1] in('quest','npc') and e[2]!='at' for e in inside):
+                nd+=1; ev=[e for e in ev if not(ca<=e[0]<cb and e[1]=='items')]
+                ev.append((ca+1,'diary',ct.strip(' .'),nd)); continue
+            if any(e[1]!='again' and e[2]!='at' for e in inside): continue
+            km=re.match(r"\W*(?:and |then |also )*(?:go |run \w+ )?(?:and )?kill(?:ing)? (?:(\d+|an?|one|two|three|four|five|six|the) )?([A-Za-z' -]+?)(?= (?:for|in|at|on|with|to|and|along|near|from|during|using|outside|while|until|by|if|\()|\W*$)",tt,re.I)
+            if km and re.search(r'\w',km.group(2)) and not re.search(r'\band (?:the|a|an|one|two|three|\d+)\b',tt[km.end():]):
+                q_=(km.group(1) or '').lower(); nk=npc_kind(re.sub(r"^(?:level \d+ |aggressive )",'',km.group(2)))
+                n_=int(q_) if q_.isdigit() else NUM.get(q_,1 if q_=='the' or (nk and nk==norm(km.group(2))) else 0)
+                if nk and n_: ev.append((ca+1,'kill',n_,nk)); continue
+            gm=GAIN.search(tt)
+            if gm: ev.append((ca+1,'gain',skill(next(g for g in gm.groups() if g)),ct.strip(' .'))); continue
+            mk=re.match(r"\W*(?:and |then |also )*(?:"+MAKE+r")\s+(.*)$",tt,re.I)
+            if mk and not re.search(r'\binto\b',tt):
+                body=re.sub(r"\b(?:from|at|in|while|if|as|for|near|on|when|until|so|which|that|with|using|into|out|to|along|inside|outside|by|per|before|after)\b.*$",'',mk.group(1),flags=re.I)
+                parts=[z for z in re.split(r"\band\b|\bor\b|\+",body) if z.strip(' .')]
+                res=[item_of(z,k) for z in parts]
+                if parts and all(res):
+                    for na,nb in cls_[cls_.index((ca,cb))+1:]:          # "make A, B and C": the rest of the list
+                        more=[item_of(z,k) for z in re.split(r"\band\b",t[na:nb]) if z.strip(' .')]
+                        if re.match(r"\W*(?:and )?(\w+)",t[na:nb]).group(1).lower() in ACT or not more or not all(more): break
+                        res+=more
+                    ev.append((ca+1,'items',{'verb':'make','bank':False,'full':True,'say':ct.strip(' .')},res)); continue
+            if re.match(r"\W*(?:and |then |also )*(?:bank\b(?! (?:to|via|at least|up to))|deposit all|deposit\b.*\b(?:bank|box))",tt,re.I) or re.match(r"\W*(?:(?:go|run|return|head|teleport|travel)\b[^.]*\bbank)\W*$",tt,re.I): ev.append((ca+1,'bank',ct.strip(' .'),None)); continue
+            if (ca,cb)==cls_[-1]:
+                w_=IMP.match(tt.strip()); w_=w_ and w_.group(1).lower()
+                hits=[z for z in PLX.finditer(re.sub(r"\b(?:until|up to|because|so|for|from)\b.*$",'',tt)) if z.group(1)[0].isupper()]
+                if hits and re.search(r'\b(?:to|into|teleport)\b',tt) and not re.match(r'\W*(?:grab|run artefacts)',tt,re.I) and (not any(e[1] in('npc','quest') for e in inside) and not re.search(r'\bfor (?:the )?[A-Z]',tt) and (w_ in('run','go','head','walk','teleport','travel','return','fairy','minigame','home','chronicle','house','take','charter','dock','sail','exit','castle','dueling','games','fenkenstrain','blast','draynor','salve','digsite','kharedst\'s','pest') or re.search(r'\bteleport\b',tt,re.I))): ev.append((ca+1,'go',ct.strip(' .'),PL[hits[-1].group(1).lower()]))
+        if any(e[1]=='items' and e[2]['bank'] for e in ev): ev=[e for e in ev if e[1]!='bank']      # the withdraw part already sends you to the bank
         begun|={e[3] for e in ev if e[1]=='quest'}
         ev.sort(key=lambda e:e[0])
         merged={}
@@ -411,6 +467,22 @@ for k,ss in sent.items():
                     soft_t.append(T); soft_a=soft_a or (area(pt) if pt else None)
             elif ty=='skill':
                 add(dict(text=full,conditions=[{'type':'SKILL_LEVEL','skill':p,'level':v}]))
+            elif ty=='diary':
+                pm=PP.search(p); add(dict(text=p[0].upper()+p[1:]+'.',**({'area':area(PL[pm.group(1).lower()],10)} if pm else {}),conditions=[{'type':'DIARY_TASK','level':v}]))
+            elif ty=='kill':
+                nid,pt,_s=place(v,[],hint(t,a)); dn=spawns[v][0][4] if v in spawns else cap(v)
+                add(dict(text=f"Kill {p} x {dn}." if p>1 else f"Kill {dn}.",targets=[{'type':'NPC','name':dn}],**({'area':area(pt)} if pt else {}),conditions=[{'type':'KILLED','npc':dn,'level':p}]))
+            elif ty=='gain':
+                add(dict(text=v[0].upper()+v[1:]+'.',conditions=[{'type':'XP_GAINED','skill':p}]))
+            elif ty=='bank':
+                h_=hint(t,a+len(p)); add(dict(text=p[0].upper()+p[1:]+'.',**({'area':area(h_,10)} if h_ else {}),conditions=[{'type':'BANK_OPENED'}]))
+            elif ty=='go':
+                add(dict(text=p[0].upper()+p[1:]+'.',area=area(v,30),conditions=[{'type':'AT_AREA'}]))
+            elif ty=='items' and p['verb']=='make':
+                its=[]
+                for iid,nme,q,_ in v:
+                    if not any(z['id']==iid for z in its): its.append(dict({'id':iid,'name':nme},**({'qty':q} if q>1 else {})))
+                add(dict(text=p['say'][0].upper()+p['say'][1:]+'.',items=its,conditions=have(its)))
             elif ty=='items':
                 its=[]
                 for iid,nme,q,_ in v:
@@ -435,7 +507,7 @@ for k,ss in sent.items():
                         c['targets']=[{'type':'GROUND_ITEM','name':z['name'],'id':z['id']} for z in its[:8] if z['id']!=995]
                         if not c['targets']: c.pop('targets')
                     if 'area' not in c and h_ and not p['bank']: c['area']=area(h_,15)
-                    add(dict(text=lbl+' '+', '.join((f"{z['qty']} x " if z.get('qty',1)>1 else '')+z['name'] for z in its)+(' from the bank.' if p['bank'] else '.'),**c,conditions=[{'type':'HAS_ITEMS'}]))
+                    add(dict(text=lbl+' '+', '.join((f"{z['qty']} x " if z.get('qty',1)>1 else '')+z['name'] for z in its)+(' from the bank.' if p['bank'] else '.'),**c,conditions=[{'type':'HAS_ITEMS'}] if p['bank'] else have(its)))
         # coverage: every clause must hold a checkable event
         cl=[(z.start(),z.end()) for z in re.finditer(r"[^,;]+",re.sub(r"\([^)]*\)",lambda z:' '*len(z.group()),t))]
         spans=[]
@@ -457,9 +529,15 @@ for k,ss in sent.items():
                 a=st_; b=st_+len(part); pos=max(pos,st_)
                 hit=any(a-6<=p0<=b for p0,_ in spans) or bool(re.fullmatch(r"\W*(?:start|continue|resume)\W*",part,re.I))
                 # list continuation of an item list ("..., a knife, 24 logs")
-                if not hit and w0 not in ACT and any(e[1]=='items' and e[2]['full'] and e[0]<a for e in ev): hit=True
+                if not hit and side(part) and len(u)>1: hit=True
+                if not hit and w0 not in ACT and any(e[1]=='items' and e[2]['full'] and e[0]<a for e in ev): hit=all(item_of(z,k) for z in re.split(r'\band\b|\+',re.sub(r'\b(?:from|at|in|for|along)\b.*$','',part)) if z.strip(' .'))
                 if not hit and w0 in('run','go','head','walk','teleport','travel','return','fairy','minigame','home','chronicle','house') and part is not u[-1]: hit=True
-                if not hit: return False
+                if not hit and part is not u[-1] and re.match(r"\W*(?:and |then |also )*(?:(?:climb|enter|exit|leave the|cross|board)\b|use (?:the|your|a|an) [\w' ]*(?:teleport|portal|fairy ring|spirit tree|quetzal|boat)\b|(?:chop|cut)\W*$|take (?:the|a) (?:quetzal|spirit tree|fairy ring|ship|boat|gnome glider|glider|minecart|mine cart|carpet)\b|charter\b|then (?:take the ship|charter)\b|[\w' ]{3,30}? (?:teleport|necklace|dueling|passage) (?:out )?(?:to|teleport to)\b|[\w' ]{3,30} teleport\W*$)",part,re.I): hit=True
+                # "Bank your items, grab X, Y": opening the bank is part of taking the list out of it
+                if not hit and re.match(r"\W*(?:then )?(?:re)?bank(?: (?:all )?(?:your|the|everything)\b[\w ]*)?\W*$",part,re.I) and any(e[1]=='items' and e[2]['bank'] for e in ev): hit=True
+                if not hit:
+                    if '-c' in sys.argv: print('UNCOVERED',k,'|',part.strip()[:120])
+                    return False
             return True
         # drop "bring/grab" stages that would hold things up after a quest finishes
         ok=covered()
@@ -473,7 +551,7 @@ for k,ss in sent.items():
                 if pm: c['area']=area(PL[pm.group(1).lower()],10)
             if soft_i: c['items']=soft_i
             ie=[e[2]['bank'] for e in ev if e[1]=='items']
-            if ie and all(ie): c['bank']='WITHDRAW'
+            if ie and all(ie) and all(e[2]['verb']!='make' for e in ev if e[1]=='items'): c['bank']='WITHDRAW'
             add(c)
         for c in stages:
             c['verified']=False; c['generated']=True; out.append(c)

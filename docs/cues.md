@@ -58,6 +58,14 @@ Shortest Path's own settings.
   in-game item/target names).
 - `TALKED_TO` (with `"npc": "Name"`) completes after you click Talk-to on that NPC during the step.
 - `HAS_ITEMS` counts worn equipment as well as the inventory.
+- `OWNS_ITEMS` is `HAS_ITEMS` plus the bank as last seen, for amounts too big to carry.
+- `BANK_OPENED`: a bank or deposit box was opened and closed again.
+- `DIARY_TASK` (`"level": n`): n achievement diary messages appeared in the chat box. The wording is matched loosely.
+- `KILLED` (`"npc"`, `"level": n`): n of that NPC died while fighting you.
+- `XP_GAINED` (`"skill"`): any XP in that skill, for lamps and quest rewards.
+- `AT_AREA` ignores the floor when the radius is over 15 (towns).
+
+`BANK_OPENED`, `DIARY_TASK`, `KILLED` and `XP_GAINED` only count what happens while that sentence is the current one.
 - Target selection picks the nearest match on your floor.
 
 ## Stages
@@ -66,6 +74,8 @@ Several cues can share one `match`, so one guide sentence becomes ordered stages
 logs to 15, bank ashes). The plugin shows the first stage whose conditions are not yet met, judged from game state
 every tick, and ticks the sentence when every stage is done. List them in order. A stage with no `conditions` is
 manual and holds the sentence open, so put it last.
+With Auto-advance on, a finished stage stays finished until the step changes or a sentence is unticked, so items can be
+used and places left afterwards.
 
 ## Generated cues
 

@@ -631,7 +631,7 @@
   {
    "step": "1.1.4",
    "match": "head south and grab two nettles",
-   "text": "Pull the lever in Edgeville. It leads to level 51 Wilderness, where players can attack you. Pull again for Ardougne, again for the diary, and again to end up back in Ardougne.",
+   "text": "Go to the lever in Edgeville.",
    "targets": [
     {
      "type": "OBJECT",
@@ -642,8 +642,226 @@
     "x": 3090,
     "y": 3475,
     "plane": 0,
-    "radius": 5
+    "radius": 3
    },
+   "conditions": [
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.4",
+   "match": "head south and grab two nettles",
+   "text": "Pull the lever in Edgeville. It leads to level 51 Wilderness, where players can attack you. Pull that lever too, for Ardougne.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Lever"
+    }
+   ],
+   "area": {
+    "x": 2561,
+    "y": 3311,
+    "plane": 0,
+    "radius": 30
+   },
+   "verified": false,
+   "conditions": [
+    {
+     "type": "AT_AREA"
+    }
+   ]
+  },
+  {
+   "step": "1.1.4",
+   "match": "head south and grab two nettles",
+   "text": "Pull the Ardougne lever for the diary task, then pull again to get back to Ardougne.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Lever"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "DIARY_TASK",
+     "level": 1
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.4",
+   "match": "head south and grab two nettles",
+   "text": "Pull the lever again to get back to Ardougne.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Lever"
+    }
+   ],
+   "area": {
+    "x": 2561,
+    "y": 3311,
+    "plane": 0,
+    "radius": 30
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.5",
+   "match": "Enter the cave east of the clocktower and talk to Clivet",
+   "text": "Talk to Clivet in the cave and side with Hazeel.",
+   "guide": "HAZEEL_CULT",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "HAZEEL_CULT",
+     "level": 4
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.5",
+   "match": "Enter the cave east of the clocktower and talk to Clivet",
+   "text": "Leave the cave and run to the Monastery.",
+   "area": {
+    "x": 2606,
+    "y": 3211,
+    "plane": 0,
+    "radius": 25
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "use the bottle of poison on the cooking range",
+   "text": "Turn Valve 1 RIGHT and Valve 2 RIGHT, then use the poison on the range in the Carnillean basement.",
+   "guide": "HAZEEL_CULT",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "HAZEEL_CULT",
+     "level": 5
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "Return the blanket to Brother Omad",
+   "text": "Return the blanket to Brother Omad and keep talking until he sends you to Brother Cedric.",
+   "guide": "MONKS_FRIEND",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "MONKS_FRIEND",
+     "level": 30
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "then go to Brother Cedric, give him the jug",
+   "text": "Turn Valve 5 RIGHT and Valve 4 RIGHT, then give Brother Cedric the jug of water and logs.",
+   "guide": "MONKS_FRIEND",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "MONKS_FRIEND",
+     "level": 70
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "start the steps for the white cog",
+   "text": "Go down the ladder and north-west for the white cog. Grab a second rat poison on the way.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "White cog",
+     "id": 20
+    }
+   ],
+   "items": [
+    {
+     "id": 20,
+     "name": "White cog"
+    }
+   ],
+   "guide": "CLOCK_TOWER",
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "follow the path to obtain the blue cog",
+   "text": "Fill the nearby bucket at the well, go down the north-east ladder and follow the path to the blue cog.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Blue cog",
+     "id": 22
+    }
+   ],
+   "items": [
+    {
+     "id": 22,
+     "name": "Blue cog"
+    }
+   ],
+   "guide": "CLOCK_TOWER",
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.15",
+   "match": "speak to Gertrude and complete the quest",
+   "text": "Return to Gertrude to complete Gertrude's Cat.",
+   "guide": "GERTRUDES_CAT",
+   "conditions": [
+    {
+     "type": "QUEST_COMPLETE",
+     "quest": "GERTRUDES_CAT"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "2.1.41",
+   "match": "Train slayer to get to level 50 defence",
+   "text": "Train Slayer until 50 Defence, using your ancient staff as a melee weapon.",
+   "conditions": [
+    {
+     "type": "SKILL_LEVEL",
+     "skill": "DEFENCE",
+     "level": 50
+    }
+   ],
    "verified": false
   }
  ]
