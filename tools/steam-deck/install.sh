@@ -10,6 +10,10 @@ SRC="$DATA/source"
 JDK="$DATA/jdk"
 JDK_URL="https://api.adoptium.net/v3/binary/latest/17/ga/linux/x64/jdk/hotspot/normal/eclipse"
 
+BOLT="com.adamcake.Bolt"
+# Kept with everything else so that Bolt's sandbox can use it too.
+export GRADLE_USER_HOME="$DATA/gradle"
+
 unset LD_PRELOAD
 mkdir -p "$DATA" "$HOME/.runelite"
 
@@ -43,8 +47,18 @@ echo "== Building (the first time downloads RuneLite and takes a few minutes)"
 cd "$SRC"
 JAVA_HOME="$JDK" ./gradlew --no-daemon --console=plain writeClientClasspath
 
-mkdir -p "$HOME/.local/share/applications"
-cat > "$HOME/.local/share/applications/bruhsailor-runelite.desktop" <<DESKTOP
+echo
+if command -v flatpak >/dev/null && flatpak info "$BOLT" >/dev/null 2>&1; then
+	# Bolt runs in a sandbox that cannot see these two folders by default.
+	flatpak override --user --filesystem="$DATA" --filesystem="$HOME/.runelite:create" "$BOLT"
+	echo "Done. Quit Bolt completely, open it again, and in its settings set the RuneLite launch command to:"
+	echo
+	echo "    $SRC/tools/steam-deck/run.sh"
+	echo
+	echo "Then press Play as usual. Clear that setting to go back to normal RuneLite."
+else
+	mkdir -p "$HOME/.local/share/applications"
+	cat > "$HOME/.local/share/applications/bruhsailor-runelite.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=RuneLite BRUHsailer
@@ -54,13 +68,7 @@ Icon=$SRC/icon.png
 Terminal=false
 Categories=Game;
 DESKTOP
-chmod +x "$HOME/.local/share/applications/bruhsailor-runelite.desktop"
-
-echo
-echo "Done. 'RuneLite BRUHsailer' is in the application menu under Games."
-if [ ! -f "$HOME/.runelite/credentials.properties" ]; then
-	echo "Still to do: copy credentials.properties from your PC into $HOME/.runelite"
-fi
-if [ -n "$(ls -A "$HOME/.runelite/profiles2" 2>/dev/null)" ]; then
-	echo "Note: this Deck already has RuneLite profiles. Rename $HOME/.runelite/profiles2 before copying the PC's over."
+	chmod +x "$HOME/.local/share/applications/bruhsailor-runelite.desktop"
+	echo "Done. Bolt was not found, so 'RuneLite BRUHsailer' was added to the application menu under Games."
+	echo "Without Bolt, logging in needs credentials.properties in $HOME/.runelite"
 fi
