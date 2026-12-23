@@ -1,10 +1,13 @@
 package com.bruhsailor.plugin;
 
 import java.awt.Color;
+import java.awt.event.InputEvent;
+import java.awt.event.KeyEvent;
 import net.runelite.client.config.Alpha;
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
+import net.runelite.client.config.Keybind;
 
 @ConfigGroup("bruhsailorcues")
 public interface CueConfig extends Config
@@ -106,6 +109,17 @@ public interface CueConfig extends Config
     default boolean showPath()
     {
         return true;
+    }
+
+    @ConfigItem(
+        keyName = "completeHotkey",
+        name = "Tick current sentence",
+        description = "Marks the sentence in the on-screen box as done and moves to the next one",
+        position = 10
+    )
+    default Keybind completeHotkey()
+    {
+        return new Keybind(KeyEvent.VK_D, InputEvent.CTRL_DOWN_MASK);
     }
 
     @Alpha

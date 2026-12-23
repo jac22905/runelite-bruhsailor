@@ -223,6 +223,7 @@ public class CueService
         }
         noteManualUndos();
 
+        Active prev = active;
         Active next = null;
         if (cur != null && !state.isComplete(cur))
         {
@@ -247,6 +248,39 @@ public class CueService
             }
         }
         active = next;
+
+        if (next == null && prev != null && prev.step.equals(cur) && config.autoAdvance() && justFinished(prev))
+        {
+            SwingUtilities.invokeLater(() ->
+            {
+                if (cur.equals(state.getCurrent()))
+                {
+                    state.setComplete(cur, true);
+                    state.next();
+                }
+            });
+        }
+    }
+
+    /** True when the last cued sentence of the step has just been ticked, so the step is finished. */
+    private boolean justFinished(Active last)
+    {
+        return last.bulletIdx >= 0
+            ? !state.isComplete(last.step) && state.isBulletComplete(last.step, last.bulletIdx)
+            : state.isComplete(last.step) && autoDone.contains(last.key());
+    }
+
+    /** Ticks the sentence being shown (hotkey), for cues the plugin cannot detect by itself. */
+    void completeCurrent()
+    {
+        clientThread.invokeLater(() ->
+        {
+            Active a = active;
+            if (a != null && config.enabled() && client.getGameState() == GameState.LOGGED_IN)
+            {
+                advance(a);
+            }
+        });
     }
 
     /** If the user un-ticks a sentence we auto-ticked, stop auto-advancing it until the step changes. */
@@ -375,7 +409,8 @@ public class CueService
     boolean matchesNpc(Cue.Target t, NPC npc)
     {
         if (!Cue.TARGET_NPC.equals(t.type)) return false;
-        if (t.id != null) return npc.getId() == t.id;
+        // Many quest NPCs swap ids as the quest progresses, so an id is a hint and the name still counts.
+        if (t.id != null && npc.getId() == t.id) return true;
         String name = npc.getName();
         return name != null && t.name != null && Text.removeTags(name).equalsIgnoreCase(t.name);
     }
@@ -412,6 +447,10 @@ public class CueService
     /** Widget group of the "Select an Option" chat menu, and the child holding the option rows. */
     private static final int DIALOG_OPTIONS_GROUP = 219;
     private static final int DIALOG_OPTIONS_CHILD = 1;
+    /** Widget groups of the NPC and player chat boxes; child 4 is the speaker's name in both. */
+    private static final int DIALOG_NPC_GROUP = 231;
+    private static final int DIALOG_PLAYER_GROUP = 217;
+    private static final int DIALOG_NPC_NAME_CHILD = 4;
 
     /** Turns the correct dialogue option's text a different color, as Quest Helper does. */
     @Subscribe
@@ -465,6 +504,7 @@ public class CueService
             return;
         }
 
+        noteNpcDialogue();
         a = pickStage(a);
         locateTarget(a);
 
@@ -472,6 +512,40 @@ public class CueService
         {
             advance(a);
         }
+    }
+
+    /** Remembers which NPCs have actually spoken to the player since the step started. */
+    private void noteNpcDialogue()
+    {
+        Widget name = client.getWidget(DIALOG_NPC_GROUP, DIALOG_NPC_NAME_CHILD);
+        if (name != null && !name.isHidden() && name.getText() != null)
+        {
+            talkedTo.add(SentenceIndex.normalize(Text.removeTags(name.getText())));
+        }
+    }
+
+    /** Chat boxes sometimes use a longer or shorter name than the NPC itself ("Veos" / "Captain Veos"). */
+    private boolean hasTalkedTo(String npc)
+    {
+        for (String said : talkedTo)
+        {
+            if (!said.isEmpty() && (said.contains(npc) || npc.contains(said))) return true;
+        }
+        return false;
+    }
+
+    /** True while any chat dialogue is on screen, so a talk-to cue stays up until the conversation ends. */
+    private boolean inDialogue()
+    {
+        return isOpen(DIALOG_NPC_GROUP, DIALOG_NPC_NAME_CHILD)
+            || isOpen(DIALOG_PLAYER_GROUP, DIALOG_NPC_NAME_CHILD)
+            || isOpen(DIALOG_OPTIONS_GROUP, DIALOG_OPTIONS_CHILD);
+    }
+
+    private boolean isOpen(int group, int child)
+    {
+        Widget w = client.getWidget(group, child);
+        return w != null && !w.isHidden();
     }
 
     /** True when a stage has completion conditions and they all hold. */
@@ -686,7 +760,7 @@ public class CueService
                     return key != null && usedOn.contains(SentenceIndex.normalize(key));
                 }
                 case Cue.COND_TALKED_TO:
-                    return c.npc != null && talkedTo.contains(SentenceIndex.normalize(c.npc));
+                    return c.npc != null && !inDialogue() && hasTalkedTo(SentenceIndex.normalize(c.npc));
                 case Cue.COND_AT_AREA:
                 {
                     Player p = client.getLocalPlayer();
@@ -743,7 +817,8 @@ public class CueService
         {
             if (it != null && it.getId() > 0)
             {
-                counts.merge(it.getId(), it.getQuantity(), Integer::sum);
+                // Noted stacks count as the item itself.
+                counts.merge(itemManager.canonicalize(it.getId()), it.getQuantity(), Integer::sum);
             }
         }
         return counts;
@@ -778,10 +853,6 @@ public class CueService
         if ("Use".equals(option) && target.contains(" -> "))
         {
             usedOn.add(SentenceIndex.normalize(target));
-        }
-        else if ("Talk-to".equals(option))
-        {
-            talkedTo.add(SentenceIndex.normalize(target));
         }
     }
 

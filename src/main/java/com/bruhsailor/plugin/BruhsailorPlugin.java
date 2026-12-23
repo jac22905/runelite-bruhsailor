@@ -8,12 +8,14 @@ import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.EventBus;
 import net.runelite.client.game.ItemManager;
+import net.runelite.client.input.KeyManager;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.NavigationButton;
 import net.runelite.client.ui.overlay.OverlayManager;
 import net.runelite.client.ui.overlay.worldmap.WorldMapPointManager;
+import net.runelite.client.util.HotkeyListener;
 import net.runelite.client.util.ImageUtil;
 
 import javax.inject.Inject;
@@ -39,7 +41,9 @@ public class BruhsailorPlugin extends Plugin
     @Inject private OverlayManager overlayManager;
     @Inject private WorldMapPointManager worldMapPointManager;
     @Inject private CueConfig cueConfig;
+    @Inject private KeyManager keyManager;
 
+    private HotkeyListener completeHotkey;
     private NavigationButton navButton;
     private BruhsailorPanel panel;
     private CueService cueService;
@@ -118,11 +122,27 @@ public class BruhsailorPlugin extends Plugin
         overlayManager.add(cueArrowOverlay);
         overlayManager.add(cueMinimapOverlay);
         cueService.start();
+
+        CueService service = cueService;
+        completeHotkey = new HotkeyListener(() -> cueConfig.completeHotkey())
+        {
+            @Override
+            public void hotkeyPressed()
+            {
+                service.completeCurrent();
+            }
+        };
+        keyManager.registerKeyListener(completeHotkey);
     }
 
     @Override
     protected void shutDown()
     {
+        if (completeHotkey != null)
+        {
+            keyManager.unregisterKeyListener(completeHotkey);
+            completeHotkey = null;
+        }
         if (cueService != null)
         {
             cueService.stop();

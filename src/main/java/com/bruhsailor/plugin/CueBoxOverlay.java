@@ -14,6 +14,8 @@ import java.awt.Graphics2D;
 /** On-screen box showing the current instruction and the items it needs. */
 public class CueBoxOverlay extends OverlayPanel
 {
+    private static final int MAX_TEXT = 320;
+
     private final CueService service;
     private final CueConfig config;
 
@@ -40,7 +42,7 @@ public class CueBoxOverlay extends OverlayPanel
             .color(Color.YELLOW)
             .build());
         panelComponent.getChildren().add(LineComponent.builder()
-            .left(a.displayText())
+            .left(shorten(a.displayText()))
             .build());
 
         String floor = service.floorHint();
@@ -64,6 +66,19 @@ public class CueBoxOverlay extends OverlayPanel
                     .build());
             }
         }
+        if (a.cue.conditions == null || a.cue.conditions.isEmpty())
+        {
+            panelComponent.getChildren().add(LineComponent.builder()
+                .left("When done: " + config.completeHotkey())
+                .leftColor(Color.GRAY)
+                .build());
+        }
         return super.render(g);
+    }
+
+    /** Some guide sentences are paragraphs; the side panel always has the full text. */
+    private static String shorten(String s)
+    {
+        return s.length() <= MAX_TEXT ? s : s.substring(0, s.lastIndexOf(' ', MAX_TEXT)) + " ...";
     }
 }
