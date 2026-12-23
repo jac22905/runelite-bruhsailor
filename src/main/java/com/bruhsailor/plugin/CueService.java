@@ -4,7 +4,6 @@ import com.bruhsailor.plugin.model.Cue;
 import com.bruhsailor.plugin.model.Step;
 import net.runelite.api.ChatMessageType;
 import net.runelite.api.Client;
-import net.runelite.api.GameObject;
 import net.runelite.api.GameState;
 import net.runelite.api.Item;
 import net.runelite.api.ItemContainer;
@@ -15,11 +14,18 @@ import net.runelite.api.QuestState;
 import net.runelite.api.Skill;
 import net.runelite.api.Tile;
 import net.runelite.api.TileItem;
+import net.runelite.api.TileObject;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.widgets.Widget;
 import net.runelite.api.events.ClientTick;
 import net.runelite.api.events.GameObjectDespawned;
 import net.runelite.api.events.GameObjectSpawned;
+import net.runelite.api.events.DecorativeObjectDespawned;
+import net.runelite.api.events.DecorativeObjectSpawned;
+import net.runelite.api.events.GroundObjectDespawned;
+import net.runelite.api.events.GroundObjectSpawned;
+import net.runelite.api.events.WallObjectDespawned;
+import net.runelite.api.events.WallObjectSpawned;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.ActorDeath;
 import net.runelite.api.events.ChatMessage;
@@ -124,7 +130,7 @@ public class CueService
     // Spawn tracking (client thread writes; overlays read on the client/render thread).
     private final Set<NPC> npcs = ConcurrentHashMap.newKeySet();
     private final Map<TileItem, Tile> groundItems = new ConcurrentHashMap<>();
-    private final Set<GameObject> objects = ConcurrentHashMap.newKeySet();
+    private final Set<TileObject> objects = ConcurrentHashMap.newKeySet();
 
     private final Map<Integer, String> itemNames = new ConcurrentHashMap<>();
     private final Map<Integer, String> objectNames = new ConcurrentHashMap<>();
@@ -146,6 +152,7 @@ public class CueService
     private volatile boolean bankOpened;
     private volatile int diaryTasks;
     private final Map<String, Integer> kills = new ConcurrentHashMap<>();
+    private final List<SeenMessage> messages = new ArrayList<>();
     private final Map<Skill, Integer> xpAtStart = new ConcurrentHashMap<>();
     private final Map<String, Cue> plainCues = new ConcurrentHashMap<>();
 
@@ -406,7 +413,56 @@ public class CueService
     @Subscribe
     public void onGameObjectSpawned(GameObjectSpawned e)
     {
-        GameObject o = e.getGameObject();
+        track(e.getGameObject());
+    }
+
+    @Subscribe
+    public void onGameObjectDespawned(GameObjectDespawned e)
+    {
+        objects.remove(e.getGameObject());
+    }
+
+    // Doors and wall levers, wall decorations, and floor objects are separate kinds with their own events.
+
+    @Subscribe
+    public void onWallObjectSpawned(WallObjectSpawned e)
+    {
+        track(e.getWallObject());
+    }
+
+    @Subscribe
+    public void onWallObjectDespawned(WallObjectDespawned e)
+    {
+        objects.remove(e.getWallObject());
+    }
+
+    @Subscribe
+    public void onDecorativeObjectSpawned(DecorativeObjectSpawned e)
+    {
+        track(e.getDecorativeObject());
+    }
+
+    @Subscribe
+    public void onDecorativeObjectDespawned(DecorativeObjectDespawned e)
+    {
+        objects.remove(e.getDecorativeObject());
+    }
+
+    @Subscribe
+    public void onGroundObjectSpawned(GroundObjectSpawned e)
+    {
+        track(e.getGroundObject());
+    }
+
+    @Subscribe
+    public void onGroundObjectDespawned(GroundObjectDespawned e)
+    {
+        objects.remove(e.getGroundObject());
+    }
+
+    /** Remembers an object if any cue or quest guide could point at it. */
+    private void track(TileObject o)
+    {
         if (guides.objectIds().contains(o.getId()))
         {
             objects.add(o);
@@ -420,12 +476,6 @@ public class CueService
                 return;
             }
         }
-    }
-
-    @Subscribe
-    public void onGameObjectDespawned(GameObjectDespawned e)
-    {
-        objects.remove(e.getGameObject());
     }
 
     @Subscribe
@@ -452,7 +502,7 @@ public class CueService
         return groundItems;
     }
 
-    Collection<GameObject> objects()
+    Collection<TileObject> objects()
     {
         return objects;
     }
@@ -488,7 +538,7 @@ public class CueService
         return t.name.equalsIgnoreCase(name);
     }
 
-    boolean matchesObject(Cue.Target t, GameObject o)
+    boolean matchesObject(Cue.Target t, TileObject o)
     {
         if (!matchesObjectId(t, o.getId())) return false;
         if (t.at == null) return true;
@@ -517,6 +567,8 @@ public class CueService
     private static final int DIALOG_NPC_GROUP = 231;
     private static final int DIALOG_PLAYER_GROUP = 217;
     private static final int DIALOG_NPC_NAME_CHILD = 4;
+    private static final int MESSAGE_BOX_GROUP = 229;
+    private static final int MESSAGE_BOX_TEXT_CHILD = 3;
     private static final int BANK_GROUP = 12;
     private static final int DEPOSIT_BOX_GROUP = 192;
 
@@ -574,6 +626,7 @@ public class CueService
 
         watchSentence(a);
         noteNpcDialogue();
+        noteMessageBoxes();
         a = pickStage(a);
         locateTarget(a);
 
@@ -592,6 +645,7 @@ public class CueService
             bankOpened = false;
             diaryTasks = 0;
             kills.clear();
+            messages.clear();
             xpAtStart.clear();
             talkedTo.clear();
             usedOn.clear();
@@ -622,9 +676,66 @@ public class CueService
         kills.merge(SentenceIndex.normalize(Text.removeTags(npc.getName())), 1, Integer::sum);
     }
 
+    private static final class SeenMessage
+    {
+        private final String text;
+        private final WorldPoint at;
+
+        private SeenMessage(String text, WorldPoint at)
+        {
+            this.text = text;
+            this.at = at;
+        }
+    }
+
+    /** Reads the plain message box and the title of the option menu, e.g. "You turn the valve to the right." */
+    private void noteMessageBoxes()
+    {
+        Widget box = client.getWidget(MESSAGE_BOX_GROUP, MESSAGE_BOX_TEXT_CHILD);
+        if (box != null && !box.isHidden()) noteMessage(box.getText());
+        Widget options = client.getWidget(DIALOG_OPTIONS_GROUP, DIALOG_OPTIONS_CHILD);
+        Widget title = options == null || options.isHidden() ? null : options.getChild(0);
+        if (title != null) noteMessage(title.getText());
+    }
+
+    private void noteMessage(String raw)
+    {
+        Player me = client.getLocalPlayer();
+        if (raw == null || raw.isEmpty() || me == null) return;
+        String text = Text.removeTags(raw.replace("<br>", " ")).toLowerCase();
+        WorldPoint at = me.getWorldLocation();
+        for (SeenMessage m : messages)
+        {
+            if (m.text.equals(text) && m.at.equals(at)) return;
+        }
+        messages.add(new SeenMessage(text, at));
+    }
+
+    private boolean sawMessage(Cue.Condition c, Cue.Area area)
+    {
+        if (c.text == null) return false;
+        for (SeenMessage m : messages)
+        {
+            if (m.text.contains(c.text.toLowerCase()) && (area == null || inArea(m.at, area))) return true;
+        }
+        return false;
+    }
+
+    private static boolean inArea(WorldPoint w, Cue.Area area)
+    {
+        // Towns span several floors; only small spots care which one.
+        return (area.radius > 15 || w.getPlane() == area.plane)
+            && Math.max(Math.abs(w.getX() - area.x), Math.abs(w.getY() - area.y)) <= area.radius;
+    }
+
     @Subscribe
     public void onChatMessage(ChatMessage e)
     {
+        if (e.getType() == ChatMessageType.MESBOX)
+        {
+            noteMessage(e.getMessage());
+            return;
+        }
         if (e.getType() != ChatMessageType.GAMEMESSAGE || e.getMessage() == null) return;
         String text = Text.removeTags(e.getMessage()).toLowerCase();
         if (text.contains("achievement diary") && (text.contains("completed") || text.contains("updated")))
@@ -675,6 +786,17 @@ public class CueService
         return stage.conditions != null && !stage.conditions.isEmpty() && allConditionsMet(stage);
     }
 
+    /** Also counts an on-the-way stage as done once something it leads to is done. */
+    private boolean stageDone(List<Cue> stages, int i)
+    {
+        if (stageDone(stages.get(i))) return true;
+        for (int k = i; k < stages.size() - 1 && stages.get(k).onTheWay; k++)
+        {
+            if (stageDone(stages.get(k + 1))) return true;
+        }
+        return false;
+    }
+
     private boolean questFinished(String quest)
     {
         try
@@ -689,9 +811,9 @@ public class CueService
 
     private boolean allStagesDone(Active a)
     {
-        for (Cue stage : a.stages)
+        for (int i = 0; i < a.stages.size(); i++)
         {
-            if (!stageDone(stage)) return false;
+            if (!stageDone(a.stages, i)) return false;
         }
         return true;
     }
@@ -703,9 +825,10 @@ public class CueService
     private Active pickStage(Active a)
     {
         Cue chosen = a.stages.get(a.stages.size() - 1);
-        for (Cue stage : a.stages)
+        for (int i = 0; i < a.stages.size(); i++)
         {
-            if (!stageDone(stage))
+            Cue stage = a.stages.get(i);
+            if (!stageDone(a.stages, i))
             {
                 chosen = stage;
                 break;
@@ -780,7 +903,7 @@ public class CueService
         @Override
         public boolean objectPresent(int id)
         {
-            for (GameObject o : objects)
+            for (TileObject o : objects)
             {
                 if (o.getId() == id) return true;
             }
@@ -831,7 +954,7 @@ public class CueService
             }
             else if (Cue.TARGET_OBJECT.equals(t.type))
             {
-                for (GameObject o : objects)
+                for (TileObject o : objects)
                 {
                     if (!matchesObject(t, o)) continue;
                     WorldPoint w = o.getWorldLocation();
@@ -952,6 +1075,14 @@ public class CueService
             {
                 case Cue.COND_HAS_ITEMS:
                     return hasRequiredItems(cue, INVENTORY_CONTAINER_ID);
+                case Cue.COND_MESSAGE:
+                    return sawMessage(c, c.area != null ? c.area : cue.area);
+                case Cue.COND_LACKS_ITEMS:
+                {
+                    Map<Integer, Integer> carried = countItems(INVENTORY_CONTAINER_ID);
+                    return carried != null && cue.items != null
+                        && cue.items.stream().noneMatch(i -> i.required && carried.getOrDefault(i.id, 0) > 0);
+                }
                 case Cue.COND_OWNS_ITEMS:
                     return ownsRequiredItems(cue);
                 case Cue.COND_BANK_OPENED:
@@ -980,11 +1111,8 @@ public class CueService
                 case Cue.COND_AT_AREA:
                 {
                     Player p = client.getLocalPlayer();
-                    if (cue.area == null || p == null) return false;
-                    WorldPoint w = p.getWorldLocation();
-                    // Towns span several floors; only small spots care which one.
-                    return (cue.area.radius > 15 || w.getPlane() == cue.area.plane)
-                        && Math.max(Math.abs(w.getX() - cue.area.x), Math.abs(w.getY() - cue.area.y)) <= cue.area.radius;
+                    Cue.Area area = c.area != null ? c.area : cue.area;
+                    return area != null && p != null && inArea(p.getWorldLocation(), area);
                 }
                 case Cue.COND_SKILL_LEVEL:
                     return client.getRealSkillLevel(Skill.valueOf(c.skill)) >= c.level;

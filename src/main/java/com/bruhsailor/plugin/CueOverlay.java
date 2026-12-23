@@ -3,6 +3,7 @@ package com.bruhsailor.plugin;
 import com.bruhsailor.plugin.model.Cue;
 import net.runelite.api.Client;
 import net.runelite.api.GameObject;
+import net.runelite.api.TileObject;
 import net.runelite.api.GameState;
 import net.runelite.api.NPC;
 import net.runelite.api.Perspective;
@@ -91,11 +92,11 @@ public class CueOverlay extends Overlay
                 }
                 else if (Cue.TARGET_OBJECT.equals(t.type))
                 {
-                    for (GameObject o : service.objects())
+                    for (TileObject o : service.objects())
                     {
                         if (o.getPlane() == plane && service.matchesObject(t, o))
                         {
-                            Shape hull = o.getConvexHull();
+                            Shape hull = o instanceof GameObject ? ((GameObject) o).getConvexHull() : o.getClickbox();
                             if (hull != null)
                             {
                                 OverlayUtil.renderPolygon(g, hull, color);

@@ -1046,14 +1046,578 @@
   },
   {
    "step": "1.1.6",
+   "match": "start the steps for the white cog",
+   "text": "Climb down the ladder in the Clock Tower.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Ladder",
+     "id": 17384,
+     "at": {
+      "x": 2566,
+      "y": 3242,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2566,
+    "y": 3242,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2596,
+      "y": 9632,
+      "plane": 0,
+      "radius": 45
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "start the steps for the white cog",
+   "text": "Go through the north-western door and take 2 rat poisons (one is spare for later).",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Rat poison",
+     "id": 24
+    }
+   ],
+   "items": [
+    {
+     "id": 24,
+     "name": "Rat poison",
+     "qty": 2
+    }
+   ],
+   "area": {
+    "x": 2564,
+    "y": 9662,
+    "plane": 0,
+    "radius": 5
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "start the steps for the white cog",
+   "text": "Pull the marked lever up, use rat poison on the food trough, wait for the rats to die, then go through the gate for the white cog.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Lever",
+     "id": 33,
+     "at": {
+      "x": 2591,
+      "y": 9661,
+      "plane": 0,
+      "radius": 3
+     }
+    },
+    {
+     "type": "OBJECT",
+     "name": "Gate",
+     "id": 39,
+     "at": {
+      "x": 2579,
+      "y": 9656,
+      "plane": 0,
+      "radius": 3
+     }
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "White cog",
+     "id": 20
+    }
+   ],
+   "items": [
+    {
+     "id": 20,
+     "name": "White cog"
+    }
+   ],
+   "use": {
+    "item": {
+     "id": 24,
+     "name": "Rat poison"
+    },
+    "target": {
+     "type": "OBJECT",
+     "name": "Food trough",
+     "id": 40,
+     "at": {
+      "x": 2587,
+      "y": 9654,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   },
+   "area": {
+    "x": 2577,
+    "y": 9655,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "head southwest to the stone circle",
+   "text": "Climb the ladder next to the white cog.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Ladder",
+     "id": 17385,
+     "at": {
+      "x": 2575,
+      "y": 9655,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2575,
+    "y": 9655,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2585,
+      "y": 3240,
+      "plane": 0,
+      "radius": 60
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "head southwest to the stone circle",
+   "text": "Get the child's blanket from the cave under the stone circle.",
+   "guide": "MONKS_FRIEND",
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "items": [
+    {
+     "id": 90,
+     "name": "Child's blanket"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
    "match": "use the bottle of poison on the cooking range",
-   "text": "Turn Valve 1 RIGHT and Valve 2 RIGHT, then use the poison on the range in the Carnillean basement.",
+   "text": "Climb back up the ladder.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Ladder",
+     "id": 17385,
+     "at": {
+      "x": 2561,
+      "y": 9622,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2561,
+    "y": 9622,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2585,
+      "y": 3240,
+      "plane": 0,
+      "radius": 60
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "use the bottle of poison on the cooking range",
+   "text": "Turn Valve 1 RIGHT: west of the Clock Tower.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Sewer valve",
+     "id": 2844,
+     "at": {
+      "x": 2562,
+      "y": 3247,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2562,
+    "y": 3247,
+    "plane": 0,
+    "radius": 6
+   },
+   "dialogOptions": [
+    "Turn it to the right."
+   ],
+   "conditions": [
+    {
+     "type": "MESSAGE",
+     "text": "right"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "use the bottle of poison on the cooking range",
+   "text": "Turn Valve 2 RIGHT: behind the Carnillean house.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Sewer valve",
+     "id": 2845,
+     "at": {
+      "x": 2572,
+      "y": 3263,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2572,
+    "y": 3263,
+    "plane": 0,
+    "radius": 6
+   },
+   "dialogOptions": [
+    "Turn it to the right."
+   ],
+   "conditions": [
+    {
+     "type": "MESSAGE",
+     "text": "right"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "use the bottle of poison on the cooking range",
+   "text": "Climb down into the Carnillean basement and use the poison on the range.",
    "guide": "HAZEEL_CULT",
    "conditions": [
     {
      "type": "QUEST_PROGRESS",
      "quest": "HAZEEL_CULT",
      "level": 5
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "Go upstairs and talk to Ceril",
+   "text": "Go upstairs and talk to Ceril Carnillean.",
+   "guide": "HAZEEL_CULT",
+   "conditions": [
+    {
+     "type": "TALKED_TO",
+     "npc": "Ceril Carnillean"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "Return to Clivet.",
+   "text": "Enter the cave east of the Clock Tower.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Cave entrance",
+     "id": 2852,
+     "at": {
+      "x": 2587,
+      "y": 3235,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2587,
+    "y": 3235,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2568,
+      "y": 9682,
+      "plane": 0,
+      "radius": 6
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "Return to Clivet.",
+   "text": "Talk to Clivet.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Clivet",
+     "id": 12095
+    }
+   ],
+   "area": {
+    "x": 2569,
+    "y": 9682,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "TALKED_TO",
+     "npc": "Clivet"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "place the white cog in the clocktower",
+   "text": "Leave the cave.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Stairs",
+     "id": 2853,
+     "at": {
+      "x": 2571,
+      "y": 9684,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2571,
+    "y": 9684,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2585,
+      "y": 3240,
+      "plane": 0,
+      "radius": 60
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "place the white cog in the clocktower",
+   "text": "Turn Valve 3 LEFT: east of the Clock Tower, just north of the cave.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Sewer valve",
+     "id": 2846,
+     "at": {
+      "x": 2585,
+      "y": 3245,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2585,
+    "y": 3245,
+    "plane": 0,
+    "radius": 6
+   },
+   "dialogOptions": [
+    "Turn it to the left."
+   ],
+   "conditions": [
+    {
+     "type": "MESSAGE",
+     "text": "left"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "place the white cog in the clocktower",
+   "text": "Climb the Clock Tower stairs.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Staircase",
+     "id": 16671,
+     "at": {
+      "x": 2573,
+      "y": 3241,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2573,
+    "y": 3241,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2568,
+      "y": 3242,
+      "plane": 1,
+      "radius": 8
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "place the white cog in the clocktower",
+   "text": "Climb the stairs again, to the top floor.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Staircase",
+     "id": 16672,
+     "at": {
+      "x": 2573,
+      "y": 3241,
+      "plane": 1,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2573,
+    "y": 3241,
+    "plane": 1,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2568,
+      "y": 3242,
+      "plane": 2,
+      "radius": 8
+     }
+    }
+   ],
+   "dialogOptions": [
+    "Climb up the stairs."
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "place the white cog in the clocktower",
+   "text": "Use the white cog on the white spindle (top floor).",
+   "items": [
+    {
+     "id": 20,
+     "name": "White cog"
+    }
+   ],
+   "use": {
+    "item": {
+     "id": 20,
+     "name": "White cog"
+    },
+    "target": {
+     "type": "OBJECT",
+     "name": "Clock spindle",
+     "id": 31,
+     "at": {
+      "x": 2567,
+      "y": 3241,
+      "plane": 2,
+      "radius": 3
+     }
+    }
+   },
+   "area": {
+    "x": 2567,
+    "y": 3241,
+    "plane": 2,
+    "radius": 4
+   },
+   "conditions": [
+    {
+     "type": "LACKS_ITEMS"
+    },
+    {
+     "type": "AT_AREA"
     }
    ],
    "verified": false
@@ -1075,7 +1639,75 @@
   {
    "step": "1.1.6",
    "match": "then go to Brother Cedric, give him the jug",
-   "text": "Turn Valve 5 RIGHT and Valve 4 RIGHT, then give Brother Cedric the jug of water and logs.",
+   "text": "Turn Valve 5 RIGHT: north of the monastery.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Sewer valve",
+     "id": 2848,
+     "at": {
+      "x": 2611,
+      "y": 3242,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2611,
+    "y": 3242,
+    "plane": 0,
+    "radius": 6
+   },
+   "dialogOptions": [
+    "Turn it to the right."
+   ],
+   "conditions": [
+    {
+     "type": "MESSAGE",
+     "text": "right"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "then go to Brother Cedric, give him the jug",
+   "text": "Turn Valve 4 RIGHT: next to the zoo.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Sewer valve",
+     "id": 2847,
+     "at": {
+      "x": 2597,
+      "y": 3263,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2597,
+    "y": 3263,
+    "plane": 0,
+    "radius": 6
+   },
+   "dialogOptions": [
+    "Turn it to the right."
+   ],
+   "conditions": [
+    {
+     "type": "MESSAGE",
+     "text": "right"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "then go to Brother Cedric, give him the jug",
+   "text": "Give Brother Cedric the jug of water and then the logs.",
    "guide": "MONKS_FRIEND",
    "conditions": [
     {
@@ -1088,22 +1720,28 @@
   },
   {
    "step": "1.1.6",
-   "match": "start the steps for the white cog",
-   "text": "Go down the ladder and north-west for the white cog. Grab a second rat poison on the way.",
+   "match": "follow the path to obtain the blue cog",
+   "text": "Take the bucket next to Brother Cedric.",
    "targets": [
     {
      "type": "GROUND_ITEM",
-     "name": "White cog",
-     "id": 20
+     "name": "Bucket",
+     "id": 1925
     }
    ],
    "items": [
     {
-     "id": 20,
-     "name": "White cog"
+     "id": 1925,
+     "name": "Bucket"
     }
    ],
-   "guide": "CLOCK_TOWER",
+   "area": {
+    "x": 2616,
+    "y": 3255,
+    "plane": 0,
+    "radius": 5
+   },
+   "onTheWay": true,
    "conditions": [
     {
      "type": "HAS_ITEMS"
@@ -1114,8 +1752,96 @@
   {
    "step": "1.1.6",
    "match": "follow the path to obtain the blue cog",
-   "text": "Fill the nearby bucket at the well, go down the north-east ladder and follow the path to the blue cog.",
+   "text": "Fill the bucket at the well.",
+   "items": [
+    {
+     "id": 1929,
+     "name": "Bucket of water"
+    }
+   ],
+   "use": {
+    "item": {
+     "id": 1925,
+     "name": "Bucket"
+    },
+    "target": {
+     "type": "OBJECT",
+     "name": "Well",
+     "id": 884,
+     "at": {
+      "x": 2612,
+      "y": 3254,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   },
+   "area": {
+    "x": 2612,
+    "y": 3254,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "follow the path to obtain the blue cog",
+   "text": "Climb down the ladder north-east of Brother Cedric.",
    "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Ladder",
+     "id": 17384,
+     "at": {
+      "x": 2621,
+      "y": 3261,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2621,
+    "y": 3261,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2596,
+      "y": 9632,
+      "plane": 0,
+      "radius": 45
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "follow the path to obtain the blue cog",
+   "text": "Follow the tunnel, push the wall at the end and take the blue cog.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Wall",
+     "id": 1597,
+     "at": {
+      "x": 2575,
+      "y": 9631,
+      "plane": 0,
+      "radius": 3
+     }
+    },
     {
      "type": "GROUND_ITEM",
      "name": "Blue cog",
@@ -1128,10 +1854,578 @@
      "name": "Blue cog"
     }
    ],
-   "guide": "CLOCK_TOWER",
+   "area": {
+    "x": 2574,
+    "y": 9633,
+    "plane": 0,
+    "radius": 5
+   },
    "conditions": [
     {
      "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "place the blue cog in the clocktower",
+   "text": "Climb up the ladder.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Ladder",
+     "id": 17385,
+     "at": {
+      "x": 2572,
+      "y": 9631,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2572,
+    "y": 9631,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2585,
+      "y": 3240,
+      "plane": 0,
+      "radius": 60
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "place the blue cog in the clocktower",
+   "text": "Climb the Clock Tower stairs.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Staircase",
+     "id": 16671,
+     "at": {
+      "x": 2573,
+      "y": 3241,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2573,
+    "y": 3241,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2568,
+      "y": 3242,
+      "plane": 1,
+      "radius": 8
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "place the blue cog in the clocktower",
+   "text": "Use the blue cog on the blue spindle (one floor up).",
+   "items": [
+    {
+     "id": 22,
+     "name": "Blue cog"
+    }
+   ],
+   "use": {
+    "item": {
+     "id": 22,
+     "name": "Blue cog"
+    },
+    "target": {
+     "type": "OBJECT",
+     "name": "Clock spindle",
+     "id": 32,
+     "at": {
+      "x": 2569,
+      "y": 3240,
+      "plane": 1,
+      "radius": 3
+     }
+    }
+   },
+   "area": {
+    "x": 2569,
+    "y": 3240,
+    "plane": 1,
+    "radius": 4
+   },
+   "conditions": [
+    {
+     "type": "LACKS_ITEMS"
+    },
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "place the blue cog in the clocktower",
+   "text": "Climb down the stairs.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Staircase",
+     "id": 16672,
+     "at": {
+      "x": 2573,
+      "y": 3241,
+      "plane": 1,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2573,
+    "y": 3241,
+    "plane": 1,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2568,
+      "y": 3242,
+      "plane": 0,
+      "radius": 8
+     }
+    }
+   ],
+   "dialogOptions": [
+    "Climb down the stairs."
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "place the blue cog in the clocktower",
+   "text": "Climb down the ladder in the Clock Tower.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Ladder",
+     "id": 17384,
+     "at": {
+      "x": 2566,
+      "y": 3242,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2566,
+    "y": 3242,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2596,
+      "y": 9632,
+      "plane": 0,
+      "radius": 45
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "place the blue cog in the clocktower",
+   "text": "Go through the north-east door and take the black cog, with the bucket of water in your inventory.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Black cog",
+     "id": 21
+    }
+   ],
+   "items": [
+    {
+     "id": 21,
+     "name": "Black cog"
+    }
+   ],
+   "area": {
+    "x": 2613,
+    "y": 9639,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "place the blue cog in the clocktower",
+   "text": "Use the black cog on the black spindle (basement).",
+   "items": [
+    {
+     "id": 21,
+     "name": "Black cog"
+    }
+   ],
+   "use": {
+    "item": {
+     "id": 21,
+     "name": "Black cog"
+    },
+    "target": {
+     "type": "OBJECT",
+     "name": "Clock spindle",
+     "id": 30,
+     "at": {
+      "x": 2570,
+      "y": 9642,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   },
+   "area": {
+    "x": 2570,
+    "y": 9642,
+    "plane": 0,
+    "radius": 4
+   },
+   "conditions": [
+    {
+     "type": "LACKS_ITEMS"
+    },
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "place the blue cog in the clocktower",
+   "text": "Go through the south-east door and take the red cog.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Red cog",
+     "id": 23
+    }
+   ],
+   "items": [
+    {
+     "id": 23,
+     "name": "Red cog"
+    }
+   ],
+   "area": {
+    "x": 2583,
+    "y": 9613,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "place the blue cog in the clocktower",
+   "text": "Climb up the ladder.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Ladder",
+     "id": 17385,
+     "at": {
+      "x": 2566,
+      "y": 9642,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2566,
+    "y": 9642,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2585,
+      "y": 3240,
+      "plane": 0,
+      "radius": 60
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "place the blue cog in the clocktower",
+   "text": "Use the red cog on the red spindle (ground floor).",
+   "items": [
+    {
+     "id": 23,
+     "name": "Red cog"
+    }
+   ],
+   "use": {
+    "item": {
+     "id": 23,
+     "name": "Red cog"
+    },
+    "target": {
+     "type": "OBJECT",
+     "name": "Clock spindle",
+     "id": 29,
+     "at": {
+      "x": 2568,
+      "y": 3243,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   },
+   "area": {
+    "x": 2568,
+    "y": 3243,
+    "plane": 0,
+    "radius": 4
+   },
+   "conditions": [
+    {
+     "type": "LACKS_ITEMS"
+    },
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "Go to Clivet and board the raft",
+   "text": "Enter the cave east of the Clock Tower.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Cave entrance",
+     "id": 2852,
+     "at": {
+      "x": 2587,
+      "y": 3235,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2587,
+    "y": 3235,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2568,
+      "y": 9682,
+      "plane": 0,
+      "radius": 6
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "Go to Clivet and board the raft",
+   "text": "Board the raft. If it doesn't reach the hideout, a valve is set the wrong way.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Raft",
+     "id": 2849,
+     "at": {
+      "x": 2568,
+      "y": 9679,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2568,
+    "y": 9679,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2607,
+      "y": 9680,
+      "plane": 0,
+      "radius": 14
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "Go to Clivet and board the raft",
+   "text": "Talk to Alomone.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Alomone",
+     "id": 12092
+    }
+   ],
+   "area": {
+    "x": 2607,
+    "y": 9673,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "TALKED_TO",
+     "npc": "Alomone"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "talk to Brother Omad to finish Monk’s Friend",
+   "text": "Take the raft back.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Raft",
+     "id": 2849,
+     "at": {
+      "x": 2607,
+      "y": 9693,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2607,
+    "y": 9693,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2568,
+      "y": 9682,
+      "plane": 0,
+      "radius": 6
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "talk to Brother Omad to finish Monk’s Friend",
+   "text": "Leave the cave.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Stairs",
+     "id": 2853,
+     "at": {
+      "x": 2571,
+      "y": 9684,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2571,
+    "y": 9684,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2585,
+      "y": 3240,
+      "plane": 0,
+      "radius": 60
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "talk to Brother Omad to finish Monk’s Friend",
+   "text": "Talk to Brother Omad to finish Monk's Friend.",
+   "guide": "MONKS_FRIEND",
+   "conditions": [
+    {
+     "type": "QUEST_COMPLETE",
+     "quest": "MONKS_FRIEND"
     }
    ],
    "verified": false
@@ -1167,143 +2461,6 @@
   },
   {
    "step": "1.1.6",
-   "match": "When you exit through the",
-   "text": "Grab Child's blanket.",
-   "items": [
-    {
-     "id": 90,
-     "name": "Child's blanket"
-    }
-   ],
-   "targets": [
-    {
-     "type": "GROUND_ITEM",
-     "name": "Child's blanket",
-     "id": 90
-    }
-   ],
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.6",
-   "match": "Go upstairs and talk to",
-   "text": "Talk to Ceril Carnillean.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Ceril Carnillean",
-     "id": 12085
-    }
-   ],
-   "area": {
-    "x": 2569,
-    "y": 3275,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "What's wrong?",
-    "Yes."
-   ],
-   "conditions": [
-    {
-     "type": "TALKED_TO",
-     "npc": "Ceril Carnillean"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.6",
-   "match": "Return to Clivet.",
-   "text": "Talk to Clivet.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Clivet",
-     "id": 12095
-    }
-   ],
-   "area": {
-    "x": 2569,
-    "y": 9682,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "Alright, I've made my decision.",
-    "Actually, I have no questions.",
-    "I have no more questions.",
-    "What do you mean?"
-   ],
-   "conditions": [
-    {
-     "type": "TALKED_TO",
-     "npc": "Clivet"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.6",
-   "match": "Turn Valve 3 LEFT, place",
-   "text": "Turn Valve 3 LEFT, place the white cog in the clocktower (top floor).",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.6",
-   "match": "Climb up the ladder, place",
-   "text": "Obtain the black cog (north-east direction downstairs).",
-   "items": [
-    {
-     "id": 21,
-     "name": "Black cog"
-    }
-   ],
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.6",
-   "match": "Climb up the ladder, place",
-   "text": "Obtain the red cog (south-east direction downstairs).",
-   "items": [
-    {
-     "id": 23,
-     "name": "Red cog"
-    }
-   ],
-   "conditions": [
-    {
-     "type": "HAS_ITEMS"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.6",
-   "match": "Climb up the ladder, place",
-   "text": "Climb up the ladder, place the blue cog in the clocktower (second floor), obtain the black cog (north-east direction downstairs) and place it (basement), obtain the red cog (south-east direction downstairs) and place it on the correct spindle (first floor).",
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.6",
    "match": "Talk to Brother Kojo to complete",
    "text": "Talk to Brother Kojo to finish Clock Tower.",
    "targets": [
@@ -1324,63 +2481,6 @@
     {
      "type": "QUEST_COMPLETE",
      "quest": "CLOCK_TOWER"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.6",
-   "match": "Go to Clivet and board",
-   "text": "Talk to Alomone.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Alomone",
-     "id": 12092
-    }
-   ],
-   "area": {
-    "x": 2607,
-    "y": 9673,
-    "plane": 0,
-    "radius": 5
-   },
-   "conditions": [
-    {
-     "type": "TALKED_TO",
-     "npc": "Alomone"
-    }
-   ],
-   "verified": false,
-   "generated": true
-  },
-  {
-   "step": "1.1.6",
-   "match": "Head to the Ardougne Monastery",
-   "text": "Talk to Brother Omad to finish Monk's Friend.",
-   "targets": [
-    {
-     "type": "NPC",
-     "name": "Brother Omad",
-     "id": 4244
-    }
-   ],
-   "area": {
-    "x": 2607,
-    "y": 3211,
-    "plane": 0,
-    "radius": 5
-   },
-   "dialogOptions": [
-    "Why can't you sleep, what's wrong?",
-    "Yes."
-   ],
-   "guide": "CLOCK_TOWER",
-   "conditions": [
-    {
-     "type": "QUEST_COMPLETE",
-     "quest": "MONKS_FRIEND"
     }
    ],
    "verified": false,

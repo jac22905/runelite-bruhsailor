@@ -63,9 +63,13 @@ Shortest Path's own settings.
 - `DIARY_TASK` (`"level": n`): n achievement diary messages appeared in the chat box. The wording is matched loosely.
 - `KILLED` (`"npc"`, `"level": n`): n of that NPC died while fighting you.
 - `XP_GAINED` (`"skill"`): any XP in that skill, for lamps and quest rewards.
+- `LACKS_ITEMS`: none of the cue's required items are carried any more (placed or handed over). Pair it with `AT_AREA`.
+- `MESSAGE` (`"text"`): a message box or option-menu title containing the text was shown while in the area.
+- `AT_AREA` and `MESSAGE` may carry their own `"area"` when it differs from the spot the cue points at (a ladder and
+  the cave it leads to).
 - `AT_AREA` ignores the floor when the radius is over 15 (towns).
 
-`BANK_OPENED`, `DIARY_TASK`, `KILLED` and `XP_GAINED` only count what happens while that sentence is the current one.
+`BANK_OPENED`, `DIARY_TASK`, `KILLED`, `XP_GAINED` and `MESSAGE` only count what happens while that sentence is the current one.
 - Target selection picks the nearest match on your floor.
 
 ## Stages
@@ -76,6 +80,10 @@ every tick, and ticks the sentence when every stage is done. List them in order.
 manual and holds the sentence open, so put it last.
 With Auto-advance on, a finished stage stays finished until the step changes or a sentence is unticked, so items can be
 used and places left afterwards.
+
+A stage with `"onTheWay": true` only gets the player somewhere. It is skipped once a stage it leads to is done.
+
+Hazeel Cult valves use the guide's (and Quest Helper's) numbering, not the OSRS Wiki's, which starts at another valve.
 
 ## Generated cues
 

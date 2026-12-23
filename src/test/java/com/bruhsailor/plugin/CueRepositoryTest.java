@@ -27,7 +27,8 @@ public class CueRepositoryTest
         Cue.COND_HAS_ITEMS, Cue.COND_AT_AREA, Cue.COND_SKILL_LEVEL,
         Cue.COND_QUEST_STARTED, Cue.COND_QUEST_COMPLETE,
         Cue.COND_BANK_HAS_ITEMS, Cue.COND_USED_ON, Cue.COND_TALKED_TO, Cue.COND_QUEST_PROGRESS,
-        Cue.COND_OWNS_ITEMS, Cue.COND_BANK_OPENED, Cue.COND_DIARY_TASK, Cue.COND_KILLED, Cue.COND_XP_GAINED));
+        Cue.COND_OWNS_ITEMS, Cue.COND_BANK_OPENED, Cue.COND_DIARY_TASK, Cue.COND_KILLED, Cue.COND_XP_GAINED,
+        Cue.COND_LACKS_ITEMS, Cue.COND_MESSAGE));
 
     private GuideRepository guide;
     private CueRepository cues;
@@ -125,6 +126,14 @@ public class CueRepositoryTest
                         assertNotNull("USED_ON needs a use block in " + c.step, c.use);
                         assertNotNull("USED_ON needs named items/target in " + c.step, c.use.menuTarget());
                         break;
+                    case Cue.COND_LACKS_ITEMS:
+                        assertNotNull("LACKS_ITEMS needs items in " + c.step, c.items);
+                        assertTrue("LACKS_ITEMS needs a required item in " + c.step,
+                            c.items.stream().anyMatch(i -> i.required));
+                        break;
+                    case Cue.COND_MESSAGE:
+                        assertNotNull("MESSAGE needs text in " + c.step, cond.text);
+                        break;
                     case Cue.COND_OWNS_ITEMS:
                         assertNotNull("OWNS_ITEMS needs items in " + c.step, c.items);
                         assertTrue("OWNS_ITEMS needs a required item in " + c.step,
@@ -144,7 +153,7 @@ public class CueRepositoryTest
                         assertNotNull("TALKED_TO needs npc in " + c.step, cond.npc);
                         break;
                     case Cue.COND_AT_AREA:
-                        assertNotNull("AT_AREA needs an area in " + c.step, c.area);
+                        assertTrue("AT_AREA needs an area in " + c.step, c.area != null || cond.area != null);
                         break;
                     case Cue.COND_SKILL_LEVEL:
                         Skill.valueOf(cond.skill);

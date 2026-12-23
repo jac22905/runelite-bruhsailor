@@ -41,6 +41,11 @@ public class Cue
     /** XP was gained in {@link Condition#skill} while the sentence was showing (e.g. an XP lamp). */
     public static final String COND_XP_GAINED = "XP_GAINED";
 
+    /** None of the cue's required items are carried any more (handed over, placed, used up). */
+    public static final String COND_LACKS_ITEMS = "LACKS_ITEMS";
+    /** A message box or menu title containing {@link Condition#text} was shown while standing in the area. */
+    public static final String COND_MESSAGE = "MESSAGE";
+
     public static final String BANK_WITHDRAW = "WITHDRAW";
     public static final String BANK_DEPOSIT = "DEPOSIT";
 
@@ -72,6 +77,11 @@ public class Cue
     public List<String> dialogOptions;
     /** All conditions must hold for auto-advance. Empty or missing means manual only. */
     public List<Condition> conditions;
+    /**
+     * True for a stage that only gets the player somewhere (a ladder, a cave). It also counts as done
+     * when a stage it leads to is done, so taking another route does not hold the sentence up.
+     */
+    public boolean onTheWay;
     /** False until the data has been confirmed in game. Informational. */
     public boolean verified;
 
@@ -167,5 +177,9 @@ public class Cue
         public String quest;
         /** TALKED_TO / KILLED: exact NPC name. */
         public String npc;
+        /** MESSAGE: text to look for, ignoring case. */
+        public String text;
+        /** AT_AREA / MESSAGE: the area to be in, when it differs from the one the cue points at. */
+        public Area area;
     }
 }
