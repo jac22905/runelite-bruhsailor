@@ -830,6 +830,7 @@ public class CueService
      */
     boolean inventoryLacks(Cue cue, int itemId)
     {
+        if (cue.items == null) return false;
         Map<Integer, Integer> counts = countItems(INVENTORY_CONTAINER_ID);
         if (counts == null) return true;
         for (Cue.CueItem ci : cue.items)

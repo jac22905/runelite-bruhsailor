@@ -69,8 +69,8 @@ public interface CueConfig extends Config
 
     @ConfigItem(
         keyName = "highlightInventory",
-        name = "Highlight inventory items",
-        description = "Outline the cue's items in your inventory",
+        name = "Highlight items",
+        description = "Outline the cue's items in your inventory, the bank and shops",
         position = 5
     )
     default boolean highlightInventory()

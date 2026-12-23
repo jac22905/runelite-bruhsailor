@@ -12,11 +12,15 @@ import java.awt.Rectangle;
 /**
  * Outlines the current cue's items in the inventory and, when the bank is open, in the bank:
  * WITHDRAW cues mark what still needs taking out; DEPOSIT cues mark what to put in.
+ * In a shop, marks the stock the player still needs to buy.
  */
 public class CueInventoryOverlay extends WidgetItemOverlay
 {
     /** Widget group of the main bank interface (the item grid); the side inventory is a different group. */
     private static final int BANK_GROUP = 12;
+    /** Widget groups of a shop's stock, and of the inventory shown beside it. */
+    private static final int SHOP_GROUP = 300;
+    private static final int SHOP_SIDE_GROUP = 301;
 
     private final CueService service;
     private final CueConfig config;
@@ -27,6 +31,7 @@ public class CueInventoryOverlay extends WidgetItemOverlay
         this.config = config;
         showOnInventory();
         showOnBank();
+        showOnInterfaces(SHOP_GROUP);
     }
 
     @Override
@@ -45,6 +50,15 @@ public class CueInventoryOverlay extends WidgetItemOverlay
 
         Widget w = widgetItem.getWidget();
         int group = w == null ? -1 : w.getId() >>> 16;
+        if (group == SHOP_SIDE_GROUP)
+        {
+            // Clicking here sells, so never point at it.
+            return;
+        }
+        if (group == SHOP_GROUP && !service.inventoryLacks(cue, itemId))
+        {
+            return; // already bought enough
+        }
         boolean inBankGrid = group == BANK_GROUP;
         boolean bankOpen = inBankGrid || group == 15; // 15: the inventory shown beside the bank
         if (bankOpen && cue.bank != null)

@@ -76,3 +76,5 @@ cued sentence of a step is ticked, the step is marked complete and the guide mov
 
 `TALKED_TO` now needs the NPC to have spoken to you, and holds until the conversation closes. Noted items count for
 `HAS_ITEMS`. An NPC target matches by id or by name, because quest NPCs change id as quests progress.
+
+Cue items are also outlined in an open shop until you hold the needed quantity. No extra data is needed.
