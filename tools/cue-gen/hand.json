@@ -812,7 +812,44 @@
   {
    "step": "1.1.6",
    "match": "start the steps for the white cog",
-   "text": "Go through the north-western door and take 2 rat poisons (one is spare for later).",
+   "text": "Go through the north-western door.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Door",
+     "id": 1535,
+     "at": {
+      "x": 2575,
+      "y": 9651,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2575,
+    "y": 9651,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2564,
+      "y": 9661,
+      "plane": 0,
+      "radius": 9
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "start the steps for the white cog",
+   "text": "Take 2 rat poisons (one is spare for later).",
    "targets": [
     {
      "type": "GROUND_ITEM",
@@ -844,7 +881,7 @@
   {
    "step": "1.1.6",
    "match": "start the steps for the white cog",
-   "text": "Pull the marked lever up, use rat poison on the food trough, wait for the rats to die, then go through the gate for the white cog.",
+   "text": "Pull the marked lever up.",
    "targets": [
     {
      "type": "OBJECT",
@@ -857,6 +894,74 @@
       "radius": 3
      }
     },
+    {
+     "type": "OBJECT",
+     "name": "Lever",
+     "id": 35,
+     "at": {
+      "x": 2591,
+      "y": 9661,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2591,
+    "y": 9661,
+    "plane": 0,
+    "radius": 2
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "OBJECT_PRESENT",
+     "object": 35
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "start the steps for the white cog",
+   "text": "Use rat poison on the food trough.",
+   "use": {
+    "item": {
+     "id": 24,
+     "name": "Rat poison"
+    },
+    "target": {
+     "type": "OBJECT",
+     "name": "Food trough",
+     "id": 40,
+     "at": {
+      "x": 2587,
+      "y": 9654,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   },
+   "area": {
+    "x": 2587,
+    "y": 9654,
+    "plane": 0,
+    "radius": 15
+   },
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "MESSAGE",
+     "text": "swarm towards the poisoned food"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "start the steps for the white cog",
+   "text": "Wait for the rats to die, then go through the gate and take the white cog.",
+   "targets": [
     {
      "type": "OBJECT",
      "name": "Gate",
@@ -880,23 +985,6 @@
      "name": "White cog"
     }
    ],
-   "use": {
-    "item": {
-     "id": 24,
-     "name": "Rat poison"
-    },
-    "target": {
-     "type": "OBJECT",
-     "name": "Food trough",
-     "id": 40,
-     "at": {
-      "x": 2587,
-      "y": 9654,
-      "plane": 0,
-      "radius": 3
-     }
-    }
-   },
    "area": {
     "x": 2577,
     "y": 9655,
@@ -1031,7 +1119,7 @@
    "conditions": [
     {
      "type": "MESSAGE",
-     "text": "right"
+     "text": "to the right"
     }
    ],
    "verified": false
@@ -1065,7 +1153,7 @@
    "conditions": [
     {
      "type": "MESSAGE",
-     "text": "right"
+     "text": "to the right"
     }
    ],
    "verified": false
@@ -1225,7 +1313,7 @@
    "conditions": [
     {
      "type": "MESSAGE",
-     "text": "left"
+     "text": "to the left"
     }
    ],
    "verified": false
@@ -1393,7 +1481,7 @@
    "conditions": [
     {
      "type": "MESSAGE",
-     "text": "right"
+     "text": "to the right"
     }
    ],
    "verified": false
@@ -1427,7 +1515,7 @@
    "conditions": [
     {
      "type": "MESSAGE",
-     "text": "right"
+     "text": "to the right"
     }
    ],
    "verified": false

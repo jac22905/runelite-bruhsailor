@@ -64,7 +64,8 @@ Shortest Path's own settings.
 - `KILLED` (`"npc"`, `"level": n`): n of that NPC died while fighting you.
 - `XP_GAINED` (`"skill"`): any XP in that skill, for lamps and quest rewards.
 - `LACKS_ITEMS`: none of the cue's required items are carried any more (placed or handed over). Pair it with `AT_AREA`.
-- `MESSAGE` (`"text"`): a message box or option-menu title containing the text was shown while in the area.
+- `OBJECT_PRESENT` (`"object": id`): that object is in view, e.g. a lever once pulled. List it in `targets` too.
+- `MESSAGE` (`"text"`): a game message, message box or option-menu title containing the text was shown while in the area.
 - `AT_AREA` and `MESSAGE` may carry their own `"area"` when it differs from the spot the cue points at (a ladder and
   the cave it leads to).
 - `AT_AREA` ignores the floor when the radius is over 15 (towns).

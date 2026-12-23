@@ -28,7 +28,7 @@ public class CueRepositoryTest
         Cue.COND_QUEST_STARTED, Cue.COND_QUEST_COMPLETE,
         Cue.COND_BANK_HAS_ITEMS, Cue.COND_USED_ON, Cue.COND_TALKED_TO, Cue.COND_QUEST_PROGRESS,
         Cue.COND_OWNS_ITEMS, Cue.COND_BANK_OPENED, Cue.COND_DIARY_TASK, Cue.COND_KILLED, Cue.COND_XP_GAINED,
-        Cue.COND_LACKS_ITEMS, Cue.COND_MESSAGE));
+        Cue.COND_LACKS_ITEMS, Cue.COND_MESSAGE, Cue.COND_OBJECT_PRESENT));
 
     private GuideRepository guide;
     private CueRepository cues;
@@ -130,6 +130,10 @@ public class CueRepositoryTest
                         assertNotNull("LACKS_ITEMS needs items in " + c.step, c.items);
                         assertTrue("LACKS_ITEMS needs a required item in " + c.step,
                             c.items.stream().anyMatch(i -> i.required));
+                        break;
+                    case Cue.COND_OBJECT_PRESENT:
+                        assertTrue("OBJECT_PRESENT must be a target in " + c.step,
+                            c.targets.stream().anyMatch(t -> t.id != null && t.id == cond.object));
                         break;
                     case Cue.COND_MESSAGE:
                         assertNotNull("MESSAGE needs text in " + c.step, cond.text);

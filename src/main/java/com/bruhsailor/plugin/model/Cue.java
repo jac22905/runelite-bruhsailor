@@ -45,6 +45,8 @@ public class Cue
     public static final String COND_LACKS_ITEMS = "LACKS_ITEMS";
     /** A message box or menu title containing {@link Condition#text} was shown while standing in the area. */
     public static final String COND_MESSAGE = "MESSAGE";
+    /** The object {@link Condition#object} is in view; it must also be one of the cue's targets. */
+    public static final String COND_OBJECT_PRESENT = "OBJECT_PRESENT";
 
     public static final String BANK_WITHDRAW = "WITHDRAW";
     public static final String BANK_DEPOSIT = "DEPOSIT";
@@ -177,6 +179,8 @@ public class Cue
         public String quest;
         /** TALKED_TO / KILLED: exact NPC name. */
         public String npc;
+        /** OBJECT_PRESENT: object id, e.g. a lever in its "up" position. */
+        public int object;
         /** MESSAGE: text to look for, ignoring case. */
         public String text;
         /** AT_AREA / MESSAGE: the area to be in, when it differs from the one the cue points at. */

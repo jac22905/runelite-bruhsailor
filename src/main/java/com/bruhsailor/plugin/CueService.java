@@ -75,6 +75,7 @@ public class CueService
     private static final int BANK_CONTAINER_ID = 95;
     /** Large objects are listed by a corner tile but located by their centre. */
     private static final int OBJECT_TOLERANCE = 3;
+    private static final int MAX_MESSAGES = 100;
 
     /** Plugin-message namespace used by the Shortest Path plugin. */
     private static final String SHORTEST_PATH_NAMESPACE = "shortestpath";
@@ -708,6 +709,7 @@ public class CueService
         {
             if (m.text.equals(text) && m.at.equals(at)) return;
         }
+        if (messages.size() >= MAX_MESSAGES) messages.remove(0);
         messages.add(new SeenMessage(text, at));
     }
 
@@ -731,10 +733,10 @@ public class CueService
     @Subscribe
     public void onChatMessage(ChatMessage e)
     {
-        if (e.getType() == ChatMessageType.MESBOX)
+        if (e.getType() == ChatMessageType.MESBOX || e.getType() == ChatMessageType.GAMEMESSAGE
+            || e.getType() == ChatMessageType.SPAM)
         {
             noteMessage(e.getMessage());
-            return;
         }
         if (e.getType() != ChatMessageType.GAMEMESSAGE || e.getMessage() == null) return;
         String text = Text.removeTags(e.getMessage()).toLowerCase();
@@ -1075,6 +1077,16 @@ public class CueService
             {
                 case Cue.COND_HAS_ITEMS:
                     return hasRequiredItems(cue, INVENTORY_CONTAINER_ID);
+                case Cue.COND_OBJECT_PRESENT:
+                    for (Cue.Target t : cue.allTargets())
+                    {
+                        if (t.id == null || t.id != c.object) continue;
+                        for (TileObject o : objects)
+                        {
+                            if (matchesObject(t, o)) return true;
+                        }
+                    }
+                    return false;
                 case Cue.COND_MESSAGE:
                     return sawMessage(c, c.area != null ? c.area : cue.area);
                 case Cue.COND_LACKS_ITEMS:
