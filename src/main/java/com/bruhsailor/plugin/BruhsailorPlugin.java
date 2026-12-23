@@ -109,8 +109,18 @@ public class BruhsailorPlugin extends Plugin
             log.error("Failed to load cues.json; guidance cues disabled", e);
             cueRepo = CueRepository.empty();
         }
+        QuestGuides guides;
+        try
+        {
+            guides = QuestGuides.loadBundled(gson);
+        }
+        catch (RuntimeException e)
+        {
+            log.error("Failed to load quest_guides.json; quest steps will not be shown", e);
+            guides = QuestGuides.empty();
+        }
         cueService = new CueService(client, clientThread, itemManager, worldMapPointManager,
-            repo, state, cueRepo, cueConfig, eventBus);
+            repo, state, cueRepo, guides, cueConfig, eventBus);
         cueOverlay = new CueOverlay(this, client, cueService, cueConfig);
         cueInventoryOverlay = new CueInventoryOverlay(cueService, cueConfig);
         cueBoxOverlay = new CueBoxOverlay(this, cueService, cueConfig);

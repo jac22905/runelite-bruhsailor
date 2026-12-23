@@ -45,6 +45,15 @@ public class CueBoxOverlay extends OverlayPanel
             .left(shorten(a.displayText()))
             .build());
 
+        if (a.cue != a.stage)
+        {
+            // The live quest step (from Quest Helper's data) for where the player is in the quest.
+            panelComponent.getChildren().add(LineComponent.builder()
+                .left(shorten(a.cue.text == null ? "Go to the marked spot." : a.cue.text))
+                .leftColor(config.highlightColor())
+                .build());
+        }
+
         String floor = service.floorHint();
         if (floor != null)
         {
@@ -66,7 +75,7 @@ public class CueBoxOverlay extends OverlayPanel
                     .build());
             }
         }
-        if (a.cue.conditions == null || a.cue.conditions.isEmpty())
+        if (a.stage.conditions == null || a.stage.conditions.isEmpty())
         {
             panelComponent.getChildren().add(LineComponent.builder()
                 .left("When done: " + config.completeHotkey())

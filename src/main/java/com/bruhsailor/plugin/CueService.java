@@ -65,6 +65,8 @@ public class CueService
     private static final int INVENTORY_CONTAINER_ID = 93;
     private static final int EQUIPMENT_CONTAINER_ID = 94;
     private static final int BANK_CONTAINER_ID = 95;
+    /** Large objects are listed by a corner tile but located by their centre. */
+    private static final int OBJECT_TOLERANCE = 3;
 
     /** Plugin-message namespace used by the Shortest Path plugin. */
     private static final String SHORTEST_PATH_NAMESPACE = "shortestpath";
@@ -76,13 +78,16 @@ public class CueService
         /** Bullet index, or -1 when the sentence has no checkbox (then the whole step completes). */
         final int bulletIdx;
         /** The stage being shown now. */
+        final Cue stage;
+        /** What to highlight: the stage itself, or the live quest step when the stage follows a quest. */
         final Cue cue;
         final String sentenceText;
         /** All stages of this sentence in order (one entry when the sentence has a single cue). */
         final List<Cue> stages;
 
-        Active(StepId step, int bulletIdx, Cue cue, String sentenceText, List<Cue> stages)
+        Active(StepId step, int bulletIdx, Cue stage, Cue cue, String sentenceText, List<Cue> stages)
         {
+            this.stage = stage;
             this.step = step;
             this.bulletIdx = bulletIdx;
             this.cue = cue;
@@ -97,7 +102,7 @@ public class CueService
 
         String displayText()
         {
-            return cue.text != null && !cue.text.isEmpty() ? cue.text : sentenceText;
+            return stage.text != null && !stage.text.isEmpty() ? stage.text : sentenceText;
         }
     }
 
@@ -108,6 +113,7 @@ public class CueService
     private final GuideRepository repo;
     private final GuideStateService state;
     private final CueRepository cues;
+    private final QuestGuides guides;
     private final CueConfig config;
     private final EventBus bus;
 
@@ -131,6 +137,8 @@ public class CueService
     /** Menu actions seen since the step started (normalised), for USED_ON / TALKED_TO conditions. */
     private final Set<String> usedOn = ConcurrentHashMap.newKeySet();
     private final Set<String> talkedTo = ConcurrentHashMap.newKeySet();
+    /** Stages the player marked done with the hotkey since the step started. */
+    private final Set<Cue> stagesMarkedDone = ConcurrentHashMap.newKeySet();
 
     // Marker bookkeeping (client thread only).
     private String mapKey;
@@ -160,7 +168,8 @@ public class CueService
 
     public CueService(Client client, ClientThread clientThread, ItemManager itemManager,
                       WorldMapPointManager worldMapPointManager, GuideRepository repo,
-                      GuideStateService state, CueRepository cues, CueConfig config, EventBus bus)
+                      GuideStateService state, CueRepository cues, QuestGuides guides,
+                      CueConfig config, EventBus bus)
     {
         this.client = client;
         this.clientThread = clientThread;
@@ -169,6 +178,7 @@ public class CueService
         this.repo = repo;
         this.state = state;
         this.cues = cues;
+        this.guides = guides;
         this.config = config;
         this.bus = bus;
 
@@ -219,6 +229,7 @@ public class CueService
             autoDone.clear();
             usedOn.clear();
             talkedTo.clear();
+            stagesMarkedDone.clear();
             lastStep = cur;
         }
         noteManualUndos();
@@ -241,7 +252,7 @@ public class CueService
                     }
                     if (!stages.isEmpty())
                     {
-                        next = new Active(cur, s.bulletIdx, stages.get(0), s.text, stages);
+                        next = new Active(cur, s.bulletIdx, stages.get(0), stages.get(0), s.text, stages);
                         break;
                     }
                 }
@@ -270,7 +281,7 @@ public class CueService
             : state.isComplete(last.step) && autoDone.contains(last.key());
     }
 
-    /** Ticks the sentence being shown (hotkey), for cues the plugin cannot detect by itself. */
+    /** Hotkey: marks the stage being shown as done, and ticks the sentence once no stage is left. */
     void completeCurrent()
     {
         clientThread.invokeLater(() ->
@@ -278,7 +289,11 @@ public class CueService
             Active a = active;
             if (a != null && config.enabled() && client.getGameState() == GameState.LOGGED_IN)
             {
-                advance(a);
+                stagesMarkedDone.add(a.stage);
+                if (allStagesDone(a))
+                {
+                    advance(a);
+                }
             }
         });
     }
@@ -341,6 +356,11 @@ public class CueService
     public void onItemSpawned(ItemSpawned e)
     {
         TileItem item = e.getItem();
+        if (guides.groundItemIds().contains(item.getId()))
+        {
+            groundItems.put(item, e.getTile());
+            return;
+        }
         for (Cue.Target t : allGroundTargets)
         {
             if (matchesItem(t, item.getId()))
@@ -361,6 +381,11 @@ public class CueService
     public void onGameObjectSpawned(GameObjectSpawned e)
     {
         GameObject o = e.getGameObject();
+        if (guides.objectIds().contains(o.getId()))
+        {
+            objects.add(o);
+            return;
+        }
         for (Cue.Target t : allObjectTargets)
         {
             if (matchesObjectId(t, o.getId()))
@@ -439,7 +464,22 @@ public class CueService
 
     boolean matchesObject(Cue.Target t, GameObject o)
     {
-        return matchesObjectId(t, o.getId());
+        if (!matchesObjectId(t, o.getId())) return false;
+        if (t.at == null) return true;
+        WorldPoint w = WorldPoint.fromLocalInstance(client, o.getLocalLocation(), o.getPlane());
+        return w != null && w.getPlane() == t.at.plane
+            && Math.max(Math.abs(w.getX() - t.at.x), Math.abs(w.getY() - t.at.y)) <= OBJECT_TOLERANCE;
+    }
+
+    /** A guide location as it exists in the loaded scene (instanced areas are copies placed elsewhere). */
+    WorldPoint toScene(Cue.Area a)
+    {
+        WorldPoint wp = new WorldPoint(a.x, a.y, a.plane);
+        for (WorldPoint inScene : WorldPoint.toLocalInstance(client, wp))
+        {
+            return inScene;
+        }
+        return wp;
     }
 
     // ---------------------------------------------------------------- dialogue options
@@ -551,7 +591,21 @@ public class CueService
     /** True when a stage has completion conditions and they all hold. */
     private boolean stageDone(Cue stage)
     {
+        if (stagesMarkedDone.contains(stage)) return true;
+        if (stage.guide != null && questFinished(stage.guide)) return true;
         return stage.conditions != null && !stage.conditions.isEmpty() && allConditionsMet(stage);
+    }
+
+    private boolean questFinished(String quest)
+    {
+        try
+        {
+            return Quest.valueOf(quest).getState(client) == QuestState.FINISHED;
+        }
+        catch (RuntimeException ex)
+        {
+            return false;
+        }
     }
 
     private boolean allStagesDone(Active a)
@@ -569,7 +623,6 @@ public class CueService
      */
     private Active pickStage(Active a)
     {
-        if (a.stages.size() < 2) return a;
         Cue chosen = a.stages.get(a.stages.size() - 1);
         for (Cue stage : a.stages)
         {
@@ -579,13 +632,79 @@ public class CueService
                 break;
             }
         }
-        if (chosen == a.cue) return a;
-        Active next = new Active(a.step, a.bulletIdx, chosen, a.sentenceText, a.stages);
+        Cue shown = chosen.guide == null ? null : guides.current(chosen.guide, new LiveEnv());
+        if (shown == null) shown = chosen;
+        if (chosen == a.stage && shown == a.cue) return a;
+        Active next = new Active(a.step, a.bulletIdx, chosen, shown, a.sentenceText, a.stages);
         if (active == a)
         {
             active = next;
         }
         return next;
+    }
+
+    /** Game state for the quest guides; made fresh each tick. */
+    private final class LiveEnv implements QuestGuides.Env
+    {
+        private Map<Integer, Integer> carried;
+
+        @Override
+        public int varbit(int id)
+        {
+            return client.getVarbitValue(id);
+        }
+
+        @Override
+        public int varp(int id)
+        {
+            return client.getVarpValue(id);
+        }
+
+        @Override
+        public int itemCount(int id)
+        {
+            if (carried == null)
+            {
+                carried = new HashMap<>();
+                addCounts(INVENTORY_CONTAINER_ID);
+                addCounts(EQUIPMENT_CONTAINER_ID);
+            }
+            return carried.getOrDefault(id, 0);
+        }
+
+        private void addCounts(int containerId)
+        {
+            Map<Integer, Integer> c = countItems(containerId);
+            if (c != null) c.forEach((id, n) -> carried.merge(id, n, Integer::sum));
+        }
+
+        @Override
+        public int[] position()
+        {
+            Player me = client.getLocalPlayer();
+            WorldPoint w = me == null ? null : WorldPoint.fromLocalInstance(client, me.getLocalLocation());
+            return w == null ? null : new int[]{w.getX(), w.getY(), w.getPlane()};
+        }
+
+        @Override
+        public boolean npcPresent(int id)
+        {
+            for (NPC n : npcs)
+            {
+                if (n.getId() == id) return true;
+            }
+            return false;
+        }
+
+        @Override
+        public boolean objectPresent(int id)
+        {
+            for (GameObject o : objects)
+            {
+                if (o.getId() == id) return true;
+            }
+            return false;
+        }
     }
 
     /** Finds the nearest visible target (or the area) and points the arrow / map marker at it. */
@@ -648,7 +767,7 @@ public class CueService
 
         if (bestNpc == null && bestPoint == null && cue.area != null)
         {
-            bestPoint = new WorldPoint(cue.area.x, cue.area.y, cue.area.plane);
+            bestPoint = toScene(cue.area);
         }
         applyMarkers(bestNpc, bestPoint, a.displayText());
     }
@@ -773,6 +892,8 @@ public class CueService
                     return client.getRealSkillLevel(Skill.valueOf(c.skill)) >= c.level;
                 case Cue.COND_QUEST_STARTED:
                     return Quest.valueOf(c.quest).getState(client) != QuestState.NOT_STARTED;
+                case Cue.COND_QUEST_PROGRESS:
+                    return questFinished(c.quest) || guides.progress(c.quest, new LiveEnv()) >= c.level;
                 case Cue.COND_QUEST_COMPLETE:
                     return Quest.valueOf(c.quest).getState(client) == QuestState.FINISHED;
                 default:
@@ -835,9 +956,14 @@ public class CueService
         if (counts == null) return true;
         for (Cue.CueItem ci : cue.items)
         {
-            if (ci.id == itemId)
+            if (ci.matches(itemId))
             {
-                return counts.getOrDefault(itemId, 0) < ci.qty;
+                int have = counts.getOrDefault(ci.id, 0);
+                if (ci.alt != null)
+                {
+                    for (Integer other : ci.alt) have += counts.getOrDefault(other, 0);
+                }
+                return have < ci.qty;
             }
         }
         return false;

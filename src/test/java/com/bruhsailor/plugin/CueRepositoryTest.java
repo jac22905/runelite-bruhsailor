@@ -26,7 +26,7 @@ public class CueRepositoryTest
     private static final Set<String> CONDITION_TYPES = new HashSet<>(Arrays.asList(
         Cue.COND_HAS_ITEMS, Cue.COND_AT_AREA, Cue.COND_SKILL_LEVEL,
         Cue.COND_QUEST_STARTED, Cue.COND_QUEST_COMPLETE,
-        Cue.COND_BANK_HAS_ITEMS, Cue.COND_USED_ON, Cue.COND_TALKED_TO));
+        Cue.COND_BANK_HAS_ITEMS, Cue.COND_USED_ON, Cue.COND_TALKED_TO, Cue.COND_QUEST_PROGRESS));
 
     private GuideRepository guide;
     private CueRepository cues;
@@ -165,6 +165,29 @@ public class CueRepositoryTest
                 if (c.use.withItem != null)
                 {
                     assertTrue("withItem needs an id in " + c.step, c.use.withItem.id > 0);
+                }
+            }
+        }
+    }
+
+    @Test
+    public void questGuidesExistForEveryCueThatNeedsOne()
+    {
+        QuestGuides guides = QuestGuides.loadBundled(new Gson());
+        for (Cue c : cues.all())
+        {
+            if (c.guide != null)
+            {
+                assertTrue("no quest guide " + c.guide + " for " + c.step, guides.has(c.guide));
+                Quest.valueOf(c.guide);
+            }
+            if (c.conditions == null) continue;
+            for (Cue.Condition cond : c.conditions)
+            {
+                if (Cue.COND_QUEST_PROGRESS.equals(cond.type))
+                {
+                    assertTrue("no quest guide " + cond.quest + " for " + c.step, guides.has(cond.quest));
+                    assertTrue("progress must be above 0 in " + c.step, cond.level > 0);
                 }
             }
         }

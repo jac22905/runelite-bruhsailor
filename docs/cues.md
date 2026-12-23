@@ -78,3 +78,17 @@ cued sentence of a step is ticked, the step is marked complete and the guide mov
 `HAS_ITEMS`. An NPC target matches by id or by name, because quest NPCs change id as quests progress.
 
 Cue items are also outlined in an open shop until you hold the needed quantity. No extra data is needed.
+
+## Multiquesting: live quest steps
+
+A cue with `"guide": "QUEST_NAME"` shows Quest Helper's step for the player's *current* progress in that quest:
+targets, items, dialogue and location all follow the live quest state. `quest_guides.json` holds Quest Helper's
+progress tables for 213 quests, extracted by `tools/cue-gen/guides.py`. The Quest Helper plugin itself is not needed.
+
+`{"type": "QUEST_PROGRESS", "quest": "...", "level": N}` is met when the quest's progress value reaches N, which is
+how a sentence like "continue X up to the step where..." stops part-way. Without a stop point the live steps still
+show, and the player presses the hotkey when they reach the point the guide describes.
+
+The hotkey marks the current *part* of a sentence as done; the sentence ticks when no part is left.
+
+Not carried over: puzzle solvers, and conditions based on dialogue text, chat messages or interfaces.

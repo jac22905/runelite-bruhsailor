@@ -89,7 +89,7 @@ public class CueInventoryOverlay extends WidgetItemOverlay
         {
             for (Cue.CueItem ci : cue.items)
             {
-                if (ci.id == itemId) return true;
+                if (ci.matches(itemId)) return true;
             }
         }
         if (cue.use != null)

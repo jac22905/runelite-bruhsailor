@@ -171,6 +171,55 @@ IMP=re.compile(r"^(?:now |then |next,? |also,? |again,? |lastly,? |optional(?:ly
 ACT=set("""grab buy talk speak go run head return start complete continue finish do take teleport walk travel bank withdraw deposit bring use collect get make craft cook smelt smith fletch fish mine chop cut burn kill steal pickpocket enter leave exit climb dig search open pick plant harvest check pay move give place put charter build visit train swap equip wear cast enchant break fill turn read drop sell trade claim drink eat board ride fairy minigame home house chronicle games dueling ring castle ardougne fishing clan soul digsite draynor varrock lumbridge falador camelot fenkenstrain salve blast resume progress unlock hop show save catch hunt mount shear spin string add prepare heat clean cross attempt perform pray set store hand interact inspect fight defeat steal restore recharge charge lap boost repair free obtain upgrade note:x stay blackjack loot assemble combine attach alch toggle rebank reset join tag play pull squeeze step shoo remove destroy reclaim release feed feather cancel squeeze browse meet ask tell exchange purchase hire swim crack crush grind mix snipe boil burthorpe kharedst's telegrab wash weave smash turn deliver light run-around pickpocketing necklace apply""".split())-{'x'}
 NOTE=re.compile(r"^(?:note\b|you |if |this |it |it's |there |these |those |the |at this|at level|for |in actuality|do not |don't |we |remember that|that |some |most |none |all |each |every |keep in mind|make sure you have|from here|from now|method:|example)",re.I)
 OPT=re.compile(r"^(?:optional|optionally|alternatively|\(optional|if you )",re.I)
+# ---------- live quest guides and stop points
+G=json.load(open(W+'quest_guides.json')); stops=[]
+STOPW=set("the a an to of in on at for and or then with your you it is as up until till step where need have has go visit talk speak spoken quest from into out his her their them get got take will be are this that after before again part point when can must do done start continue progress complete by via back return use".split())
+def toks(x): return [w for w in re.findall(r"[A-Za-z][A-Za-z']+",N(x).replace("'s",'')) if len(w)>2 and w.lower() not in STOPW]
+def stem(w): w=w.lower(); return re.sub(r'(?:ing|ed|es|s)$','',w) if len(w)>4 else w
+def stage_words(q):
+    if '_w' not in G[q]:
+        G[q]['_w']=[]
+        for st_ in G[q]['stages']:
+            ws=set()
+            for z in st_['steps'][-1:]+[z for z in st_['steps'][:-1]]: ws|={stem(w) for w in toks(z.get('text',''))}|{stem(w) for d in z.get('items',[]) for w in toks(d['name'])}
+            last={stem(w) for z in st_['steps'][-1:] for w in toks(z.get('text',''))}
+            G[q]['_w'].append((st_['at'],ws,last))
+    return G[q]['_w']
+def stage_find(phrase,q):
+    """index range (i,j) of the one contiguous run of stages the phrase describes, else None"""
+    sw=stage_words(q); qn={stem(w) for w in toks(qenum.get(q,''))}
+    ws={stem(w) for w in toks(phrase)}-qn; proper={stem(w) for w in toks(phrase) if w[0].isupper()}-qn
+    df={w:sum(w in a for _,a,_ in sw) for w in ws}
+    ws={w for w in ws if 0<df[w]<=max(3,len(sw)*0.34)}
+    if not ws: return None
+    best=[]
+    for i,(at,a,last) in enumerate(sw):
+        k=ws&a; sc=sum((2.0 if w in proper else 1.0)*(1.0 if w in last else .7)/df[w]**.5 for w in k)
+        best.append((sc,len(k),bool(k&proper)))
+    top=max(b[0] for b in best)
+    hit=[i for i,b in enumerate(best) if b[0]>=top*.8 and b[0]>0]
+    if hit[-1]-hit[0]!=len(hit)-1: return None               # described in several separate places
+    b=best[hit[0]]
+    if not(b[2] or b[1]>=2): return None
+    return hit[0],hit[-1]
+UNT=re.compile(r"\b(until after|until|till|up to(?: and including)?|to the (?:step|point|part)|to where)\b\s*(.*)",re.I)
+AFTER=re.compile(r"\b(?:have|has|you've|you) (?:just )?(?:spoken|talked|got|gotten|obtained|received|visited|collected|completed|finished|killed|made|read|given|planted|the )|^after|until after|\byou (?:get|obtain|receive|collect|have the|have access)\b|^(?:the )?(?:very )?first",re.I)
+def stop(q,clause,whole):
+    """progress value at which the guide wants to stop, or None"""
+    if q not in G: return None
+    m=UNT.search(clause); st_=G[q]['stages']
+    if m:
+        ph=re.split(r"(?<=\w)[;]|, (?:then|and|make|bank|use|keep|teleport|run|go|start|continue|speak|grab|buy)\b| - ",m.group(2))[0]
+        f=stage_find(ph,q)
+        if not f: return None
+        after=bool(AFTER.search(ph) or AFTER.search(m.group(0)[:40])) and not re.search(r"\b(?:need|have|has|asked|told|sent|supposed) to\b|\bwhere you (?:visit|go)\b|\bare sent\b",ph)
+        i=f[1]+1 if after else f[0]
+    else:
+        f=stage_find(whole,q)
+        if not f: return None
+        i=f[1]+1
+    if i>=len(st_) or st_[i]['at']<=0: return None
+    return st_[i]['at']
 stats=Counter(); out=[]; missing=[]
 handm=defaultdict(list)
 for c in hand: handm[c['step']].append(norm(c['match']))
@@ -204,6 +253,7 @@ def dlg(s):
         if d.strip() and d not in out: out.append(d)
     return out
 qsteps=defaultdict(list)
+begun=set()
 for k,ss in sent.items():
     multi=len(ss)>1; nbul=[x for x in ss if x['i']>=0]
     ctx=[]                                       # quests mentioned so far in the step, newest first
@@ -216,7 +266,7 @@ for k,ss in sent.items():
             if q in ctx: ctx.remove(q)
             ctx.insert(0,q)
         if x['i']<0 and multi: stats['nobox']+=1; continue
-        if any(m in norm(x['t']) for m in handm[k]): stats['hand']+=1; continue
+        if any(m in norm(x['t']) for m in handm[k]): stats['hand']+=1; begun|={q for _,_,q in qs}; continue
         if re.match(r"TL;DR|Eat your food|From now",t): stats['note']+=1; continue
         opt=bool(OPT.match(full)); w=IMP.match(t)
         act=w and w.group(1).lower() in ACT
@@ -225,8 +275,12 @@ for k,ss in sent.items():
         for a,b,q in qs:
             pre=t[:a]; tail=t[b:b+75]
             vm=[m for m in re.finditer(r"\b"+VERB+r"\b",pre,re.I)]
-            if re.search(r"\b(?:for|after|before|once|during|requires?|of|by|used in|until after)\s+(?:the |completing |starting |finishing |completion of |doing |step of )?$",pre,re.I) and not re.search(r"rest of (?:the )?$",pre): continue
-            if not vm: continue
+            if re.search(r"\b(?:for|after|before|once|during|requires?|of|by|used in|until after)\s+(?:the |completing |starting |finishing |completion of |doing |step of )?$",pre,re.I) and not re.search(r"rest of (?:the )?$",pre):
+                if re.search(r"\bfor (?:the )?$",pre) and act and re.match(r"(?:dig|talk|speak|go|head|run|return|visit|search|give|enter|kill)\b",w.group(1),re.I) and q in begun and stop(q,'',re.split(r"[;]",t[:a])[-1]): ev.append((a,'quest','for',q))
+                continue
+            if not vm:
+                if re.match(r"\s*(?:up to|until|to the)\b",t[b:]): ev.append((a,'quest','progress',q))
+                continue
             v=vm[-1]; gap=re.sub(r'\s+',' ',pre[v.end():])
             if len(gap)>90 or re.search(r"[.;]| for | get | grab | buy | collect | talk | speak | have ",gap+' ') and len(gap)>25: continue
             if re.search(r"\b(?:don't|not|before|after|if you|haven't|have you|you)\s+(?:\w+\s)?$",pre[:v.start()],re.I): continue
@@ -239,6 +293,11 @@ for k,ss in sent.items():
             elif verb.startswith(('start','begin')) or (verb=='do' and part): kind='start'
             else: kind='progress'
             ev.append((a,'quest',kind,q))
+        # "continue the quest" / "complete this quest" means the one mentioned last
+        for m_ in re.finditer(r"\b(continue|resume|progress|complete|finish) (?:the|this) quest\b",t,re.I):
+            q_=next((q for q in ctx if q not in [z[2] for z in qs if z[0]>m_.start()]),None)
+            if q_ and not any(e[1]=='quest' and e[3]==q_ for e in ev) and not re.search(r"\b(?:after|before|if|once|when)\b[^,]*$",t[:m_.start()],re.I):
+                ev.append((m_.start(),'quest','complete' if m_.group(1).lower() in('complete','finish') else 'progress',q_))
         # npcs
         seen=set()
         for m in NP.finditer(t):
@@ -266,6 +325,7 @@ for k,ss in sent.items():
             if not got: continue
             verb=m.group(1).lower(); own=re.match(r"\s+(?:your|all your)\b",body,re.I) or verb in('withdraw','bring') or (verb=='grab' and (len(parts)>=3 or re.match(r'\s+(?:coins|gp)\b',body,re.I)) and not re.search(r'\b(?:from|spawn|along the way)\b',m.group(2))) or (verb in('grab','take') and re.search(r"\bbank\b",t[:m.start()],re.I))
             ev.append((m.start(),'items',{'verb':verb,'bank':bool(own),'full':len(got)==len(parts)},got))
+        begun|={e[3] for e in ev if e[1]=='quest'}
         ev.sort(key=lambda e:e[0])
         merged={}
         for z1,z2 in zip(ev,ev[1:]):
@@ -295,15 +355,26 @@ for k,ss in sent.items():
                     if d_: tg['dialogOptions']=d_
                     st={'ids':[(0,0,disp)]}
                     if p=='complete' and v in SAFE:
-                        add(dict(text=f"Talk to {disp} to finish {n}.",**tg,conditions=[{'type':'QUEST_COMPLETE','quest':v}])); continue
+                        add(dict(text=f"Talk to {disp} to finish {n}.",**tg,**guide,conditions=[{'type':'QUEST_COMPLETE','quest':v}])); continue
+                guide={'guide':v} if v in G and v in SAFE else {}
+                if v in SAFE and v in G and (p in('progress','for') or p=='start' and UNT.search(t[a:]) and not re.search(r"\b(?:and|then)\b.{0,12}\b(?:start|continue|do|complete)\b",t[a:UNT.search(t[a:]).start()+a])):
+                    nx=next((e[0] for e in ev if e[1]=='quest' and e[0]>a),len(t)); cl_=t[a+len(n)-1:nx] if p!='for' else ''
+                    V_=stop(v,cl_,t[max([e[0] for e in ev if e[1]=='quest' and e[0]<a] or [0]):a])
+                    if p=='start': add(dict(text=f"Start {n}.",**tg,**guide,conditions=[{'type':'QUEST_STARTED','quest':v}]))
+                    um=UNT.search(cl_); ph=re.split(r"[;]|, (?:then|and|bank|teleport|run|go|start|continue|speak|grab|buy)\b",um.group(0))[0].strip(' .,') if um else ''
+                    ph=re.sub(r'\s+',' ',ph)
+                    d_=dict(text=f"Continue {n} {ph}.".replace(' .','.') if ph else f"Continue {n}: {full[0].lower()+full[1:]}" if len(full)<160 else f"Continue {n}.",**guide)
+                    if V_: d_['conditions']=[{'type':'QUEST_PROGRESS','quest':v,'level':V_}]
+                    stops.append((k,n,V_,ph or full[:110])); add(d_); continue
                 if v not in SAFE: 
                     soft_t+=tg.get('targets',[]); soft_a=soft_a or tg.get('area'); continue
                 if p in('start','complete'):
                     who=st['ids'][0][2] if tg.get('targets') else None
-                    add(dict(text=f"Start {n}"+(f": talk to {who}." if who else f": {SPOT[v]}." if v in SPOT else '.'),**tg,conditions=[{'type':'QUEST_STARTED','quest':v}]))
+                    add(dict(text=f"Start {n}"+(f": talk to {who}." if who else f": {SPOT[v]}." if v in SPOT else '.'),**tg,**({} if merged.get(a) else guide),conditions=[{'type':'QUEST_STARTED','quest':v}]))
                 if p=='complete':
-                    add(dict(text=f"Complete {n}. Turn on Quest Helper for the walkthrough.",conditions=[{'type':'QUEST_COMPLETE','quest':v}]))
+                    add(dict(text=f"Complete {n}."+('' if guide else ' Turn on Quest Helper for the walkthrough.'),**guide,conditions=[{'type':'QUEST_COMPLETE','quest':v}]))
             elif ty=='npc':
+                if any(e[1]=='quest' and e[2] in('progress','for') and e[3] in G and 0<e[0]-a<90 for e in ev) and p=='talk': continue
                 qq=[q for _,_,q in qs]+[q for q in ctx if q not in [z for _,_,z in qs]]
                 nid,pt,s=place(v,qq,hint(t,a))
                 disp=(spawns[v][0][4] if v in spawns else next(n for q_ in [qnpc[v][0][2]] for _,_,n in q_['ids'] if norm(n)==v))
@@ -345,13 +416,13 @@ for k,ss in sent.items():
         cl=[(z.start(),z.end()) for z in re.finditer(r"[^,;]+",re.sub(r"\([^)]*\)",lambda z:' '*len(z.group()),t))]
         spans=[]
         for a,ty,p,v in ev:
-            if ty=='quest' and (p=='progress' or v not in SAFE): continue
+            if ty=='quest' and (v not in SAFE or p=='progress' and v not in G): continue
             if ty=='again' or (ty=='npc' and p!='talk') or (ty=='items' and not p['full']): continue
             spans.append((a,ty))
         def covered():
             if not stages or opt: return False
             if [1 for a_,b_,q_ in qs if not any(e[1]=='quest' and e[0]==a_ for e in ev) and not re.search(r'\b(?:for|to progress) (?:the )?$',t[:a_])]: return False
-            if any(e[1]=='again' or (e[1]=='quest' and e[2]=='progress') and not any(z[1]=='npc' and z[2]=='talk' for z in ev) or (e[1]=='items' and not e[2]['full']) for e in ev): return False
+            if any(e[1]=='again' or (e[1]=='quest' and e[2]=='progress' and e[3] not in G) and not any(z[1]=='npc' and z[2]=='talk' for z in ev) or (e[1]=='items' and not e[2]['full']) for e in ev): return False
             u=re.split(r",|;|\bthen\b|\band (?=(?:"+'|'.join(sorted(ACT-{'x','ring','home','house','fishing','games'}))+r")\b)",re.sub(r"\([^)]*\)",lambda z:' '*len(z.group()),t))
             pos=0
             itemspan=[(e[0],e[0]+10**3) for e in ev if e[1]=='items']
@@ -392,6 +463,23 @@ for c in hand:
         if pt: c['area']=area(list(pt)); print('hand',tg[0]['name'],i_,pt)
         if i_: tg[0].setdefault('id',i_)
         if _s and dlg(_s) and 'dialogOptions' not in c: c['dialogOptions']=dlg(_s)
+# ---- a stop point that is too low would tick a sentence early, so keep only the trustworthy ones
+prog=defaultdict(list)
+# reviewed by hand: these values come one step before the point the guide means
+TOO_EARLY={('ANIMAL_MAGNETISM',100),('ETHICALLY_ACQUIRED_ANTIQUITIES',18),('GHOSTS_AHOY',5),('ENTER_THE_ABYSS',3)}
+for c in out:
+    for z in c.get('conditions',[]):
+        if z['type']=='QUEST_PROGRESS': prog[z['quest']].append((c,z['level']))
+dropped=0
+for q,L in prog.items():
+    first=next((x['at'] for x in G[q]['stages'] if x['at']>0),0); cnt=Counter(v for _,v in L); hi=0
+    for c,v in L:
+        until=' until ' in c['text'] or ' up to ' in c['text'] or ' to the ' in c['text']
+        # value right after starting; repeated value (stage done in any order); lower than an earlier stop
+        if (q,v) in TOO_EARLY or v<=first or (cnt[v]>1 and not until) or v<hi or (v==hi and not until):
+            c.pop('conditions'); dropped+=1
+        else: hi=v
+print('stop points kept',sum(1 for L in prog.values() for c,_ in L if c.get('conditions')),'dropped',dropped)
 cues=sorted(hand+out,key=lambda c:([int(z) for z in c['step'].split('.')]))
 json.dump({'cues':cues},open(W+'cues_out.json','w'),ensure_ascii=False,indent=1)
 print(dict(stats),len(cues)); print('nomatch',missing[:10])
@@ -399,3 +487,7 @@ print('steps with cues',len({c['step'] for c in cues}),'missing',[k for k in sen
 
 if '-v' in sys.argv:
     for p in picked: print(p)
+
+if '-s' in sys.argv:
+    print('kept:'); [print(c['step'],c['guide'],c['conditions'][0]['level'],'|',c['text'][:120],'|| next:',next((x['steps'][-1].get('text','')[:80] for x in G[c['guide']]['stages'] if x['at']==c['conditions'][0]['level'] and x['steps']),'?')) for L in prog.values() for c,_ in L if c.get('conditions')]
+    print('stops',len(stops),'found',sum(1 for z in stops if z[2])); [print(z) for z in stops]

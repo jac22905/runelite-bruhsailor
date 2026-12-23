@@ -27,6 +27,9 @@ public class Cue
     /** The player has clicked "Talk-to" on the NPC named in {@link Condition#npc} since the step started. */
     public static final String COND_TALKED_TO = "TALKED_TO";
 
+    /** The quest's progress value has reached {@link Condition#level}, or the quest is finished. */
+    public static final String COND_QUEST_PROGRESS = "QUEST_PROGRESS";
+
     public static final String BANK_WITHDRAW = "WITHDRAW";
     public static final String BANK_DEPOSIT = "DEPOSIT";
 
@@ -47,6 +50,11 @@ public class Cue
      * and bank chests nearby are highlighted as targets.
      */
     public String bank;
+    /**
+     * Optional quest (net.runelite.api.Quest name). While this cue is showing, its targets, items and
+     * dialogue come live from Quest Helper's step for the player's current progress in that quest.
+     */
+    public String guide;
     /** Optional "use item on item / on target" step. */
     public Use use;
     /** Exact chat-menu option texts to highlight when a dialogue choice menu is open. */
@@ -110,6 +118,8 @@ public class Cue
         public String name;
         /** When present, matching uses the id instead of the name. */
         public Integer id;
+        /** OBJECT only: when set, the object must be within a few tiles of this spot. */
+        public Area at;
     }
 
     public static class CueItem
@@ -118,6 +128,13 @@ public class Cue
         public String name;
         public int qty = 1;
         public boolean required = true;
+        /** Other item ids that do the same job (other doses, charges, ...). */
+        public List<Integer> alt;
+
+        public boolean matches(int itemId)
+        {
+            return id == itemId || alt != null && alt.contains(itemId);
+        }
     }
 
     public static class Area
@@ -133,7 +150,7 @@ public class Cue
         public String type;
         /** SKILL_LEVEL: net.runelite.api.Skill name, e.g. FIREMAKING. */
         public String skill;
-        /** SKILL_LEVEL: minimum real level. */
+        /** SKILL_LEVEL: minimum real level. QUEST_PROGRESS: minimum quest progress value. */
         public int level;
         /** QUEST_STARTED / QUEST_COMPLETE: net.runelite.api.Quest name, e.g. RUNE_MYSTERIES. */
         public String quest;

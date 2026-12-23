@@ -28,6 +28,7 @@ def args(t,i):
         else: cur+=c
         i+=1
     return out,i
+if __name__!="__main__": raise_stop=True
 qhq=open(QH+'questinfo/QuestHelperQuest.java').read()
 cls2q=defaultdict(list)
 for m in re.finditer(r'^\s*(\w+)\(\s*new (\w+)\(\),\s*Quest\.(\w+)',qhq,re.M): cls2q[m.group(2)].append(m.group(3))

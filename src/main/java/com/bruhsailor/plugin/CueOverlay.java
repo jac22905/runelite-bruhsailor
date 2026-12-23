@@ -112,7 +112,7 @@ public class CueOverlay extends Overlay
         {
             if (plane == cue.area.plane)
             {
-                WorldPoint wp = new WorldPoint(cue.area.x, cue.area.y, cue.area.plane);
+                WorldPoint wp = service.toScene(cue.area);
                 LocalPoint lp = LocalPoint.fromWorld(client.getTopLevelWorldView(), wp);
                 if (lp != null)
                 {

@@ -113,8 +113,8 @@ public interface CueConfig extends Config
 
     @ConfigItem(
         keyName = "completeHotkey",
-        name = "Tick current sentence",
-        description = "Marks the sentence in the on-screen box as done and moves to the next one",
+        name = "Mark current part done",
+        description = "Marks the instruction in the on-screen box as done and moves to the next one",
         position = 10
     )
     default Keybind completeHotkey()
