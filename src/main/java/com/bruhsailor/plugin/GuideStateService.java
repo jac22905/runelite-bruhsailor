@@ -22,6 +22,7 @@ public class GuideStateService
     static final String COMPLETED_KEY = "completedStepIds";
     static final String COMPLETED_BULLETS_KEY = "completedBullets";
     static final String GUIDE_VERSION_KEY = "guideVersion";
+    static final String STAGES_KEY = "sentenceStages";
 
     private final GuideRepository repo;
     private final ConfigManager config;
@@ -157,6 +158,27 @@ public class GuideStateService
     private static boolean isNullOrEmpty(String s)
     {
         return s == null || s.isEmpty();
+    }
+
+    /** Reads everything again, for when RuneLite switched to another profile (or synced this one). */
+    public void reload()
+    {
+        StepId prev = current;
+        completed.clear();
+        completedBullets.clear();
+        loadFromConfig();
+        bus.post(new GuideStateChanged(prev, current, true));
+    }
+
+    /** Finished parts of the sentence in progress, as written by {@link StageProgress}. */
+    String savedStages()
+    {
+        return config.getConfiguration(GROUP, STAGES_KEY);
+    }
+
+    void saveStages(String stages)
+    {
+        config.setConfiguration(GROUP, STAGES_KEY, stages);
     }
 
     private void loadFromConfig()

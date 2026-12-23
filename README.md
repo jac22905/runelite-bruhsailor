@@ -31,3 +31,5 @@ A RuneLite side panel for the [BRUHsailer ironman guide](https://docs.google.com
 ./gradlew runClient   # launches RuneLite with the plugin loaded
 ./gradlew jar         # produces a thin jar (Plugin Hub builds the shaded jar itself)
 ```
+
+Steam Deck: see [docs/steam-deck.md](docs/steam-deck.md).

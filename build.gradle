@@ -14,6 +14,11 @@ repositories {
 	mavenCentral()
 }
 
+// Pick up a new RuneLite soon after it is released; an outdated client cannot log in.
+configurations.configureEach {
+	resolutionStrategy.cacheDynamicVersionsFor 10, 'minutes'
+}
+
 def runeLiteVersion = 'latest.release'
 def pluginMainClass = 'com.bruhsailor.plugin.BruhsailorPluginTest'
 
@@ -62,4 +67,16 @@ tasks.register('runClient', JavaExec) {
 	jvmArgs '-ea'
 	// Developer mode enables the Jagex account login panel and the Developer Tools plugin.
 	args '--developer-mode'
+}
+
+// Used by tools/steam-deck/run.sh to start the client without keeping Gradle running beside the game.
+tasks.register('writeClientClasspath') {
+	description = 'Writes the class path runClient uses to build/client.classpath.'
+	def cp = sourceSets.test.runtimeClasspath
+	def out = layout.buildDirectory.file('client.classpath')
+	inputs.files(cp)
+	outputs.file(out)
+	doLast {
+		out.get().asFile.text = cp.asPath
+	}
 }

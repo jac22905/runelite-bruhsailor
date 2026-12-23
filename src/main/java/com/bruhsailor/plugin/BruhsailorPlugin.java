@@ -7,6 +7,8 @@ import net.runelite.api.Client;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.EventBus;
+import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.events.ProfileChanged;
 import net.runelite.client.game.ItemManager;
 import net.runelite.client.input.KeyManager;
 import net.runelite.client.plugins.Plugin;
@@ -21,6 +23,7 @@ import net.runelite.client.util.ImageUtil;
 import javax.inject.Inject;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import java.awt.image.BufferedImage;
 
 @Slf4j
@@ -47,6 +50,7 @@ public class BruhsailorPlugin extends Plugin
     private NavigationButton navButton;
     private BruhsailorPanel panel;
     private CueService cueService;
+    private GuideStateService state;
     private CueOverlay cueOverlay;
     private CueInventoryOverlay cueInventoryOverlay;
     private CueBoxOverlay cueBoxOverlay;
@@ -86,7 +90,7 @@ public class BruhsailorPlugin extends Plugin
         }
         QuestRegistry questRegistry = QuestRegistry.create(gson);
 
-        GuideStateService state = new GuideStateService(repo, configManager, eventBus);
+        state = new GuideStateService(repo, configManager, eventBus);
         panel = new BruhsailorPanel(repo, state, eventBus, mappings, questRegistry);
 
         BufferedImage icon = loadIcon();
@@ -181,6 +185,19 @@ public class BruhsailorPlugin extends Plugin
             panel.unregister();
             panel = null;
         }
+        state = null;
+    }
+
+    /** Progress lives in the RuneLite profile; without this the old profile's would be written over the new one's. */
+    @Subscribe
+    public void onProfileChanged(ProfileChanged e)
+    {
+        SwingUtilities.invokeLater(() ->
+        {
+            if (state == null || cueService == null) return;
+            cueService.forgetProgress();
+            state.reload();
+        });
     }
 
     private BufferedImage loadIcon()

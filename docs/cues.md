@@ -81,6 +81,7 @@ every tick, and ticks the sentence when every stage is done. List them in order.
 manual and holds the sentence open, so put it last.
 With Auto-advance on, a finished stage stays finished until the step changes or a sentence is unticked, so items can be
 used and places left afterwards.
+They are saved with the guide progress, so restarting the client keeps them.
 
 A stage with `"onTheWay": true` only gets the player somewhere. It is skipped once a stage it leads to is done.
 

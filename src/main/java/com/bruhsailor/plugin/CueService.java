@@ -55,6 +55,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -134,6 +135,7 @@ public class CueService
     private final Set<TileObject> objects = ConcurrentHashMap.newKeySet();
 
     private final Map<Integer, String> itemNames = new ConcurrentHashMap<>();
+    private final Map<Integer, Boolean> objectWanted = new ConcurrentHashMap<>();
     private final Map<Integer, String> objectNames = new ConcurrentHashMap<>();
     private final List<Cue.Target> allGroundTargets = new ArrayList<>();
     private final List<Cue.Target> allObjectTargets = new ArrayList<>();
@@ -464,28 +466,31 @@ public class CueService
     /** Remembers an object if any cue or quest guide could point at it. */
     private void track(TileObject o)
     {
-        if (guides.objectIds().contains(o.getId()))
-        {
-            objects.add(o);
-            return;
-        }
+        // Thousands of objects spawn with each area, mostly the same few hundred ids.
+        if (objectWanted.computeIfAbsent(o.getId(), this::isWantedObject)) objects.add(o);
+    }
+
+    private boolean isWantedObject(int id)
+    {
+        if (guides.objectIds().contains(id)) return true;
         for (Cue.Target t : allObjectTargets)
         {
-            if (matchesObjectId(t, o.getId()))
-            {
-                objects.add(o);
-                return;
-            }
+            if (matchesObjectId(t, id)) return true;
         }
+        return false;
     }
 
     @Subscribe
     public void onGameStateChanged(GameStateChanged e)
     {
         GameState gs = e.getGameState();
+        if (gs == GameState.LOGIN_SCREEN || gs == GameState.HOPPING)
+        {
+            // Not on LOADING: NPCs still in view after an area loads do not spawn again.
+            npcs.clear();
+        }
         if (gs == GameState.LOADING || gs == GameState.LOGIN_SCREEN || gs == GameState.HOPPING)
         {
-            npcs.clear();
             groundItems.clear();
             objects.clear();
         }
@@ -629,6 +634,7 @@ public class CueService
         noteNpcDialogue();
         noteMessageBoxes();
         a = pickStage(a);
+        saveStages(a);
         locateTarget(a);
 
         if (config.autoAdvance() && !suppressed.contains(a.key()) && allStagesDone(a))
@@ -650,6 +656,10 @@ public class CueService
             xpAtStart.clear();
             talkedTo.clear();
             usedOn.clear();
+            for (int i : StageProgress.decode(state.savedStages(), a.key(), a.stages.size()))
+            {
+                stagesMarkedDone.add(a.stages.get(i));
+            }
         }
         // Everyone has Hitpoints XP, so 0 there means the stats have not loaded yet.
         if (xpAtStart.getOrDefault(Skill.HITPOINTS, 0) == 0)
@@ -660,6 +670,34 @@ public class CueService
             }
         }
         if (bankIsOpen()) bankOpened = true;
+    }
+
+    /** Keeps the finished parts of the current sentence across restarts. Writes only when they change. */
+    private void saveStages(Active a)
+    {
+        TreeSet<Integer> done = new TreeSet<>();
+        // Once the sentence is ticked there is nothing left to remember (and un-ticking it should start over).
+        if (!autoDone.contains(a.key()))
+        {
+            for (int i = 0; i < a.stages.size(); i++)
+            {
+                if (stagesMarkedDone.contains(a.stages.get(i))) done.add(i);
+            }
+        }
+        String text = StageProgress.encode(a.key(), a.stages.size(), done);
+        String saved = state.savedStages();
+        if (!text.equals(saved == null ? "" : saved)) state.saveStages(text);
+    }
+
+    /** Called before the guide state is re-read from another profile, so nothing carries over. */
+    void forgetProgress()
+    {
+        active = null;
+        lastStep = null;
+        watchedSentence = null;
+        autoDone.clear();
+        suppressed.clear();
+        stagesMarkedDone.clear();
     }
 
     private boolean bankIsOpen()
@@ -704,7 +742,7 @@ public class CueService
         Player me = client.getLocalPlayer();
         if (raw == null || raw.isEmpty() || me == null) return;
         String text = Text.removeTags(raw.replace("<br>", " ")).toLowerCase();
-        WorldPoint at = me.getWorldLocation();
+        WorldPoint at = whereIs(me);
         for (SeenMessage m : messages)
         {
             if (m.text.equals(text) && m.at.equals(at)) return;
@@ -721,6 +759,13 @@ public class CueService
             if (m.text.contains(c.text.toLowerCase()) && (area == null || inArea(m.at, area))) return true;
         }
         return false;
+    }
+
+    /** The player's spot on the real map, also when standing in an instanced copy of it. */
+    private WorldPoint whereIs(Player me)
+    {
+        WorldPoint w = WorldPoint.fromLocalInstance(client, me.getLocalLocation());
+        return w != null ? w : me.getWorldLocation();
     }
 
     private static boolean inArea(WorldPoint w, Cue.Area area)
@@ -888,7 +933,7 @@ public class CueService
         public int[] position()
         {
             Player me = client.getLocalPlayer();
-            WorldPoint w = me == null ? null : WorldPoint.fromLocalInstance(client, me.getLocalLocation());
+            WorldPoint w = me == null ? null : whereIs(me);
             return w == null ? null : new int[]{w.getX(), w.getY(), w.getPlane()};
         }
 
@@ -1124,7 +1169,7 @@ public class CueService
                 {
                     Player p = client.getLocalPlayer();
                     Cue.Area area = c.area != null ? c.area : cue.area;
-                    return area != null && p != null && inArea(p.getWorldLocation(), area);
+                    return area != null && p != null && inArea(whereIs(p), area);
                 }
                 case Cue.COND_SKILL_LEVEL:
                     return client.getRealSkillLevel(Skill.valueOf(c.skill)) >= c.level;

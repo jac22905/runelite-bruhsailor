@@ -59,6 +59,28 @@ public class GuideStateServiceTest
         assertTrue(svc.isComplete(StepId.parse("1.1.2")));
     }
 
+    /** Switching RuneLite profile must show the new profile's progress, not carry the old one over. */
+    @Test
+    public void reloadTakesProgressFromTheNewProfile()
+    {
+        when(config.getConfiguration(GROUP, CURRENT_KEY)).thenReturn("1.1.2");
+        when(config.getConfiguration(GROUP, COMPLETED_KEY)).thenReturn("1.1.1");
+        when(config.getConfiguration(GROUP, BULLETS_KEY)).thenReturn("1.1.2#0");
+        when(config.getConfiguration(GROUP, VERSION_KEY)).thenReturn(repo.updatedOn());
+        GuideStateService svc = new GuideStateService(repo, config, bus);
+
+        when(config.getConfiguration(GROUP, CURRENT_KEY)).thenReturn("1.1.6");
+        when(config.getConfiguration(GROUP, COMPLETED_KEY)).thenReturn("1.1.5");
+        when(config.getConfiguration(GROUP, BULLETS_KEY)).thenReturn("1.1.6#3");
+        svc.reload();
+
+        assertEquals(StepId.parse("1.1.6"), svc.getCurrent());
+        assertFalse(svc.isComplete(StepId.parse("1.1.1")));
+        assertTrue(svc.isComplete(StepId.parse("1.1.5")));
+        assertFalse(svc.isBulletComplete(StepId.parse("1.1.2"), 0));
+        assertTrue(svc.isBulletComplete(StepId.parse("1.1.6"), 3));
+    }
+
     @Test
     public void unknownCurrentFallsBackToFirst()
     {

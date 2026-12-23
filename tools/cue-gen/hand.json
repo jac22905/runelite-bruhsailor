@@ -2245,6 +2245,24 @@
     }
    ],
    "verified": false
+  },
+  {
+   "step": "1.1.6",
+   "match": "Bank to gain inventory space,",
+   "text": "Cut and burn logs to 35 Woodcutting and 39 Firemaking. Swap to oaks at 15.",
+   "conditions": [
+    {
+     "type": "SKILL_LEVEL",
+     "skill": "WOODCUTTING",
+     "level": 35
+    },
+    {
+     "type": "SKILL_LEVEL",
+     "skill": "FIREMAKING",
+     "level": 39
+    }
+   ],
+   "verified": false
   }
  ]
 }
