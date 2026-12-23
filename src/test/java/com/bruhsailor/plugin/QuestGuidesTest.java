@@ -1,5 +1,6 @@
 package com.bruhsailor.plugin;
 
+import com.bruhsailor.plugin.model.Cue;
 import com.google.gson.Gson;
 import org.junit.Test;
 
@@ -25,11 +26,12 @@ public class QuestGuidesTest
         final Map<Integer, Integer> varps = new HashMap<>();
         final Map<Integer, Integer> varbits = new HashMap<>();
         final Set<Integer> objects = new HashSet<>();
+        final Set<Integer> items = new HashSet<>();
         int[] at = {3222, 3218, 0};
 
         @Override public int varbit(int id) { return varbits.getOrDefault(id, 0); }
         @Override public int varp(int id) { return varps.getOrDefault(id, 0); }
-        @Override public int itemCount(int id) { return 0; }
+        @Override public int itemCount(int id) { return items.contains(id) ? 1 : 0; }
         @Override public int[] position() { return at; }
         @Override public boolean npcPresent(int id) { return false; }
         @Override public boolean objectPresent(int id) { return objects.contains(id); }
@@ -74,6 +76,26 @@ public class QuestGuidesTest
         FakeEnv env = new FakeEnv();
         env.varps.put(RESTLESS_GHOST_VARP, 2);
         assertEquals(552, guides.current("THE_RESTLESS_GHOST", env).items.get(0).id);
+    }
+
+    /** Siding with Hazeel used to have no steps after Alomone, and the kitchen ladder had no object id. */
+    @Test
+    public void hazeelSideRunsToTheEnd()
+    {
+        FakeEnv env = new FakeEnv();
+        env.varps.put(223, 6);
+        Cue ladder = guides.current("HAZEEL_CULT", env);
+        assertTrue(ladder.text.contains("basement kitchen for a key"));
+        assertEquals(Integer.valueOf(46717), ladder.targets.get(0).id);
+
+        env.items.add(2404); // chest key
+        assertTrue(guides.current("HAZEEL_CULT", env).text.contains("Go upstairs"));
+        env.at = new int[]{2571, 3269, 2};
+        assertTrue(guides.current("HAZEEL_CULT", env).text.contains("Open the chest"));
+
+        env.items.add(2403); // scroll
+        env.at = new int[]{2607, 9675, 0};
+        assertTrue(guides.current("HAZEEL_CULT", env).text.contains("Return to Alomone"));
     }
 
     @Test

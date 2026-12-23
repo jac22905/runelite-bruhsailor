@@ -6,6 +6,8 @@ def consts(f):
     return {m.group(1):int(m.group(2),0) for m in re.finditer(r'public static final int (\w+) = (\w+);',open(W+f).read())}
 VB,VP=consts('VarbitID.java'),consts('VarPlayerID.java')
 ALL={'NpcID':{k:v[0] for k,v in NPC.items()},'ItemID':{k:v[0] for k,v in ITEM.items()},'ObjectID':{k:v[0] for k,v in OBJ.items()},'VarbitID':VB,'VarPlayerID':VP}
+# sidebar lists may reuse a step's name; they must not replace the step
+LISTY=re.compile(r'new (?:ArrayList|LinkedList|HashMap|PanelDetails|ArrayDeque)\b|(?:List|Arrays|Collections)\.')
 def num(x,v=None):
     x=x.strip()
     if re.fullmatch(r'-?\d+',x): return int(x)
@@ -60,7 +62,7 @@ def load(path):
             if d<0: break
             j+=1
         e=t[i:j].strip()
-        if d==0 and (m.group(1) not in v.expr or 'new ' in e): v.expr[m.group(1)]=e
+        if d==0 and (m.group(1) not in v.expr or 'new ' in e) and not (m.group(1) in v.expr and LISTY.match(e)): v.expr[m.group(1)]=e
     for m in re.finditer(r'(?m)(?:^|[;{}])\s*(\w+)\s*\.\s*(\w+)\(',t):
         a,j=args(t,m.end()); L=v.calls.setdefault(m.group(1),[]); L.append((m.group(2),a)); L.extend(rest_calls(t,j+1)[0])
     for m in re.finditer(r'(?:\bsteps|(?<=[\s>)]))\.put\(',t):

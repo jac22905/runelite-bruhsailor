@@ -3,7 +3,7 @@
 Builds `src/main/resources/cues.json` from the guide text. Do not hand-edit cues.json: put corrections and
 in-game-verified cues in `hand.json`. A hand cue replaces everything generated for the sentence it matches.
 
-1. Download into a work folder (`CUEGEN_WORK`): `gameval/{NpcID,ItemID,ObjectID}.java`, `Quest.java` and
+1. Download into a work folder (`CUEGEN_WORK`): `gameval/{NpcID,ItemID,ObjectID,ObjectID1}.java`, `Quest.java` and
    `worldmap/TeleportLocationData.java` from runelite/runelite, and mejrs/data_osrs `NPCList_OSRS.json`
    saved as `npcspawns.json`.
 2. Set `QUEST_HELPER` to a clone of Zoinkwiz/quest-helper and run `python3 builddb.py`.

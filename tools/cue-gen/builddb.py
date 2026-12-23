@@ -8,7 +8,7 @@ def ids(f):
         if m.group(2): out[m.group(2)]=(int(m.group(3)),m.group(1).strip())
         else: out[m.group(4)]=(int(m.group(5)),None)
     return out
-NPC,ITEM,OBJ=ids('NpcID.java'),ids('ItemID.java'),ids('ObjectID.java')
+NPC,ITEM,OBJ=ids('NpcID.java'),ids('ItemID.java'),{**ids('ObjectID.java'),**ids('ObjectID1.java')}   # RuneLite splits objects over two files
 BYID={i:n for i,n in NPC.values()}
 def args(t,i):
     # i at char after '('
