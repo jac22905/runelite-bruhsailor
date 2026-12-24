@@ -3,7 +3,6 @@ shop from its name, so without this such a line points at the middle of the town
 (step, words in the line) -> (shopkeeper, spawn to use when several share the name)"""
 SHOPS={
  ('1.1.9','lovecraft'):('Ezekial Lovecraft',None),
- ('1.2.1','chronicle cards'):('Diango',None),
  ('1.2.2','run to betty'):('Betty',None),
  ('1.2.9','mage arena'):('Lundail',None),
  ('1.2.14','asgarnian ale'):('Tostig',None),

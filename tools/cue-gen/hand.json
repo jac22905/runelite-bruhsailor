@@ -5014,6 +5014,3314 @@
     "radius": 10
    },
    "verified": false
+  },
+  {
+   "step": "1.2.1",
+   "match": "Grab your pickaxe and",
+   "text": "Take a pickaxe and a house teleport, then break the teleport.",
+   "items": [
+    {
+     "id": 8013,
+     "name": "Teleport to house"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2977,
+      "y": 3240,
+      "plane": 0,
+      "radius": 60
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.1",
+   "match": "Grab your pickaxe and",
+   "text": "Mine 10 clay and 4 copper ore in the Rimmington mine.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Clay rocks",
+     "id": 11362
+    },
+    {
+     "type": "OBJECT",
+     "name": "Clay rocks",
+     "id": 11363
+    },
+    {
+     "type": "OBJECT",
+     "name": "Copper rocks",
+     "id": 10943
+    },
+    {
+     "type": "OBJECT",
+     "name": "Copper rocks",
+     "id": 11161
+    }
+   ],
+   "area": {
+    "x": 2977,
+    "y": 3240,
+    "plane": 0,
+    "radius": 10
+   },
+   "items": [
+    {
+     "id": 434,
+     "name": "Clay",
+     "qty": 10
+    },
+    {
+     "id": 436,
+     "name": "Copper ore",
+     "qty": 4
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.1",
+   "match": "Run to Draynor, have",
+   "text": "Have Aggie make 3 yellow dyes and 1 blue dye. Using the ingredients on her skips dialogue.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Aggie",
+     "id": 4284
+    }
+   ],
+   "area": {
+    "x": 3086,
+    "y": 3259,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 1765,
+     "name": "Yellow dye",
+     "qty": 3
+    },
+    {
+     "id": 1767,
+     "name": "Blue dye"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.1",
+   "match": "Buy 10 chronicle cards.",
+   "text": "Buy 10 teleport cards from Diango.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Diango",
+     "id": 8693
+    }
+   ],
+   "area": {
+    "x": 3081,
+    "y": 3247,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 13658,
+     "name": "Teleport card",
+     "qty": 10
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.2",
+   "match": "Walk to Port Sarim,",
+   "text": "Make 3 pastry doughs in the northern house in Port Sarim.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Sink"
+    }
+   ],
+   "items": [
+    {
+     "id": 1953,
+     "name": "Pastry dough",
+     "qty": 3
+    }
+   ],
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.2",
+   "match": "Walk to Port Sarim,",
+   "text": "Bake redberry pies one at a time until one is cooked.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Range"
+    }
+   ],
+   "items": [
+    {
+     "id": 2325,
+     "name": "Redberry pie"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.2",
+   "match": "Speak with Thurgo to",
+   "text": "Talk to Thurgo and give him the redberry pie, then talk to him again.",
+   "guide": "THE_KNIGHTS_SWORD",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "THE_KNIGHTS_SWORD",
+     "level": 4
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.2",
+   "match": "Talk to Veos to",
+   "text": "Sail to Great Kourend with Veos.",
+   "onTheWay": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Veos",
+     "id": 1063
+    }
+   ],
+   "area": {
+    "x": 3054,
+    "y": 3245,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 1800,
+      "y": 3690,
+      "plane": 0,
+      "radius": 110
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.2",
+   "match": "Talk to Veos to",
+   "text": "Complete Client of Kourend. Destroy the lamps; you can reclaim them later.",
+   "guide": "CLIENT_OF_KOUREND",
+   "conditions": [
+    {
+     "type": "QUEST_COMPLETE",
+     "quest": "CLIENT_OF_KOUREND"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.2",
+   "match": "Talk to Veos to",
+   "text": "Talk to Veos again to travel to Land's End.",
+   "onTheWay": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Veos",
+     "id": 2147
+    }
+   ],
+   "area": {
+    "x": 1825,
+    "y": 3691,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 1504,
+      "y": 3401,
+      "plane": 0,
+      "radius": 30
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.2",
+   "match": "Talk to Veos to",
+   "text": "Pick up 2 bird snares, 5 box traps and a butterfly net around Land's End.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Bird snare",
+     "id": 10006
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Box trap",
+     "id": 10008
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Butterfly net",
+     "id": 10010
+    }
+   ],
+   "items": [
+    {
+     "id": 10006,
+     "name": "Bird snare",
+     "qty": 2
+    },
+    {
+     "id": 10008,
+     "name": "Box trap",
+     "qty": 5
+    },
+    {
+     "id": 10010,
+     "name": "Butterfly net"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.3",
+   "match": "Run to Piscarilius, grab",
+   "text": "Start The Queen of Thieves. Bring wind strike runes and your stew.",
+   "guide": "THE_QUEEN_OF_THIEVES",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "THE_QUEEN_OF_THIEVES"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.3",
+   "match": "Run to Piscarilius, grab",
+   "text": "Continue until you are sent into the Warrens.",
+   "guide": "THE_QUEEN_OF_THIEVES",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "THE_QUEEN_OF_THIEVES",
+     "level": 4
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.3",
+   "match": "Run to Piscarilius, grab",
+   "text": "Browse the Warrens General Store for the diary.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Shop keeper",
+     "id": 7913
+    }
+   ],
+   "area": {
+    "x": 1776,
+    "y": 10147,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "VARP_BIT",
+     "varp": 2085,
+     "bit": 5
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.3",
+   "match": "Run to Piscarilius, grab",
+   "text": "Continue until you are asked to search Councillor Hughes' home.",
+   "guide": "THE_QUEEN_OF_THIEVES",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "THE_QUEEN_OF_THIEVES",
+     "level": 10
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.3",
+   "match": "Head south and kill",
+   "text": "Kill a giant rat for its meat and giant rat bone.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Giant rat",
+     "id": 2863
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Raw rat meat",
+     "id": 2134
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Giant rat bone",
+     "id": 7824
+    }
+   ],
+   "area": {
+    "x": 1790,
+    "y": 3637,
+    "plane": 0,
+    "radius": 8
+   },
+   "items": [
+    {
+     "id": 2134,
+     "name": "Raw rat meat"
+    },
+    {
+     "id": 7824,
+     "name": "Giant rat bone"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.3",
+   "match": "Head south and kill",
+   "text": "Talk to the estate agent. You need this to move your house to Kourend later.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Estate agent",
+     "id": 3097
+    }
+   ],
+   "area": {
+    "x": 1779,
+    "y": 3625,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "TALKED_TO",
+     "npc": "Estate agent"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.3",
+   "match": "Pickpocket from the fruit",
+   "text": "Steal from the fruit stalls until 40,583 Thieving XP (almost level 41).",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Fruit Stall",
+     "id": 28823
+    }
+   ],
+   "area": {
+    "x": 1767,
+    "y": 3597,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "SKILL_XP",
+     "skill": "THIEVING",
+     "level": 40583
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.3",
+   "match": "Bank one jangerberry (optionally:",
+   "text": "Bank 1 jangerberry (or 2), all the strange fruit and at least 2 golovanova tops.",
+   "area": {
+    "x": 1748,
+    "y": 3598,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "BANK_OPENED"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.3",
+   "match": "Run west and dig",
+   "text": "Dig up some saltpetre for the diary.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Saltpetre",
+     "id": 27436
+    }
+   ],
+   "area": {
+    "x": 1703,
+    "y": 3526,
+    "plane": 0,
+    "radius": 6
+   },
+   "conditions": [
+    {
+     "type": "VARP_BIT",
+     "varp": 2085,
+     "bit": 8
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.3",
+   "match": "Run west and dig",
+   "text": "Use your chronicle to teleport to Varrock.",
+   "area": {
+    "x": 3213,
+    "y": 3424,
+    "plane": 0,
+    "radius": 60
+   },
+   "items": [
+    {
+     "id": 13660,
+     "name": "Chronicle"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Buy one of each",
+   "text": "Buy a staff of air, water, earth and fire from Zaff.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Zaff",
+     "id": 2880
+    }
+   ],
+   "area": {
+    "x": 3203,
+    "y": 3433,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 1381,
+     "name": "Staff of air"
+    },
+    {
+     "id": 1383,
+     "name": "Staff of water"
+    },
+    {
+     "id": 1385,
+     "name": "Staff of earth"
+    },
+    {
+     "id": 1387,
+     "name": "Staff of fire"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Collect the weapon store",
+   "text": "Get the weapon store key from your Shield of Arrav partner.",
+   "items": [
+    {
+     "id": 759,
+     "name": "Weapon store key"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Collect the weapon store",
+   "text": "Go upstairs in the weapon store and take 2 Phoenix crossbows. The Weaponsmaster is a tough fight: use magic and food.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Weaponsmaster",
+     "id": 5211
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Phoenix crossbow",
+     "id": 767
+    }
+   ],
+   "area": {
+    "x": 3246,
+    "y": 3384,
+    "plane": 1,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 767,
+     "name": "Phoenix crossbow",
+     "qty": 2
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Collect the weapon store",
+   "text": "Take the crossbows to Katrine, then collect the other half of the shield in the hideout.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Katrine",
+     "id": 5210
+    }
+   ],
+   "area": {
+    "x": 3186,
+    "y": 3385,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 765,
+     "name": "Broken shield"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Finish the Shield of",
+   "text": "Finish Shield of Arrav at the Varrock Museum with your partner.",
+   "guide": "SHIELD_OF_ARRAV",
+   "conditions": [
+    {
+     "type": "QUEST_COMPLETE",
+     "quest": "SHIELD_OF_ARRAV"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Grab your box of",
+   "text": "Take your box of bees, 2 bird snares, 7 soda ash, 7 buckets of sand, spade, leather gloves, strike runes and a Falador teleport.",
+   "area": {
+    "x": 3253,
+    "y": 3420,
+    "plane": 0,
+    "radius": 6
+   },
+   "items": [
+    {
+     "id": 10006,
+     "name": "Bird snare",
+     "qty": 2
+    },
+    {
+     "id": 1781,
+     "name": "Soda ash",
+     "qty": 7
+    },
+    {
+     "id": 1783,
+     "name": "Bucket of sand",
+     "qty": 7
+    },
+    {
+     "id": 952,
+     "name": "Spade"
+    },
+    {
+     "id": 1059,
+     "name": "Leather gloves"
+    },
+    {
+     "id": 8009,
+     "name": "Falador teleport"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Break your Falador tab,",
+   "text": "Get the portrait for The Knight's Sword.",
+   "guide": "THE_KNIGHTS_SWORD",
+   "items": [
+    {
+     "id": 666,
+     "name": "Portrait"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Break your Falador tab,",
+   "text": "Speak with Sir Renitee, upstairs in the castle, for the diary.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Sir Renitee",
+     "id": 3100
+    },
+    {
+     "type": "OBJECT",
+     "name": "Ladder",
+     "id": 24070,
+     "at": {
+      "x": 2994,
+      "y": 3341,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2982,
+    "y": 3341,
+    "plane": 1,
+    "radius": 4
+   },
+   "conditions": [
+    {
+     "type": "VARP_BIT",
+     "varp": 1186,
+     "bit": 0
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Break your Falador tab,",
+   "text": "Turn the soda ash and sand into 7 molten glass.",
+   "items": [
+    {
+     "id": 1775,
+     "name": "Molten glass",
+     "qty": 7
+    }
+   ],
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Furnace",
+     "id": 24009,
+     "at": {
+      "x": 2976,
+      "y": 3369,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2976,
+    "y": 3369,
+    "plane": 0,
+    "radius": 4
+   },
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Kill a duck (with",
+   "text": "Kill a duck in Falador Park with magic.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Duck",
+     "id": 1839
+    }
+   ],
+   "area": {
+    "x": 2990,
+    "y": 3382,
+    "plane": 0,
+    "radius": 8
+   },
+   "conditions": [
+    {
+     "type": "VARP_BIT",
+     "varp": 1186,
+     "bit": 5
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Kill a duck (with",
+   "text": "Dig in Falador Park to complete Pirate's Treasure.",
+   "guide": "PIRATES_TREASURE",
+   "conditions": [
+    {
+     "type": "QUEST_COMPLETE",
+     "quest": "PIRATES_TREASURE"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Now bank, grab raw",
+   "text": "Take raw beef, raw chicken, raw rat meat, an orange and a blue dye, 2 iron ore, 4 copper ore, 6 clay, 2 cheese, your coins and some food.",
+   "area": {
+    "x": 3012,
+    "y": 3355,
+    "plane": 0,
+    "radius": 6
+   },
+   "items": [
+    {
+     "id": 2132,
+     "name": "Raw beef"
+    },
+    {
+     "id": 2138,
+     "name": "Raw chicken"
+    },
+    {
+     "id": 2134,
+     "name": "Raw rat meat"
+    },
+    {
+     "id": 1769,
+     "name": "Orange dye"
+    },
+    {
+     "id": 1767,
+     "name": "Blue dye"
+    },
+    {
+     "id": 440,
+     "name": "Iron ore",
+     "qty": 2
+    },
+    {
+     "id": 436,
+     "name": "Copper ore",
+     "qty": 4
+    },
+    {
+     "id": 434,
+     "name": "Clay",
+     "qty": 6
+    },
+    {
+     "id": 1985,
+     "name": "Cheese",
+     "qty": 2
+    },
+    {
+     "id": 995,
+     "name": "Coins"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Go back east and",
+   "text": "Start Below Ice Mountain with Willow.",
+   "guide": "BELOW_ICE_MOUNTAIN",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "BELOW_ICE_MOUNTAIN"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Go back east and",
+   "text": "Safespot a bear on the trees and take its meat, fur and ribs.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Black bear",
+     "id": 2839
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Raw bear meat",
+     "id": 2136
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Bear fur",
+     "id": 948
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Bear ribs",
+     "id": 7815
+    }
+   ],
+   "area": {
+    "x": 2966,
+    "y": 3456,
+    "plane": 0,
+    "radius": 8
+   },
+   "items": [
+    {
+     "id": 2136,
+     "name": "Raw bear meat"
+    },
+    {
+     "id": 948,
+     "name": "Bear fur"
+    },
+    {
+     "id": 7815,
+     "name": "Bear ribs"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Buy an eye of",
+   "text": "Buy an eye of newt pack, a vial and a pestle and mortar from Jatix.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Jatix",
+     "id": 8532
+    }
+   ],
+   "area": {
+    "x": 2899,
+    "y": 3427,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 12859,
+     "name": "Eye of newt pack"
+    },
+    {
+     "id": 229,
+     "name": "Vial"
+    },
+    {
+     "id": 233,
+     "name": "Pestle and mortar"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.4",
+   "match": "Minigame teleport to clan",
+   "text": "Teleport to Clan Wars, restore at Ferox Enclave and take 2 iron bars, a house teleport, the portrait, 3-5 cakes and a pickaxe.",
+   "area": {
+    "x": 3133,
+    "y": 3629,
+    "plane": 0,
+    "radius": 8
+   },
+   "items": [
+    {
+     "id": 2351,
+     "name": "Iron bar",
+     "qty": 2
+    },
+    {
+     "id": 8013,
+     "name": "Teleport to house"
+    },
+    {
+     "id": 666,
+     "name": "Portrait"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.5",
+   "match": "Break another POH tab",
+   "text": "Break the house teleport and take the portrait to Thurgo.",
+   "guide": "THE_KNIGHTS_SWORD",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "THE_KNIGHTS_SWORD",
+     "level": 6
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.5",
+   "match": "Mine two blurite ore.",
+   "text": "Climb down the ladder south of Port Sarim. Beware of the ice giants and ice warriors.",
+   "onTheWay": true,
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Trapdoor",
+     "id": 1738,
+     "at": {
+      "x": 3008,
+      "y": 3150,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 3008,
+    "y": 3150,
+    "plane": 0,
+    "radius": 3
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 3040,
+      "y": 9560,
+      "plane": 0,
+      "radius": 60
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.5",
+   "match": "Mine two blurite ore.",
+   "text": "Mine 2 blurite ore in the eastern cavern.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Blurite rocks",
+     "id": 11378
+    },
+    {
+     "type": "OBJECT",
+     "name": "Blurite rocks",
+     "id": 11379
+    }
+   ],
+   "area": {
+    "x": 3049,
+    "y": 9566,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 668,
+     "name": "Blurite ore",
+     "qty": 2
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.5",
+   "match": "Go back to Thurgo",
+   "text": "Return to Thurgo to make the sword.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Thurgo",
+     "id": 4733
+    }
+   ],
+   "area": {
+    "x": 3001,
+    "y": 3144,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 667,
+     "name": "Blurite sword"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.5",
+   "match": "Run to a trader",
+   "text": "Talk to Trader Stan or a crewmember in Port Sarim.",
+   "guide": "ETHICALLY_ACQUIRED_ANTIQUITIES",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "ETHICALLY_ACQUIRED_ANTIQUITIES",
+     "level": 18
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.5",
+   "match": "Run to a trader",
+   "text": "Talk to Betty.",
+   "guide": "ETHICALLY_ACQUIRED_ANTIQUITIES",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "ETHICALLY_ACQUIRED_ANTIQUITIES",
+     "level": 20
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.5",
+   "match": "Run to Falador east",
+   "text": "Go to Falador East bank.",
+   "area": {
+    "x": 3012,
+    "y": 3355,
+    "plane": 0,
+    "radius": 6
+   },
+   "conditions": [
+    {
+     "type": "BANK_OPENED"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.5",
+   "match": "Grab your coins, ghostspeak",
+   "text": "Take your coins, ghostspeak amulet and the ghost's skull.",
+   "area": {
+    "x": 3012,
+    "y": 3355,
+    "plane": 0,
+    "radius": 6
+   },
+   "items": [
+    {
+     "id": 995,
+     "name": "Coins"
+    },
+    {
+     "id": 552,
+     "name": "Ghostspeak amulet"
+    },
+    {
+     "id": 553,
+     "name": "Ghost's skull"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.5",
+   "match": "Pay to move your",
+   "text": "Pay the estate agent to move your house to Pollnivneach.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Estate agent",
+     "id": 3097
+    }
+   ],
+   "area": {
+    "x": 2983,
+    "y": 3369,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "VARBIT",
+     "varbit": 2187,
+     "level": 3
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.5",
+   "match": "Smelt the blurite ore",
+   "text": "Smelt the leftover blurite ore into a bar.",
+   "items": [
+    {
+     "id": 9467,
+     "name": "Blurite bar"
+    }
+   ],
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Furnace",
+     "id": 24009,
+     "at": {
+      "x": 2976,
+      "y": 3369,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2976,
+    "y": 3369,
+    "plane": 0,
+    "radius": 4
+   },
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Ferox teleporting for run",
+   "text": "Use your chronicle to teleport to Varrock. Restore run energy at Ferox first if you need to.",
+   "area": {
+    "x": 3213,
+    "y": 3424,
+    "plane": 0,
+    "radius": 60
+   },
+   "items": [
+    {
+     "id": 13660,
+     "name": "Chronicle"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Speak with Curator Haig",
+   "text": "Get Curator Haig Halen's confession at the Varrock Museum.",
+   "guide": "ETHICALLY_ACQUIRED_ANTIQUITIES",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "ETHICALLY_ACQUIRED_ANTIQUITIES",
+     "level": 36
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Speak with Curator Haig",
+   "text": "Take the quetzal to Varlamore and talk to Curator Herminius.",
+   "guide": "ETHICALLY_ACQUIRED_ANTIQUITIES",
+   "conditions": [
+    {
+     "type": "QUEST_COMPLETE",
+     "quest": "ETHICALLY_ACQUIRED_ANTIQUITIES"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Shear a sheep, complete",
+   "text": "Shear a sheep north of Lumbridge.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Sheep"
+    }
+   ],
+   "area": {
+    "x": 3201,
+    "y": 3266,
+    "plane": 0,
+    "radius": 8
+   },
+   "items": [
+    {
+     "id": 1737,
+     "name": "Wool"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Shear a sheep, complete",
+   "text": "Return the skull to complete The Restless Ghost.",
+   "guide": "THE_RESTLESS_GHOST",
+   "conditions": [
+    {
+     "type": "QUEST_COMPLETE",
+     "quest": "THE_RESTLESS_GHOST"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Cross the gate to",
+   "text": "Start The Feud with Ali Morrisane.",
+   "guide": "THE_FEUD",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "THE_FEUD"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Cross the gate to",
+   "text": "Buy the headpiece and fake beard from him and combine them into the desert disguise.",
+   "guide": "THE_FEUD",
+   "items": [
+    {
+     "id": 4611,
+     "name": "Desert disguise"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Run south and buy",
+   "text": "Buy a ring, amulet, bracelet, holy, sickle and tiara mould, 2 necklace moulds, 3 needles and 10 thread from Dommik.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Dommik",
+     "id": 2879
+    }
+   ],
+   "area": {
+    "x": 3322,
+    "y": 3194,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 1592,
+     "name": "Ring mould"
+    },
+    {
+     "id": 1595,
+     "name": "Amulet mould"
+    },
+    {
+     "id": 11065,
+     "name": "Bracelet mould"
+    },
+    {
+     "id": 1599,
+     "name": "Holy mould"
+    },
+    {
+     "id": 2976,
+     "name": "Sickle mould"
+    },
+    {
+     "id": 5523,
+     "name": "Tiara mould"
+    },
+    {
+     "id": 1597,
+     "name": "Necklace mould",
+     "qty": 2
+    },
+    {
+     "id": 1733,
+     "name": "Needle",
+     "qty": 3
+    },
+    {
+     "id": 1734,
+     "name": "Thread",
+     "qty": 10
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Run south and buy",
+   "text": "Buy mithril platelegs from Louie Legs.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Louie Legs",
+     "id": 2876
+    }
+   ],
+   "area": {
+    "x": 3316,
+    "y": 3175,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 1071,
+     "name": "Mithril platelegs"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Buy 9 bronze bars",
+   "text": "Buy 9 bronze bars, 2 desert shirts, 2 desert robes, 1 desert boots, 5 Shantay passes, 16 bucket packs, 20 buckets of water, 4 bowls of water and 10 waterskins from Shantay. Bank as you go.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Shantay",
+     "id": 4642
+    }
+   ],
+   "area": {
+    "x": 3304,
+    "y": 3123,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 2349,
+     "name": "Bronze bar",
+     "qty": 9
+    },
+    {
+     "id": 1833,
+     "name": "Desert shirt",
+     "qty": 2
+    },
+    {
+     "id": 1835,
+     "name": "Desert robe",
+     "qty": 2
+    },
+    {
+     "id": 1837,
+     "name": "Desert boots"
+    },
+    {
+     "id": 1854,
+     "name": "Shantay pass",
+     "qty": 5
+    },
+    {
+     "id": 22660,
+     "name": "Empty bucket pack",
+     "qty": 16
+    },
+    {
+     "id": 1929,
+     "name": "Bucket of water",
+     "qty": 20
+    },
+    {
+     "id": 1921,
+     "name": "Bowl of water",
+     "qty": 4
+    },
+    {
+     "id": 1823,
+     "name": "Waterskin(4)",
+     "qty": 10
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Make sure to bring",
+   "text": "Take 5 empty buckets for ugthanki dung and wear leather gloves.",
+   "items": [
+    {
+     "id": 1925,
+     "name": "Bucket",
+     "qty": 5
+    },
+    {
+     "id": 1059,
+     "name": "Leather gloves"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Do the Tourist Trap",
+   "text": "Start The Tourist Trap.",
+   "guide": "THE_TOURIST_TRAP",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "THE_TOURIST_TRAP"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Do the Tourist Trap",
+   "text": "Continue until you have Ana in a barrel.",
+   "guide": "THE_TOURIST_TRAP",
+   "items": [
+    {
+     "id": 1842,
+     "name": "Ana in a barrel"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Continue The Feud until",
+   "text": "Continue The Feud until Ali the Mayor sends you back to Ali Morrisane. Pick up extra dung, 3 beers and 3 vodkas.",
+   "guide": "THE_FEUD",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "THE_FEUD",
+     "level": 27
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Take the carpet to",
+   "text": "Take the magic carpet from Shantay Pass to Pollnivneach.",
+   "onTheWay": true,
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Rug Merchant",
+     "id": 17
+    }
+   ],
+   "area": {
+    "x": 3311,
+    "y": 3109,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 3352,
+      "y": 2970,
+      "plane": 0,
+      "radius": 45
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.6",
+   "match": "Take the carpet to",
+   "text": "Blackjack bearded bandits until 49 Thieving and 31,000 coins.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Bandit"
+    }
+   ],
+   "area": {
+    "x": 3362,
+    "y": 2993,
+    "plane": 0,
+    "radius": 8
+   },
+   "items": [
+    {
+     "id": 995,
+     "name": "Coins",
+     "qty": 31000
+    }
+   ],
+   "conditions": [
+    {
+     "type": "SKILL_LEVEL",
+     "skill": "THIEVING",
+     "level": 49
+    },
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.7",
+   "match": "Run north, grab an",
+   "text": "Take 21 superantipoisons near the Observatory, hopping worlds.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Superantipoison(4)",
+     "id": 2448
+    }
+   ],
+   "items": [
+    {
+     "id": 2448,
+     "name": "Superantipoison(4)",
+     "qty": 21
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.7",
+   "match": "Run north, grab an",
+   "text": "Start the Observatory Quest.",
+   "guide": "OBSERVATORY_QUEST",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "OBSERVATORY_QUEST"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.7",
+   "match": "Run north, grab an",
+   "text": "Complete the Observatory Quest.",
+   "guide": "OBSERVATORY_QUEST",
+   "conditions": [
+    {
+     "type": "QUEST_COMPLETE",
+     "quest": "OBSERVATORY_QUEST"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Charter a ship to Land’s",
+   "text": "Charter a ship to Land's End.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Trader Crewmember",
+     "id": 1330
+    }
+   ],
+   "area": {
+    "x": 2674,
+    "y": 3144,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 1504,
+      "y": 3401,
+      "plane": 0,
+      "radius": 30
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Buy 1600 soda ash,",
+   "text": "Buy 1,600 soda ash from the trader, 10 per world.",
+   "items": [
+    {
+     "id": 1781,
+     "name": "Soda ash",
+     "qty": 1600
+    }
+   ],
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Trader Crewmember"
+    }
+   ],
+   "area": {
+    "x": 1504,
+    "y": 3401,
+    "plane": 0,
+    "radius": 8
+   },
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Also at some point",
+   "text": "Buy 10 buckets of slime from the trader.",
+   "items": [
+    {
+     "id": 4286,
+     "name": "Bucket of slime",
+     "qty": 10
+    }
+   ],
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Trader Crewmember"
+    }
+   ],
+   "area": {
+    "x": 1504,
+    "y": 3401,
+    "plane": 0,
+    "radius": 8
+   },
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Start The Writing’s on",
+   "text": "Start The Writing's on the Wall.",
+   "guide": "THE_WRITINGS_ON_THE_WALL",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "THE_WRITINGS_ON_THE_WALL"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Start The Writing’s on",
+   "text": "Continue until you are sent to the house near the Tithe Farm.",
+   "guide": "THE_WRITINGS_ON_THE_WALL",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "THE_WRITINGS_ON_THE_WALL",
+     "level": 12
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Charter a ship to Catherby.",
+   "text": "Charter a ship to Catherby.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Trader Crewmember"
+    }
+   ],
+   "area": {
+    "x": 1504,
+    "y": 3401,
+    "plane": 0,
+    "radius": 8
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2802,
+      "y": 3435,
+      "plane": 0,
+      "radius": 35
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Buy steel arrowtips to",
+   "text": "If you are below 46 Fletching, buy steel arrowtips from Hickton to get there.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Hickton",
+     "id": 3212
+    }
+   ],
+   "area": {
+    "x": 2822,
+    "y": 3442,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 41,
+     "name": "Steel arrowtips"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "SKILL_LEVEL",
+     "skill": "FLETCHING",
+     "level": 46
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Take out a knife",
+   "text": "Take a knife and a light source from the bank. A lit candle will do.",
+   "area": {
+    "x": 2809,
+    "y": 3440,
+    "plane": 0,
+    "radius": 6
+   },
+   "items": [
+    {
+     "id": 946,
+     "name": "Knife"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Grab insect repellant, collect",
+   "text": "Take the insect repellent from the house in Catherby.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Insect repellent",
+     "id": 28
+    }
+   ],
+   "area": {
+    "x": 2807,
+    "y": 3450,
+    "plane": 0,
+    "radius": 4
+   },
+   "items": [
+    {
+     "id": 28,
+     "name": "Insect repellent"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Grab insect repellant, collect",
+   "text": "Collect 2 buckets of wax from the beehives.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Beehive",
+     "id": 68
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Bucket",
+     "id": 1925
+    }
+   ],
+   "area": {
+    "x": 2762,
+    "y": 3443,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 30,
+     "name": "Bucket of wax",
+     "qty": 2
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Grab insect repellant, collect",
+   "text": "Pick 10 flax.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Flax",
+     "id": 14896
+    }
+   ],
+   "area": {
+    "x": 2742,
+    "y": 3446,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 1779,
+     "name": "Flax",
+     "qty": 10
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Grab insect repellant, collect",
+   "text": "Talk to Sherlock for the diary.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Sherlock",
+     "id": 6586
+    }
+   ],
+   "area": {
+    "x": 2733,
+    "y": 3415,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "VARP_BIT",
+     "varp": 1178,
+     "bit": 10
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Enter the Temple of",
+   "text": "Climb down into the Temple of Ikov.",
+   "onTheWay": true,
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Ladder",
+     "id": 17384,
+     "at": {
+      "x": 2677,
+      "y": 3405,
+      "plane": 0,
+      "radius": 3
+     }
+    }
+   ],
+   "area": {
+    "x": 2677,
+    "y": 3405,
+    "plane": 0,
+    "radius": 3
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2660,
+      "y": 9800,
+      "plane": 0,
+      "radius": 60
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Enter the Temple of",
+   "text": "Go down the dark western stairs with your light source and knife, and take the Boots of lightness.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Stairs",
+     "id": 98,
+     "at": {
+      "x": 2651,
+      "y": 9805,
+      "plane": 0,
+      "radius": 3
+     }
+    },
+    {
+     "type": "GROUND_ITEM",
+     "name": "Boots of lightness",
+     "id": 88
+    }
+   ],
+   "area": {
+    "x": 2651,
+    "y": 9805,
+    "plane": 0,
+    "radius": 4
+   },
+   "items": [
+    {
+     "id": 88,
+     "name": "Boots of lightness"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Run to Seers, grab",
+   "text": "Take the fishing pass, garlic, a fishing rod, a spade and coins from Seers' Village bank.",
+   "area": {
+    "x": 2725,
+    "y": 3492,
+    "plane": 0,
+    "radius": 6
+   },
+   "items": [
+    {
+     "id": 27,
+     "name": "Fishing pass"
+    },
+    {
+     "id": 1550,
+     "name": "Garlic"
+    },
+    {
+     "id": 307,
+     "name": "Fishing rod"
+    },
+    {
+     "id": 952,
+     "name": "Spade"
+    },
+    {
+     "id": 995,
+     "name": "Coins"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Spin the flax into",
+   "text": "Spin the flax into 10 linen yarn.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Spinning wheel"
+    }
+   ],
+   "items": [
+    {
+     "id": 31463,
+     "name": "Linen yarn",
+     "qty": 10
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Continue Fishing Contest to",
+   "text": "Continue Fishing Contest until you have the trophy.",
+   "guide": "FISHING_CONTEST",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "FISHING_CONTEST",
+     "level": 4
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Fly fish north of",
+   "text": "Fly fish north of Seers' Village bank to 35 Fishing. Bank the fish.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Rod Fishing spot",
+     "id": 1513
+    }
+   ],
+   "area": {
+    "x": 2716,
+    "y": 3530,
+    "plane": 0,
+    "radius": 6
+   },
+   "items": [
+    {
+     "id": 309,
+     "name": "Fly fishing rod"
+    },
+    {
+     "id": 314,
+     "name": "Feather"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "SKILL_LEVEL",
+     "skill": "FISHING",
+     "level": 35
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.8",
+   "match": "Run south and board",
+   "text": "Take Ferryman Sathwood's ferry.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Ferryman Sathwood",
+     "id": 10610
+    }
+   ],
+   "area": {
+    "x": 3271,
+    "y": 3144,
+    "plane": 0,
+    "radius": 5
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 3149,
+      "y": 2840,
+      "plane": 0,
+      "radius": 50
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.9",
+   "match": "Fishing trawler teleport, do",
+   "text": "Play Fishing Trawler until you have the full Angler outfit.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Gangplank",
+     "id": 4977
+    },
+    {
+     "type": "NPC",
+     "name": "Murphy",
+     "id": 5607
+    }
+   ],
+   "area": {
+    "x": 2675,
+    "y": 3170,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 13258,
+     "name": "Angler hat"
+    },
+    {
+     "id": 13259,
+     "name": "Angler top"
+    },
+    {
+     "id": 13260,
+     "name": "Angler waders"
+    },
+    {
+     "id": 13261,
+     "name": "Angler boots"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.9",
+   "match": "Make sure to collect",
+   "text": "Have Tindel Marchant identify a rusty sword from the trawler.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Tindel Marchant",
+     "id": 1358
+    }
+   ],
+   "area": {
+    "x": 2678,
+    "y": 3153,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 686,
+     "name": "Rusty sword"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "VARP_BIT",
+     "varp": 1196,
+     "bit": 7
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.9",
+   "match": "Buy two swamp paste,",
+   "text": "Buy 2 swamp paste, a hammer and 4 tinderboxes at the general store.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Shop keeper",
+     "id": 2888
+    }
+   ],
+   "area": {
+    "x": 2655,
+    "y": 3152,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 1941,
+     "name": "Swamp paste",
+     "qty": 2
+    },
+    {
+     "id": 2347,
+     "name": "Hammer"
+    },
+    {
+     "id": 590,
+     "name": "Tinderbox",
+     "qty": 4
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.9",
+   "match": "Cut 8 sapphires.",
+   "text": "Cut 8 sapphires.",
+   "items": [
+    {
+     "id": 1607,
+     "name": "Sapphire",
+     "qty": 8
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.9",
+   "match": "Make a sapphire necklace",
+   "text": "Make a sapphire necklace and a silver sickle at the Edgeville furnace.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Furnace"
+    }
+   ],
+   "area": {
+    "x": 3109,
+    "y": 3499,
+    "plane": 0,
+    "radius": 4
+   },
+   "items": [
+    {
+     "id": 1656,
+     "name": "Sapphire necklace"
+    },
+    {
+     "id": 2961,
+     "name": "Silver sickle"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.9",
+   "match": "Enchant the sapphire necklace",
+   "text": "Cast Lvl-1 Enchant on the sapphire necklace.",
+   "items": [
+    {
+     "id": 3853,
+     "name": "Games necklace(8)"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.10",
+   "match": "Teleport to the barbarian",
+   "text": "Teleport to Barbarian Outpost with your games necklace.",
+   "items": [
+    {
+     "id": 3853,
+     "name": "Games necklace(8)"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "AT_AREA",
+     "area": {
+      "x": 2520,
+      "y": 3571,
+      "plane": 0,
+      "radius": 25
+     }
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.10",
+   "match": "Unlock the minigame teleport",
+   "text": "Start Alfred Grimhand's Barcrawl with the barbarian guard. Start the Barbarian Assault minigame teleport once to unlock it, then cancel.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Barbarian guard"
+    }
+   ],
+   "area": {
+    "x": 2544,
+    "y": 3568,
+    "plane": 0,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 455,
+     "name": "Barcrawl card"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.10",
+   "match": "Unlock the minigame teleport",
+   "text": "Start Waterfall Quest.",
+   "guide": "WATERFALL_QUEST",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "WATERFALL_QUEST"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.10",
+   "match": "Unlock the minigame teleport",
+   "text": "Continue until you need Glarial's pebble. Bring your rope.",
+   "guide": "WATERFALL_QUEST",
+   "conditions": [
+    {
+     "type": "QUEST_PROGRESS",
+     "quest": "WATERFALL_QUEST",
+     "level": 3
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.11",
+   "match": "Minigame teleport to Fishing",
+   "text": "Start Fight Arena.",
+   "guide": "FIGHT_ARENA",
+   "conditions": [
+    {
+     "type": "QUEST_STARTED",
+     "quest": "FIGHT_ARENA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.11",
+   "match": "Minigame teleport to Fishing",
+   "text": "Complete Fight Arena.",
+   "guide": "FIGHT_ARENA",
+   "conditions": [
+    {
+     "type": "QUEST_COMPLETE",
+     "quest": "FIGHT_ARENA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.11",
+   "match": "Minigame teleport to Fishing",
+   "text": "Enter the Tree Gnome Village maze.",
+   "area": {
+    "x": 2540,
+    "y": 3169,
+    "plane": 0,
+    "radius": 12
+   },
+   "conditions": [
+    {
+     "type": "AT_AREA"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.11",
+   "match": "Collect Glarial’s pebble along",
+   "text": "Get Glarial's pebble. Keep it after the quest.",
+   "guide": "WATERFALL_QUEST",
+   "items": [
+    {
+     "id": 294,
+     "name": "Glarial's pebble"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.12",
+   "match": "Grab your sacks from",
+   "text": "Take your empty sacks from the bank to save running.",
+   "items": [
+    {
+     "id": 5418,
+     "name": "Empty sack"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.12",
+   "match": "Buy dwellberries, 2 buckets",
+   "text": "Buy the food on the list, 120 produce items and 130 chocolate dust from Hudo. Fill your sacks to carry more.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Hudo",
+     "id": 12
+    }
+   ],
+   "area": {
+    "x": 2448,
+    "y": 3509,
+    "plane": 1,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 2126,
+     "name": "Dwellberries"
+    },
+    {
+     "id": 1927,
+     "name": "Bucket of milk",
+     "qty": 2
+    },
+    {
+     "id": 2114,
+     "name": "Pineapple"
+    },
+    {
+     "id": 1942,
+     "name": "Potato",
+     "qty": 10
+    },
+    {
+     "id": 1933,
+     "name": "Pot of flour",
+     "qty": 3
+    },
+    {
+     "id": 1985,
+     "name": "Cheese",
+     "qty": 4
+    },
+    {
+     "id": 2108,
+     "name": "Orange"
+    },
+    {
+     "id": 2169,
+     "name": "Gnome spice"
+    },
+    {
+     "id": 1975,
+     "name": "Chocolate dust",
+     "qty": 130
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.12",
+   "match": "Visit Blurberry’s bar for",
+   "text": "Do the barcrawl at Blurberry's bar and buy a premade blurb' sp.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Blurberry",
+     "id": 6531
+    },
+    {
+     "type": "NPC",
+     "name": "Barman",
+     "id": 6532
+    }
+   ],
+   "area": {
+    "x": 2481,
+    "y": 3488,
+    "plane": 1,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 2028,
+     "name": "Premade blurb' sp."
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.12",
+   "match": "Collect two swamp toads",
+   "text": "Pick up 2 swamp toads.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Swamp toad",
+     "id": 2150
+    }
+   ],
+   "area": {
+    "x": 2422,
+    "y": 3507,
+    "plane": 0,
+    "radius": 8
+   },
+   "items": [
+    {
+     "id": 2150,
+     "name": "Swamp toad",
+     "qty": 2
+    }
+   ],
+   "onTheWay": true,
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.12",
+   "match": "Collect two swamp toads",
+   "text": "Pull the toads' legs.",
+   "items": [
+    {
+     "id": 2152,
+     "name": "Toad's legs",
+     "qty": 2
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.12",
+   "match": "If you have more",
+   "text": "Optional: buy premade gnome food from the gnome waiter with spare coins, and bank it.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Gnome Waiter",
+     "id": 2657
+    }
+   ],
+   "area": {
+    "x": 2449,
+    "y": 3503,
+    "plane": 1,
+    "radius": 5
+   },
+   "verified": false
+  },
+  {
+   "step": "1.2.13",
+   "match": "Minigame teleport to the",
+   "text": "Teleport to Barbarian Outpost and take a rope, Glarial's pebble, food, water strike runes and the Waterfall Quest runes.",
+   "area": {
+    "x": 2536,
+    "y": 3573,
+    "plane": 0,
+    "radius": 6
+   },
+   "items": [
+    {
+     "id": 954,
+     "name": "Rope"
+    },
+    {
+     "id": 294,
+     "name": "Glarial's pebble"
+    },
+    {
+     "id": 556,
+     "name": "Air rune",
+     "qty": 6
+    },
+    {
+     "id": 555,
+     "name": "Water rune",
+     "qty": 6
+    },
+    {
+     "id": 557,
+     "name": "Earth rune",
+     "qty": 6
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.13",
+   "match": "Complete Waterfall quest (you",
+   "text": "Complete Waterfall Quest.",
+   "guide": "WATERFALL_QUEST",
+   "conditions": [
+    {
+     "type": "QUEST_COMPLETE",
+     "quest": "WATERFALL_QUEST"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.13",
+   "match": "Complete Waterfall quest (you",
+   "text": "Kill a fire giant in the west room for the diary.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Fire giant",
+     "id": 2080
+    }
+   ],
+   "area": {
+    "x": 2566,
+    "y": 9887,
+    "plane": 0,
+    "radius": 8
+   },
+   "conditions": [
+    {
+     "type": "VARP_BIT",
+     "varp": 1178,
+     "bit": 21
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.13",
+   "match": "Barb fish to 32",
+   "text": "Barbarian fish to 32 Agility. Keep your heavy rod.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Fishing spot",
+     "id": 1542
+    }
+   ],
+   "area": {
+    "x": 2500,
+    "y": 3508,
+    "plane": 0,
+    "radius": 10
+   },
+   "items": [
+    {
+     "id": 11323,
+     "name": "Barbarian rod"
+    },
+    {
+     "id": 314,
+     "name": "Feather"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "SKILL_LEVEL",
+     "skill": "AGILITY",
+     "level": 32
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.13",
+   "match": "Collect the costume needle",
+   "text": "Pick up the costume needle.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Costume needle",
+     "id": 29920
+    }
+   ],
+   "items": [
+    {
+     "id": 29920,
+     "name": "Costume needle"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.13",
+   "match": "Collect the costume needle",
+   "text": "Pickpocket Constantinius for a key, open the fancy chest in the Villa Lucens cellar, then search the south-west fountain outside for an icon.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Constantinius"
+    },
+    {
+     "type": "OBJECT",
+     "name": "Fancy chest"
+    },
+    {
+     "type": "OBJECT",
+     "name": "Fountain"
+    }
+   ],
+   "area": {
+    "x": 1447,
+    "y": 2933,
+    "plane": 0,
+    "radius": 8
+   },
+   "verified": false
+  },
+  {
+   "step": "1.2.13",
+   "match": "If you only collected",
+   "text": "If you only took 2 iron bars earlier, take 5 more upstairs at Shields of Mistrock.",
+   "targets": [
+    {
+     "type": "GROUND_ITEM",
+     "name": "Iron bar",
+     "id": 2351
+    }
+   ],
+   "items": [
+    {
+     "id": 2351,
+     "name": "Iron bar",
+     "qty": 5
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.13",
+   "match": "Minigame teleport back to",
+   "text": "Teleport back to Barbarian Outpost and fish to 50 Agility.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Fishing spot",
+     "id": 1542
+    }
+   ],
+   "area": {
+    "x": 2500,
+    "y": 3508,
+    "plane": 0,
+    "radius": 10
+   },
+   "items": [
+    {
+     "id": 11323,
+     "name": "Barbarian rod"
+    },
+    {
+     "id": 314,
+     "name": "Feather"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "SKILL_LEVEL",
+     "skill": "AGILITY",
+     "level": 50
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.14",
+   "match": "Collect the Rogues outfit",
+   "text": "Collect the full Rogue outfit from the Rogues' Den maze.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Brian O'Richard",
+     "id": 3189
+    },
+    {
+     "type": "NPC",
+     "name": "Richard"
+    }
+   ],
+   "area": {
+    "x": 3049,
+    "y": 4977,
+    "plane": 1,
+    "radius": 5
+   },
+   "items": [
+    {
+     "id": 5554,
+     "name": "Rogue mask"
+    },
+    {
+     "id": 5553,
+     "name": "Rogue top"
+    },
+    {
+     "id": 5555,
+     "name": "Rogue trousers"
+    },
+    {
+     "id": 5556,
+     "name": "Rogue gloves"
+    },
+    {
+     "id": 5557,
+     "name": "Rogue boots"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.14",
+   "match": "Collect the Rogues outfit",
+   "text": "Crack a wall safe in the middle of the Rogues' Den.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Wall safe",
+     "id": 7236
+    }
+   ],
+   "area": {
+    "x": 3055,
+    "y": 4977,
+    "plane": 1,
+    "radius": 4
+   },
+   "conditions": [
+    {
+     "type": "VARP_BIT",
+     "varp": 1187,
+     "bit": 1
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.14",
+   "match": "Cook fish (salmon, trout",
+   "text": "Cook your salmon, trout and Tempoross fish at the fire here. Keep one raw swordfish.",
+   "targets": [
+    {
+     "type": "OBJECT",
+     "name": "Fire"
+    }
+   ],
+   "area": {
+    "x": 3043,
+    "y": 4973,
+    "plane": 1,
+    "radius": 4
+   },
+   "verified": false
+  },
+  {
+   "step": "1.2.14",
+   "match": "Make sure you have",
+   "text": "Make sure you have 10 trout, 15 salmon and 43 Cooking.",
+   "items": [
+    {
+     "id": 333,
+     "name": "Trout",
+     "qty": 10
+    },
+    {
+     "id": 329,
+     "name": "Salmon",
+     "qty": 15
+    }
+   ],
+   "conditions": [
+    {
+     "type": "SKILL_LEVEL",
+     "skill": "COOKING",
+     "level": 43
+    },
+    {
+     "type": "OWNS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.14",
+   "match": "Grab your GP, blackjack",
+   "text": "Take your coins, blackjack and a house teleport, and wear the full Rogue outfit.",
+   "items": [
+    {
+     "id": 995,
+     "name": "Coins"
+    },
+    {
+     "id": 8013,
+     "name": "Teleport to house"
+    },
+    {
+     "id": 5554,
+     "name": "Rogue mask"
+    },
+    {
+     "id": 5553,
+     "name": "Rogue top"
+    },
+    {
+     "id": 5555,
+     "name": "Rogue trousers"
+    },
+    {
+     "id": 5556,
+     "name": "Rogue gloves"
+    },
+    {
+     "id": 5557,
+     "name": "Rogue boots"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.14",
+   "match": "Grab your GP, blackjack",
+   "text": "Run south and complete Fishing Contest.",
+   "guide": "FISHING_CONTEST",
+   "conditions": [
+    {
+     "type": "QUEST_COMPLETE",
+     "quest": "FISHING_CONTEST"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.15",
+   "match": "Break your last POH",
+   "text": "Break your last house teleport and enter your house for the diary.",
+   "items": [
+    {
+     "id": 8013,
+     "name": "Teleport to house"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "VARP_BIT",
+     "varp": 1198,
+     "bit": 22
+    }
+   ],
+   "verified": false
+  },
+  {
+   "step": "1.2.15",
+   "match": "Break your last POH",
+   "text": "Blackjack until you have 1,250,000 coins (about 77 Thieving). Bearded bandits to 55, unbearded to 65, then Menaphite thugs.",
+   "targets": [
+    {
+     "type": "NPC",
+     "name": "Bandit"
+    },
+    {
+     "type": "NPC",
+     "name": "Menaphite Thug",
+     "id": 6138
+    }
+   ],
+   "area": {
+    "x": 3352,
+    "y": 2970,
+    "plane": 0,
+    "radius": 30
+   },
+   "items": [
+    {
+     "id": 995,
+     "name": "Coins",
+     "qty": 1250000
+    }
+   ],
+   "conditions": [
+    {
+     "type": "HAS_ITEMS"
+    }
+   ],
+   "verified": false
   }
  ],
  "notes": [
@@ -5080,6 +8388,46 @@
   {
    "step": "1.1.18",
    "match": "If you have more"
+  },
+  {
+   "step": "1.2.2",
+   "match": "If you do not"
+  },
+  {
+   "step": "1.2.4",
+   "match": "Use clan chat “osrs"
+  },
+  {
+   "step": "1.2.4",
+   "match": "Optional: swap one cheese"
+  },
+  {
+   "step": "1.2.6",
+   "match": "Carry chaos runes for"
+  },
+  {
+   "step": "1.2.8",
+   "match": "If you went all"
+  },
+  {
+   "step": "1.2.9",
+   "match": "Also save polished buttons"
+  },
+  {
+   "step": "1.2.12",
+   "match": "For the next shopping"
+  },
+  {
+   "step": "1.2.13",
+   "match": "Also start barbarian farming"
+  },
+  {
+   "step": "1.2.15",
+   "match": "Whenever convenient past 750"
+  },
+  {
+   "step": "1.2.15",
+   "match": "Optionally also collect the"
   }
  ]
 }

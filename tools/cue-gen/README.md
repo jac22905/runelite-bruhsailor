@@ -14,3 +14,9 @@ in-game-verified cues in `hand.json`. A hand cue replaces everything generated f
 5. `python3 gen.py hand.json` writes `cues_out.json`; copy it over cues.json. `-v` prints the quest starts used.
 
 Quest start points and dialogue options come from Quest Helper (BSD-2-Clause, Zoinkwiz and contributors).
+
+## Prompts written by hand
+
+`hand.json` overrides the generated cues. `prompts.py` has short helpers for writing it, and `p1_2.py` is section 1.2 as an
+example. `diaries.py` writes `diaries.json`, every achievement diary task with the flag the game sets for it.
+`review.py` counts, per section, the lines that lead nowhere or lump several actions together.

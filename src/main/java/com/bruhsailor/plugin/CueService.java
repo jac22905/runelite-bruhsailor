@@ -1124,6 +1124,8 @@ public class CueService
                     return hasRequiredItems(cue, INVENTORY_CONTAINER_ID);
                 case Cue.COND_VARP_BIT:
                     return (client.getVarpValue(c.varp) >> c.bit & 1) == 1;
+                case Cue.COND_SKILL_XP:
+                    return client.getSkillExperience(Skill.valueOf(c.skill)) >= Math.max(1, c.level);
                 case Cue.COND_VARBIT:
                     return client.getVarbitValue(c.varbit) >= Math.max(1, c.level);
                 case Cue.COND_OBJECT_PRESENT:

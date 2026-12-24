@@ -65,6 +65,7 @@ Shortest Path's own settings.
 - `XP_GAINED` (`"skill"`): any XP in that skill, for lamps and quest rewards.
 - `LACKS_ITEMS`: none of the cue's required items are carried any more (placed or handed over). Pair it with `AT_AREA`.
 - `VARP_BIT` (`"varp"`, `"bit"`): a bit of a player variable is set. Best for diary tasks; Quest Helper lists the bits.
+- `SKILL_XP` (`"skill"`, `"level"`): total XP in a skill, for goals between levels.
 - `VARBIT` (`"varbit"`, `"level"`): a game variable has reached a value.
 - `OBJECT_PRESENT` (`"object": id`): that object is in view, e.g. a lever once pulled. List it in `targets` too.
 - `MESSAGE` (`"text"`): a game message, message box or option-menu title containing the text was shown while in the area.

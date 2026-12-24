@@ -47,6 +47,8 @@ public class Cue
     public static final String COND_MESSAGE = "MESSAGE";
     /** Bit {@link Condition#bit} of player variable {@link Condition#varp} is set, e.g. an achievement diary task. */
     public static final String COND_VARP_BIT = "VARP_BIT";
+    /** {@link Condition#skill} has at least {@link Condition#level} experience. */
+    public static final String COND_SKILL_XP = "SKILL_XP";
     /** Game variable {@link Condition#varbit} is at least {@link Condition#level}. */
     public static final String COND_VARBIT = "VARBIT";
     /** The object {@link Condition#object} is in view; it must also be one of the cue's targets. */

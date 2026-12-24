@@ -29,7 +29,7 @@ public class CueRepositoryTest
         Cue.COND_BANK_HAS_ITEMS, Cue.COND_USED_ON, Cue.COND_TALKED_TO, Cue.COND_QUEST_PROGRESS,
         Cue.COND_OWNS_ITEMS, Cue.COND_BANK_OPENED, Cue.COND_DIARY_TASK, Cue.COND_KILLED, Cue.COND_XP_GAINED,
         Cue.COND_LACKS_ITEMS, Cue.COND_MESSAGE, Cue.COND_OBJECT_PRESENT,
-        Cue.COND_VARP_BIT, Cue.COND_VARBIT));
+        Cue.COND_VARP_BIT, Cue.COND_VARBIT, Cue.COND_SKILL_XP));
 
     private GuideRepository guide;
     private CueRepository cues;
@@ -168,6 +168,10 @@ public class CueRepositoryTest
                     case Cue.COND_KILLED:
                         assertNotNull("KILLED needs npc in " + c.step, cond.npc);
                         assertTrue("KILLED needs a count in " + c.step, cond.level > 0);
+                        break;
+                    case Cue.COND_SKILL_XP:
+                        assertTrue("SKILL_XP needs an amount in " + c.step, cond.level > 0);
+                        Skill.valueOf(cond.skill);
                         break;
                     case Cue.COND_XP_GAINED:
                         Skill.valueOf(cond.skill);
