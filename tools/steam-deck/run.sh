@@ -33,8 +33,7 @@ if [ ! -s "$CP_FILE" ]; then
 	echo "There is no build to start. Run tools/steam-deck/install.sh in Desktop Mode."
 	exit 1
 fi
-# -Xss2m is what RuneLite's own launcher uses. The -da turns off one GPU plugin self-check that is known to
-# stop the client in play. If Java itself crashes, its report goes next to run.log.
-exec "$JAVA_HOME/bin/java" -ea -da:net.runelite.client.plugins.gpu.FacePrioritySorter -Xss2m \
+# -Xss2m is what RuneLite's own launcher uses. If Java itself crashes, its report goes next to run.log.
+exec "$JAVA_HOME/bin/java" -ea -Xss2m \
 	"-XX:ErrorFile=$DATA/java_crash_%p.log" "-Duser.home=$HOME" -cp "$(cat "$CP_FILE")" \
 	com.bruhsailor.plugin.BruhsailorPluginTest --developer-mode
