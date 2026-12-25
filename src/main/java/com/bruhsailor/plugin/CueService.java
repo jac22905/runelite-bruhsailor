@@ -1062,13 +1062,7 @@ public class CueService
             }
             if (mapWant != null)
             {
-                mapPoint = WorldMapPoint.builder()
-                    .worldPoint(mapWp)
-                    .image(mapIcon())
-                    .tooltip(label)
-                    .snapToEdge(true)
-                    .jumpOnClick(true)
-                    .build();
+                mapPoint = mapMarker(mapWp, mapIcon(), label);
                 worldMapPointManager.add(mapPoint);
             }
             mapKey = mapWant;
@@ -1095,6 +1089,22 @@ public class CueService
             }
             pathKey = pathWant;
         }
+    }
+
+    /**
+     * The world map marker. A marker that can be clicked must have a name: RuneLite asserts it when the mouse
+     * is over the marker, and a failed assertion there takes the whole client down.
+     */
+    static WorldMapPoint mapMarker(WorldPoint where, BufferedImage icon, String tooltip)
+    {
+        return WorldMapPoint.builder()
+            .worldPoint(where)
+            .image(icon)
+            .name("guide destination")
+            .tooltip(tooltip)
+            .snapToEdge(true)
+            .jumpOnClick(true)
+            .build();
     }
 
     private BufferedImage mapIcon()
